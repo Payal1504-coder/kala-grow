@@ -428,7 +428,7 @@ class TestMultistepManufacturingWarehouse(TestMrpCommon):
             ('location_dest_id', '=', warehouse_stock_location.id),
         ])
         self.assertEqual(byproduct_postprod_move.state, 'assigned')
-        self.assertEqual(byproduct_postprod_move.group_id.name, mo.name)
+        self.assertEqual(byproduct_postprod_move.reference_ids.name, mo.name)
 
     def test_manufacturing_3_steps_trigger_reordering_rules(self):
         with Form(self.warehouse) as warehouse:
@@ -468,19 +468,19 @@ class TestMultistepManufacturingWarehouse(TestMrpCommon):
         rr_form = Form(self.env['stock.warehouse.orderpoint'])
         rr_form.product_id = self.finished_product
         rr_form.location_id = self.warehouse.lot_stock_id
-        rr_finish = rr_form.save()
+        rr_form.save()
 
         rr_form = Form(self.env['stock.warehouse.orderpoint'])
         rr_form.product_id = self.raw_product
         rr_form.location_id = self.warehouse.lot_stock_id
-        rr_form.save()
+        rr_raw = rr_form.save()
 
         self.env['stock.rule'].run_scheduler()
 
         pickings_component = self.env['stock.picking'].search(
             [('product_id', '=', self.wood_product.id)])
         self.assertTrue(pickings_component)
-        self.assertTrue(rr_finish.name in pickings_component.origin)
+        self.assertTrue(rr_raw.name in pickings_component.origin)
 
     def test_2_steps_and_additional_moves(self):
         """ Suppose a 2-steps configuration. If a user adds a product to an existing draft MO and then

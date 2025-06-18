@@ -616,9 +616,9 @@ class StockWarehouseOrderpoint(models.Model):
             'warehouse_id': self.warehouse_id,
             'orderpoint_id': self,
         }
-        reference = self.env.context.get('reference_ids')
+        reference = self.env.context.get('origins')
         if reference:
-            values['reference_ids'] = self.env['stock.reference'].browse(reference)
+            values['reference_ids'] = self.env['stock.reference'].browse(reference.get(self.id))
         return values
 
     def _procure_orderpoint_confirm(self, use_new_cursor=False, company_id=None, raise_user_error=True):
@@ -642,7 +642,8 @@ class StockWarehouseOrderpoint(models.Model):
                     for orderpoint in orderpoints_batch:
                         origins = orderpoint.env.context.get('origins', {}).get(orderpoint.id, False)
                         if origins:
-                            origin = '%s - %s' % (orderpoint.display_name, ','.join(origins))
+                            origins = self.env['stock.reference'].browse(origins)
+                            origin = '%s - %s' % (orderpoint.display_name, ','.join(origins.mapped('name')))
                         else:
                             origin = orderpoint.name
                         if orderpoint.product_uom.compare(orderpoint.qty_to_order, 0.0) == 1:
@@ -653,7 +654,7 @@ class StockWarehouseOrderpoint(models.Model):
                             values = orderpoint._prepare_procurement_values(date=date)
                             procurements.append(self.env['stock.rule'].Procurement(
                                 orderpoint.product_id, orderpoint.qty_to_order, orderpoint.product_uom,
-                                orderpoint.location_id, orderpoint.name, orderpoint.name,
+                                orderpoint.location_id, orderpoint.name, origin,
                                 orderpoint.company_id, values))
 
                     try:

@@ -201,14 +201,16 @@ class StockMove(models.Model):
     _inherit = 'stock.move'
 
     def _get_new_picking_values(self):
-        vals = super(StockMove, self)._get_new_picking_values()
-        vals['pos_session_id'] = self.mapped('reference_ids.pos_order_ids.session_id').ids[:1]
-        vals['pos_order_id'] = self.mapped('reference_ids.pos_order_ids').ids[:1]
+        vals = super()._get_new_picking_values()
+        order = self.reference_ids.pos_order_ids
+        if order:
+            vals['pos_session_id'] = order.session_id.id
+            vals['pos_order_id'] = order.id
         return vals
 
     def _key_assign_picking(self):
         keys = super(StockMove, self)._key_assign_picking()
-        return keys + (self.reference_ids.pos_order_id,)
+        return keys + (self.reference_ids.pos_order_ids,)
 
     @api.model
     def _prepare_lines_data_dict(self, order_lines):

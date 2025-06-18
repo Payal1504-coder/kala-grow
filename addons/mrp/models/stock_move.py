@@ -514,7 +514,7 @@ class StockMove(models.Model):
     @api.model
     def _prepare_merge_moves_distinct_fields(self):
         res = super()._prepare_merge_moves_distinct_fields()
-        res += ['created_production_id', 'cost_share']
+        res += ['created_production_id', 'cost_share', 'production_group_id']
         if self.bom_line_id and ("phantom" in self.bom_line_id.bom_id.mapped('type')):
             res.append('bom_line_id')
         return res
@@ -590,6 +590,11 @@ class StockMove(models.Model):
         res['production_group_id'] = self.production_group_id.id
         res['bom_line_id'] = self.bom_line_id.id
         return res
+
+    def _search_picking_for_assignation_domain(self):
+        domain = super()._search_picking_for_assignation_domain()
+        domain += [('production_group_id', '=', self.production_group_id.id)]
+        return domain
 
     def action_open_reference(self):
         res = super().action_open_reference()

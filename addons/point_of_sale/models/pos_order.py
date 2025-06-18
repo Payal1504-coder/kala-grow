@@ -1651,6 +1651,7 @@ class PosOrderLine(models.Model):
             'partner_id': self.order_id.partner_id.id,
             'product_description_variants': self.full_product_name,
             'company_id': self.order_id.company_id,
+            'reference_ids': self.order_id.stock_reference_ids,
         }
         return values
 
