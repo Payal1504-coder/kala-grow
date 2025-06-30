@@ -1,6 +1,5 @@
 import { rpc } from '@web/core/network/rpc';
 import { registry } from '@web/core/registry';
-import { redirect } from '@web/core/utils/urls';
 import { Interaction } from '@web/public/interaction';
 import wishlistUtils from '@website_sale_wishlist/js/website_sale_wishlist_utils';
 
@@ -47,6 +46,11 @@ export class ProductWishlist extends Interaction {
         if (quantity > 0 && !document.getElementById('b2b_wish').checked) {
             await this._removeProduct(button, '/shop/cart');
         }
+
+        const remainingWishlistItems = wishlistUtils.getWishlistProductIds();
+        if (remainingWishlistItems.length === 0) {
+            window.location.replace('/shop/cart');
+        }
     }
 
     /**
@@ -64,10 +68,8 @@ export class ProductWishlist extends Interaction {
         article.style.display = 'none';
 
         wishlistUtils.removeWishlistProduct(productId);
-        if (!wishlistUtils.getWishlistProductIds().length) {
-            redirect(emptyRedirectUrl);
-        }
         wishlistUtils.updateWishlistNavBar();
+        wishlistUtils.updateWishlistView();
     }
 }
 
