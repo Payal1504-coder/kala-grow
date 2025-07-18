@@ -127,3 +127,81 @@ registry.category("web_tour.tours").add("test_exclusion_attribute_values", {
             Chrome.endTour(),
         ].flat(),
 });
+<<<<<<< c7bedc25c9702956aab73cb6a0c0c544c062a3dd
+||||||| 35be5c9edf637fb813025f6817c16a9f50475fa8
+
+registry.category("web_tour.tours").add("test_combo_variant_mix", {
+    steps: () =>
+        [
+            Chrome.startPoS(),
+            Dialog.confirm("Open Register"),
+
+            // Click on Configurable Chair product
+            ProductScreen.clickDisplayedProduct("Test Product Combo"),
+            combo.select("Test Product (Large)"),
+            Dialog.is("Attribute selection"),
+            ProductConfigurator.pickRadio("Blue"),
+            Dialog.confirm("Add"),
+            Dialog.confirm(),
+            inLeftSide(
+                [
+                    Order.hasLine({
+                        product: "Test Product",
+                        quantity: 1,
+                        price: 20.0,
+                        attributes: "Blue, Large",
+                    }),
+                ].flat()
+            ),
+        ].flat(),
+});
+=======
+
+registry.category("web_tour.tours").add("test_combo_variant_mix", {
+    steps: () =>
+        [
+            Chrome.startPoS(),
+            Dialog.confirm("Open Register"),
+
+            // Click on Configurable Chair product
+            ProductScreen.clickDisplayedProduct("Test Product Combo"),
+            combo.select("Test Product (Large)"),
+            Dialog.is("Attribute selection"),
+            ProductConfigurator.pickRadio("Blue"),
+            Dialog.confirm("Add"),
+            Dialog.confirm(),
+            inLeftSide(
+                [
+                    Order.hasLine({
+                        product: "Test Product",
+                        quantity: 1,
+                        price: 20.0,
+                        attributes: "Blue, Large",
+                    }),
+                ].flat()
+            ),
+        ].flat(),
+});
+
+registry.category("web_tour.tours").add("test_cross_exclusion_attribute_values", {
+    steps: () =>
+        [
+            Chrome.startPoS(),
+            Dialog.confirm("Open Register"),
+            ProductScreen.clickDisplayedProduct("Test Product 1"),
+            ProductConfigurator.pickRadio("attribute_1_value_1"),
+            ProductConfigurator.pickRadio("attribute_2_value_1"),
+            ProductConfigurator.isAddDisabled(),
+            ProductConfigurator.pickRadio("attribute_2_value_2"),
+            ProductConfigurator.pickRadio("attribute_1_value_2"),
+            ProductConfigurator.isAddDisabled(),
+            ProductConfigurator.pickRadio("attribute_1_value_1"),
+            ProductConfigurator.pickRadio("attribute_2_value_2"),
+            ProductConfigurator.isAddEnabled(),
+            ProductConfigurator.pickRadio("attribute_1_value_2"),
+            ProductConfigurator.pickRadio("attribute_2_value_1"),
+            ProductConfigurator.isAddEnabled(),
+            Chrome.endTour(),
+        ].flat(),
+});
+>>>>>>> f6f5d011c3234309b7c52789dc35a52ee3f61dd7
