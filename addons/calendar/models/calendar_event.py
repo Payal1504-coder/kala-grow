@@ -1001,11 +1001,27 @@ class CalendarEvent(models.Model):
         # Sub query user settings from calendars that are not private ('public' and 'confidential').
         public_calendars_settings = self.env['res.users.settings'].sudo()._where_calc([('calendar_default_privacy', '!=', 'private')]).select('user_id')
         # display public, confidential events and events with default privacy when owner's default privacy is not private
+<<<<<<< 3d9c6c2130f087a43c885818129266d0f3e884e1
         return [
             '|',
                 '|', ('privacy', 'in', ['public', 'confidential']), ('user_id', '=', self.env.user.id),
                 '&', ('privacy', '=', False), ('user_id', 'in', public_calendars_settings)
         ]
+||||||| 1019e22b4f5c2182547ee3c7112f86e85b7d8c54
+        return [
+            '|', '|', '|', ('privacy', '=', 'public'), ('privacy', '=', 'confidential'), ('user_id', '=', self.env.user.id),
+            '&', ('privacy', '=', False), ('user_id.res_users_settings_id', 'in', public_users_settings_ids)
+        ]
+=======
+        return ['|', '|',
+            ('privacy', 'in', ['public', 'confidential']),
+            ('user_id', '=', self.env.user.id),
+            '&',
+                ('privacy', '=', False),
+                '|',
+                    ('user_id', '=', False),
+                    ('user_id.res_users_settings_id', 'in', public_users_settings_ids)]
+>>>>>>> 8f55dbbf6420f3174ceef58e497f15cbffef0392
 
     def _is_event_over(self):
         """Check if the event is over. This method is used to check if the event
