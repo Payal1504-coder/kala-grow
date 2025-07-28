@@ -12,4 +12,8 @@ patch(Message.prototype, {
         }
         return super.authorAvatarUrl;
     },
+
+    get removeFromThread() {
+        return this.env.inFrontendPortalChatter || super.removeFromThread;
+    },
 });

@@ -72,8 +72,15 @@ class PortalChatter(ThreadController):
         domain = Domain.AND([
             self._setup_portal_message_fetch_extra_domain(kw),
             field.get_comodel_domain(model),
-            [('res_id', '=', thread_id), '|', ('body', '!=', ''), ('attachment_ids', '!=', False),
-             ("subtype_id", "=", request.env.ref("mail.mt_comment").id)]
+            [
+                ("res_id", "=", thread_id),
+                "|",
+                "&",
+                ("body", "!=", ""),
+                ("body", "!=", '<span class="o-mail-Message-edited"></span>'),
+                ("attachment_ids", "!=", False),
+                ("subtype_id", "=", request.env.ref("mail.mt_comment").id),
+            ],
         ])
 
         # Check access

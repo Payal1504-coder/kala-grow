@@ -111,7 +111,7 @@ messageActionsRegistry
                     prompt: _t("Are you sure you want to delete this message?"),
                     onConfirm: () => {
                         def.resolve(true);
-                        message.remove();
+                        message.remove(component.removeFromThread);
                     },
                 },
                 { context: component, onClose: () => def.resolve(false) }
