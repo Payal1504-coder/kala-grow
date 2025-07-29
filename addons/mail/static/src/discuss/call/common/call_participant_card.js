@@ -185,6 +185,7 @@ export class CallParticipantCard extends Component {
             return;
         }
         if (this.rtcSession) {
+            this.store.settings.setCameraAutoFocus(false);
             const channel = this.rtcSession.channel;
             this.rtcSession.mainVideoStreamType = this.props.cardData.type;
             if (this.rtcSession.eq(channel.activeRtcSession) && !this.props.inset) {
