@@ -71,6 +71,7 @@ class TestCloudStorageAttachmentController(HttpCaseWithUserDemo, TestCloudStorag
                                     "voice": False,
                                     "type": "cloud_storage",
                                     "url": "[url]",
+                                    "has_thumbnail": False,
                                 }
                             ],
                         },
