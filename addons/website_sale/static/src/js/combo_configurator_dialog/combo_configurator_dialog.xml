@@ -13,27 +13,59 @@
         <button name="sale_combo_configurator_cancel_button" position="attributes">
             <attribute name="t-if">!this.props.isFrontend</attribute>
         </button>
+        <div name="sale_combo_configurator_quantity_wrapper" position="attributes">
+            <attribute name="t-if">!this.props.isFrontend</attribute>
+        </div>
+        <div name="sale_combo_configurator_total_wrapper" position="attributes">
+            <attribute name="t-if">!this.props.isFrontend</attribute>
+        </div>
         <button name="sale_combo_configurator_confirm_button" position="after">
-            <button
-                name="website_sale_combo_configurator_continue_button"
-                class="btn btn-secondary flex-grow-1 flex-md-grow-0"
-                t-if="this.props.isFrontend and !this.props.options.isBuyNow"
-                t-on-click="() => this.confirm({goToCart: false})"
-                t-att-disabled="!areAllCombosSelected"
-            >
-                Continue Shopping
-            </button>
-        </button>
-        <button name="sale_combo_configurator_cancel_button" position="after">
-            <button
-                name="website_sale_combo_configurator_checkout_button"
-                class="btn btn-primary flex-grow-1 flex-md-grow-0"
-                t-if="this.props.isFrontend"
-                t-on-click="() => this.confirm({goToCart: true})"
-                t-att-disabled="!areAllCombosSelected"
-            >
-                Proceed to Checkout
-            </button>
+            <div class="d-flex flex-column-reverse flex-lg-row gap-3 w-100">
+                <div class="d-flex flex-column flex-md-row gap-2">
+                    <button
+                        name="website_sale_combo_configurator_continue_button"
+                        class="btn btn-primary w-100 w-lg-auto"
+                        t-if="this.props.isFrontend and !this.props.options.isBuyNow"
+                        t-on-click="() => this.confirm({goToCart: false})"
+                        t-att-disabled="!areAllCombosSelected"
+                    >
+                        <i class="fa fa-shopping-cart me-2"/>
+                        Add to Cart
+                    </button>
+                    <button
+                        name="website_sale_combo_configurator_checkout_button"
+                        class="btn btn-outline-primary w-100 w-lg-auto"
+                        t-if="this.props.isFrontend"
+                        t-on-click="() => this.confirm({goToCart: true})"
+                        t-att-disabled="!areAllCombosSelected"
+                    >
+                        Go to Checkout
+                        <i class="fa fa-angle-right ms-2"/>
+                    </button>
+                </div>
+                <div class="d-flex justify-content-between justify-content-md-start gap-3 align-items-center">
+                    <div t-if="props.options?.showQuantity ?? true" class="combo_configurator_quantity ps-lg-3">
+                        <QuantityButtons
+                            quantity="state.quantity"
+                            setQuantity="quantity => this.setQuantity(quantity)"
+                            isMinusButtonDisabled="state.quantity === 1"
+                            btnClasses="'d-inline-block w-auto'"
+                        />
+                    </div>
+                    <div class="w-100 w-md-auto">
+                        <span
+                            name="sale_combo_configurator_total"
+                            class="h6 mb-0"
+                            t-out="totalMessage"
+                        />
+                        <span
+                            t-if="this.props.price_info"
+                            t-out="this.props.price_info"
+                            class="text-muted"
+                        />
+                    </div>
+                </div>
+            </div>
         </button>
     </t>
 </templates>

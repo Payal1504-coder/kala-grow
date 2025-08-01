@@ -12,7 +12,7 @@ function comboItemSelector(comboItemName, extraClasses=[]) {
     return `
         .sale-combo-configurator-dialog
         .combo-item-grid
-        .product-card${extraClassesSelector}:has(.card-title:contains("${comboItemName}"))
+        .product-card${extraClassesSelector}:has(h6:contains("${comboItemName}"))
     `;
 }
 

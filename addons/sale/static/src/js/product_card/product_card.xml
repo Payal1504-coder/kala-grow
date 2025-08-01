@@ -1,35 +1,37 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <templates id="template" xml:space="preserve">
     <t t-name="sale.ProductCard">
-        <article
-            tabindex="0"
-            t-attf-class="product-card card flex-shrink-0 w-md-auto w-50 rounded cursor-pointer {{props.isSelected ? 'selected' : ''}}"
-            t-on-keypress="(event) => event.code === 'Space' ? props.onClick() : () => {}"
-            t-on-click="props.onClick"
-        >
-            <div class="card-header p-0">
-                <img
-                    class="w-100"
-                    t-att-src="props.product.image_src || `/web/image/product.product/${props.product.id}/image_256`"
-                    alt="Product Image"
-                />
-            </div>
-            <div class="card-body">
-                <div class="card-title" t-out="props.product.display_name"/>
-                <div class="card-subtitle text-muted">
-                    <div
-                        t-foreach="props.product.ptals.filter(shouldShowPtal)"
-                        t-as="ptal"
-                        t-key="ptal.id"
-                        t-out="ptal.ptalDisplayName"
+        <div class="col">
+            <article
+                tabindex="0"
+                t-attf-class="product-card d-flex align-items-start h-100 rounded p-2 cursor-pointer {{props.isSelected ? 'selected' : ''}}"
+                t-on-keypress="(event) => event.code === 'Space' ? props.onClick() : () => {}"
+                t-on-click="props.onClick"
+            >
+                <div class="w-25 border rounded ratio ratio-1x1 overflow-hidden">
+                    <img
+                        class="h-auto object-fit-cover"
+                        t-att-src="props.product.image_src || `/web/image/product.product/${props.product.id}/image_256`"
+                        alt="Product Image"
                     />
                 </div>
-                <BadgeExtraPrice
-                    t-if="props.extraPrice"
-                    price="props.extraPrice"
-                    currencyId="env.currency.id"
-                />
-            </div>
-        </article>
+                <div class="w-75 p-2">
+                    <h6 t-out="props.product.display_name"/>
+                    <div class="text-muted">
+                        <div
+                            t-foreach="props.product.ptals.filter(shouldShowPtal)"
+                            t-as="ptal"
+                            t-key="ptal.id"
+                            t-out="ptal.ptalDisplayName"
+                        />
+                    </div>
+                    <BadgeExtraPrice
+                        t-if="props.extraPrice"
+                        price="props.extraPrice"
+                        currencyId="env.currency.id"
+                    />
+                </div>
+            </article>
+        </div>
     </t>
 </templates>
