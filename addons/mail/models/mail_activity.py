@@ -406,6 +406,11 @@ class MailActivity(models.Model):
         # Rules do not apply to administrator
         if self.env.is_superuser():
             return super()._search(domain, offset, limit, order, access_rights_uid)
+        
+        # Include inactive activities when filtering on date_done
+        if any(isinstance(leaf, (list, tuple)) and len(leaf) == 3 and leaf[0] == 'date_done'
+            for leaf in domain or []):
+                self = self.with_context(active_test=False)
 
         # retrieve activities and their corresponding res_model, res_id
         self.flush_model(['res_model', 'res_id'])
