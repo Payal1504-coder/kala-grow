@@ -62,6 +62,12 @@ HTMLElement.prototype.oEnter = function (offset, firstSplit = true) {
     while (offset < this.childNodes.length) {
         splitEl.appendChild(this.childNodes[offset]);
     }
+    if (this.lastChild?.nodeName === "BR") {
+        this.appendChild(document.createElement("br"));
+    }
+    if (!isVisible(splitEl) && !splitEl.firstChild?.nodeName === "BR") {
+        splitEl.appendChild(document.createElement("br"));
+    }
     if (isBlock(this) || splitEl.hasChildNodes()) {
         this.after(splitEl);
         if (isBlock(splitEl) || isVisible(splitEl) || splitEl.textContent === '\u200B') {
