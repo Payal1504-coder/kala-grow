@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # Part of Odoo. See LICENSE file for full copyright and licensing details.
 
 import ctypes
@@ -151,6 +150,17 @@ class CtypesTerminalDriver(Driver):
         _logger.debug('%s: send_status data: %s', self.device_name, self.data, stack_info=True)
         event_manager.device_changed(self)
 
+    def _preprocess_transaction(self, transaction):
+        if transaction['amount'] <= 0:
+            self.send_status(error='The terminal cannot process negative or null transactions.', request_data=transaction)
+            return False
+
+        # Force to wait before starting the transaction if necessary
+        self._check_transaction_delay()
+        # Notify transaction start
+        self.send_status(stage='WaitingForCard', request_data=transaction)
+        return True
+
     # The following methods need to be implemented by the children classes
     @abstractmethod
     def processTransaction(self, transaction):
@@ -158,18 +168,8 @@ class CtypesTerminalDriver(Driver):
         Method implementing the transaction processing
         """
 
-    @abstractmethod
     def cancelTransaction(self, transaction):
-<<<<<<< Updated upstream
-        """
-        Method implementing the ongoing transaction request cancellation
-        """
-=======
         """Method implementing the ongoing transaction request cancellation"""
         # Force to wait before starting the transaction if necessary
         self._check_transaction_delay()
         self.send_status(stage='waitingCancel', request_data=transaction)
-<<<<<<< Updated upstream
->>>>>>> Stashed changes
-=======
->>>>>>> Stashed changes

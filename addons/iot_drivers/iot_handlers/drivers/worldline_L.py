@@ -34,7 +34,7 @@ class WorldlineDriver(CtypesTerminalDriver):
     connection_type = 'ctep'
 
     def __init__(self, identifier, device):
-        super(WorldlineDriver, self).__init__(identifier, device)
+        super().__init__(identifier, device)
         self.device_name = 'Worldline terminal %s' % self.device_identifier
         self.device_manufacturer = 'Worldline'
 
@@ -56,14 +56,8 @@ class WorldlineDriver(CtypesTerminalDriver):
         self.easyCTEP.abortTransaction.argtypes = [ctypes.c_void_p, ctypes.c_char_p]
 
     def processTransaction(self, transaction):
-        if transaction['amount'] <= 0:
-            return self.send_status(error='The terminal cannot process negative or null transactions.',
-                                    request_data=transaction)
-
-        # Force to wait before starting the transaction if necessary
-        self._check_transaction_delay()
-        # Notify transaction start
-        self.send_status(stage='WaitingForCard', request_data=transaction)
+        if not self._check_transaction(transaction):
+            return
 
         # Transaction
         merchant_receipt = create_ctypes_string_buffer()
@@ -116,9 +110,7 @@ class WorldlineDriver(CtypesTerminalDriver):
             self.send_status(disconnected=True, request_data=transaction)
 
     def cancelTransaction(self, transaction):
-        # Force to wait before starting the transaction if necessary
-        self._check_transaction_delay()
-        self.send_status(stage='waitingCancel', request_data=transaction)
+        super().cancelTransaction(transaction)
 
         error_code = create_ctypes_string_buffer()
         _logger.info("cancel transaction request")

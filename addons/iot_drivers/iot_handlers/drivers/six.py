@@ -23,7 +23,7 @@ class SixDriver(CtypesTerminalDriver):
     connection_type = 'tim'
 
     def __init__(self, identifier, device):
-        super(SixDriver, self).__init__(identifier, device)
+        super().__init__(identifier, device)
         self.device_name = 'Six terminal %s' % self.device_identifier
         self.device_manufacturer = 'Six'
 
@@ -55,11 +55,8 @@ class SixDriver(CtypesTerminalDriver):
         ]
 
     def processTransaction(self, transaction):
-        if transaction['amount'] <= 0:
-            return self.send_status(error='The terminal cannot process null transactions.', request_data=transaction)
-
-        # Notify PoS about the transaction start
-        self.send_status(stage='WaitingForCard', request_data=transaction)
+        if not self._check_transaction(transaction):
+            return
 
         # Transaction buffers
         ctypes_int_buffer_size = ctypes.c_int(CTYPES_BUFFER_SIZE)
@@ -125,7 +122,7 @@ class SixDriver(CtypesTerminalDriver):
             )
 
     def cancelTransaction(self, transaction):
-        self.send_status(stage='waitingCancel', request_data=transaction)
+        super().cancelTransaction(transaction)
         try:
             if not self.TIMAPI.six_cancel_transaction(ctypes.cast(self.dev, ctypes.c_void_p)):
                 self.send_status(stage='Cancel', error='Transaction could not be cancelled', request_data=transaction)

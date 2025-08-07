@@ -34,7 +34,7 @@ class WorldlineDriver(CtypesTerminalDriver):
     connection_type = 'ctep'
 
     def __init__(self, identifier, device):
-        super(WorldlineDriver, self).__init__(identifier, device)
+        super().__init__(identifier, device)
         self.device_name = 'Worldline terminal %s' % self.device_identifier
         self.device_manufacturer = 'Worldline'
 
@@ -57,15 +57,8 @@ class WorldlineDriver(CtypesTerminalDriver):
         self.easyCTEP.abortTransaction.argtypes = [ctypes.c_void_p, ctypes.c_char_p]
 
     def processTransaction(self, transaction):
-        if transaction['amount'] <= 0:
-            return self.send_status(
-                error='The terminal cannot process negative or null transactions.', request_data=transaction
-            )
-
-        # Force to wait before starting the transaction if necessary
-        self._check_transaction_delay()
-        # Notify transaction start
-        self.send_status(stage='WaitingForCard', request_data=transaction)
+        if not self._check_transaction(transaction):
+            return
 
         # Transaction
         merchant_receipt = create_ctypes_string_buffer()
@@ -75,8 +68,10 @@ class WorldlineDriver(CtypesTerminalDriver):
         transaction_id = transaction['TransactionID']
         transaction_amount = transaction['amount'] / 100
         transaction_action_identifier = transaction['actionIdentifier']
-        _logger.info('start transaction #%d amount: %f action_identifier: %d', transaction_id, transaction_amount,
-                     transaction_action_identifier)
+        _logger.info(
+            'start transaction #%d amount: %f action_identifier: %d',
+            transaction_id, transaction_amount, transaction_action_identifier
+        )
 
         try:
             result = self.easyCTEP.startTransaction(
@@ -92,7 +87,8 @@ class WorldlineDriver(CtypesTerminalDriver):
             _logger.debug('finished transaction #%d with result %d', transaction_id, result)
 
             self.next_transaction_min_dt = datetime.datetime.now() + datetime.timedelta(
-                seconds=self.DELAY_TIME_BETWEEN_TRANSACTIONS)
+                seconds=self.DELAY_TIME_BETWEEN_TRANSACTIONS
+            )
 
             if result == 1:
                 # Transaction successful
@@ -109,7 +105,8 @@ class WorldlineDriver(CtypesTerminalDriver):
                 error_code = error_code.value.decode('utf-8')
                 if error_code not in IGNORE_ERRORS:
                     error_msg = '%s (Error code: %s)' % (
-                        TERMINAL_ERRORS.get(error_code, 'Transaction was not processed correctly'), error_code)
+                        TERMINAL_ERRORS.get(error_code, 'Transaction was not processed correctly'), error_code
+                    )
                     self.send_status(error=error_msg, request_data=transaction)
                 # Transaction was cancelled
                 else:
@@ -126,9 +123,7 @@ class WorldlineDriver(CtypesTerminalDriver):
             )
 
     def cancelTransaction(self, transaction):
-        # Force to wait before starting the transaction if necessary
-        self._check_transaction_delay()
-        self.send_status(stage='waitingCancel', request_data=transaction)
+        super().cancelTransaction(transaction)
 
         error_code = create_ctypes_string_buffer()
         _logger.info("cancel transaction request")
@@ -139,7 +134,8 @@ class WorldlineDriver(CtypesTerminalDriver):
             if not result:
                 error_code = error_code.value.decode('utf-8')
                 error_msg = '%s (Error code: %s)' % (
-                    TERMINAL_ERRORS.get(error_code, 'Transaction could not be cancelled'), error_code)
+                    TERMINAL_ERRORS.get(error_code, 'Transaction could not be cancelled'), error_code
+                )
                 _logger.info(error_msg)
                 self.send_status(stage='Cancel', error=error_msg, request_data=transaction)
         except OSError:
