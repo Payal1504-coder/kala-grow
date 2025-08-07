@@ -29,7 +29,7 @@ export class Builder extends Component {
     static template = "html_builder.Builder";
     static components = { BlockTab, CustomizeTab, InvisibleElementsPanel };
     static props = {
-        closeEditor: { type: Function },
+        closeEditor: { type: Function, optional: true },
         reloadEditor: { type: Function, optional: true },
         onEditorLoad: { type: Function, optional: true },
         installSnippetModule: { type: Function, optional: true },
@@ -47,7 +47,9 @@ export class Builder extends Component {
     };
     static defaultProps = {
         onEditorLoad: () => {},
+        closeEditor: () => {},
         config: {},
+        reloadEditor: () => {},
     };
 
     setup() {
@@ -242,6 +244,9 @@ export class Builder extends Component {
     }
 
     async save() {
+        if (!this.editor.shared.savePlugin) {
+            return;
+        }
         this.editor.shared.operation.next(this._save.bind(this), { withLoadingEffect: false });
     }
 
@@ -298,6 +303,9 @@ export class Builder extends Component {
     }
 
     onBeforeUnload(event) {
+        if (!this.editor.shared.savePlugin) {
+            return;
+        }
         if (!this.isSaving && this.editor.shared.history.canUndo()) {
             event.preventDefault();
             event.returnValue = "Unsaved changes";
@@ -305,6 +313,9 @@ export class Builder extends Component {
     }
 
     async onBeforeLeave() {
+        if (!this.editor.shared.savePlugin) {
+            return true;
+        }
         if (this.editor.shared.history.canUndo()) {
             let continueProcess = true;
             await new Promise((resolve) => {
