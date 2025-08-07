@@ -74,6 +74,7 @@ class BuilderContainer extends Component {
     static components = { Builder, LocalOverlayContainer };
     static props = {
         content: String,
+        editableSelector: String,
         headerContent: String,
         Plugins: Array,
         onEditorLoad: Function,
@@ -114,6 +115,7 @@ class BuilderContainer extends Component {
                 this.state.isMobile = !this.state.isMobile;
             },
             overlayRef: () => {},
+            editableSelector: this.props.editableSelector,
             iframeLoaded: this.iframeLoaded,
             isMobile: this.state.isMobile,
             Plugins: this.props.Plugins,
@@ -142,13 +144,16 @@ class IrUiView extends models.Model {
  */
 export async function setupHTMLBuilder(
     content = "",
-    { headerContent = "", snippetContent, dropzoneSelectors, styleContent } = {}
+    { editableSelector, headerContent = "", snippetContent, dropzoneSelectors, styleContent } = {}
 ) {
     defineMailModels(); // fuck this shit
 
     defineModels([IrUiView]);
 
     patchWithCleanupImg();
+    if (editableSelector === undefined) {
+        editableSelector = "#wrapwrap";
+    }
 
     // const snippetsDescription = { name: "Test", groupName: "a", content: snippetContentStr };
     // [{ name: "Test", groupName: "a", content: snippetContentStr }];
@@ -210,6 +215,7 @@ export async function setupHTMLBuilder(
     const comp = await mountWithCleanup(BuilderContainer, {
         props: {
             content,
+            editableSelector,
             headerContent,
             Plugins,
             onEditorLoad: (editor) => {
