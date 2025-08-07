@@ -42,6 +42,7 @@ export class Builder extends Component {
         config: { type: Object, optional: true },
         getThemeTab: { type: Function, optional: true },
         editableSelector: { type: String },
+        themeTabDisplayName: { type: String, optional: true },
         toggleFullscreen: { type: Function, optional: true },
         toggleCodeView: { type: Function, optional: true },
     };
@@ -220,6 +221,10 @@ export class Builder extends Component {
         await Promise.all(getStatePromises);
         const isLastTriggerId = this.lastTrigerUpdateId === currentTriggerId;
         resolve(isLastTriggerId);
+    }
+
+    get themeTabDisplayName() {
+        return this.props.themeTabDisplayName ?? _t("Theme");
     }
 
     get displayOnlyCustomizeTab() {
