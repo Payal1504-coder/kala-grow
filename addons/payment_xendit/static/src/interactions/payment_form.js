@@ -3,11 +3,15 @@
 import { loadJS } from '@web/core/assets';
 import { _t } from '@web/core/l10n/translation';
 import { rpc, RPCError } from '@web/core/network/rpc';
+import { patch } from '@web/core/utils/patch';
 
-import paymentForm from '@payment/js/payment_form';
+import { PaymentForm } from '@payment/interactions/payment_form';
 
-paymentForm.include({
-    xenditData: undefined,
+patch(PaymentForm.prototype, {
+    setup() {
+        super.setup(...arguments);
+        this.xenditData = {}; // Store the form and public key of each instantiated Card method.
+    },
 
     // #=== DOM MANIPULATION ===#
 
@@ -25,12 +29,11 @@ paymentForm.include({
      */
     async _prepareInlineForm(providerId, providerCode, paymentOptionId, paymentMethodCode, flow) {
         if (providerCode !== 'xendit' || paymentMethodCode !== 'card') {
-            this._super(...arguments);
+            await super._prepareInlineForm(...arguments);
             return;
         }
 
         // Check if instantiation of the inline form is needed.
-        this.xenditData ??= {}; // Store the form and public key of each instantiated Card method.
         if (flow === 'token') {
             return; // No inline form for tokens.
         } else if (this.xenditData[paymentOptionId]) {
@@ -51,7 +54,7 @@ paymentForm.include({
         };
 
         // Load the SDK.
-        await loadJS('https://js.xendit.co/v1/xendit.min.js');
+        await this.waitFor(loadJS('https://js.xendit.co/v1/xendit.min.js'));
         Xendit.setPublishableKey(this.xenditData[paymentOptionId].publicKey)
     },
 
@@ -71,7 +74,7 @@ paymentForm.include({
     async _initiatePaymentFlow(providerCode, paymentOptionId, paymentMethodCode, flow) {
         if (providerCode !== 'xendit' || flow === 'token' || paymentMethodCode !== 'card') {
             // Tokens are handled by the generic flow and other payment methods have no inline form.
-            await this._super(...arguments);
+            await super._initiatePaymentFlow(...arguments);
             return;
         }
 
@@ -96,7 +99,7 @@ paymentForm.include({
             this._enableButton(); // The submit button is disabled at this point, enable it.
             return;
         }
-        await this._super(...arguments);
+        await super._initiatePaymentFlow(...arguments);
     },
 
     /**
@@ -112,7 +115,7 @@ paymentForm.include({
      */
     async _processDirectFlow(providerCode, paymentOptionId, paymentMethodCode, processingValues) {
         if (providerCode !== 'xendit') {
-            this._super(...arguments);
+            await super._processDirectFlow(...arguments);
             return;
         }
 
@@ -123,7 +126,7 @@ paymentForm.include({
                 is_multiple_use: processingValues['should_tokenize'],
                 amount: processingValues['rounded_amount'],
             },
-            (err, token) =>  
+            async (err, token) =>
                 {
                     // For multiple use tokens, we have to create an authentication first before
                     // charging.
@@ -131,12 +134,12 @@ paymentForm.include({
                         Xendit.card.createAuthentication({
                             amount: processingValues.amount,
                             token_id: token.id
-                        }, (err, result) => {
-                            this._xenditHandleResponse(err, result, processingValues, 'auth')
+                        }, async (err, result) => {
+                            await this._xenditHandleResponse(err, result, processingValues, 'auth');
                         })
                     }
                     else {
-                        this._xenditHandleResponse(err, token, processingValues, 'token')
+                        await this._xenditHandleResponse(err, token, processingValues, 'token');
                     }
                 },
         );
@@ -152,7 +155,7 @@ paymentForm.include({
      * @param {string} mode - The mode of the charge: 'auth' or 'token'.
      * @return {void}
      */
-    _xenditHandleResponse(err, token, processingValues, mode) {
+    async _xenditHandleResponse(err, token, processingValues, mode) {
         if (err) {
             let errMessage = err.message;
 
@@ -179,16 +182,17 @@ paymentForm.include({
             else { // 'token'
                 payload['token_ref'] = token.id;
             }
-            rpc('/payment/xendit/payment', payload).then(() => {
-                window.location = '/payment/status'
-            }).catch(error => {
+            try {
+                await rpc('/payment/xendit/payment', payload);
+                window.location = '/payment/status';
+            } catch(error) {
                 if (error instanceof RPCError) {
                     this._displayErrorDialog(_t("Payment processing failed"), error.data.message);
                     this._enableButton();
                 } else {
                     return Promise.reject(error);
                 }
-            })
+            }
         } else if (token.status === 'FAILED') {
             this._displayErrorDialog(_t("Payment processing failed"), token.failure_reason);
             document.querySelector('#three-ds-container').style.display = 'none';

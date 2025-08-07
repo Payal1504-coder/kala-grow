@@ -3,13 +3,16 @@
 import { loadJS } from '@web/core/assets';
 import { _t } from '@web/core/l10n/translation';
 import { rpc, RPCError } from '@web/core/network/rpc';
+import { patch } from '@web/core/utils/patch';
 
-import paymentForm from '@payment/js/payment_form';
+import { PaymentForm } from '@payment/interactions/payment_form';
 
-paymentForm.include({
-    selectedOptionId: undefined,
-    paypalData: undefined,
-
+patch(PaymentForm.prototype, {
+    setup() {
+        super.setup(...arguments);
+        this.paypalData = {}; // Store the component of each instantiated payment method.
+        this.selectedOptionId = undefined;
+    },
     // #=== DOM MANIPULATION ===#
 
     /**
@@ -24,7 +27,7 @@ paymentForm.include({
         if (providerCode !== 'paypal') {
             document.getElementById('o_paypal_button_container').classList.add('d-none');
         }
-        this._super(...arguments);
+        await super._expandInlineForm(...arguments);
     },
 
     /**
@@ -51,7 +54,7 @@ paymentForm.include({
      */
     async _prepareInlineForm(providerId, providerCode, paymentOptionId, paymentMethodCode, flow) {
         if (providerCode !== 'paypal') {
-            this._super(...arguments);
+            await super._prepareInlineForm(...arguments);
             return;
         }
 
@@ -134,13 +137,13 @@ paymentForm.include({
      * @return {void}
      */
     async _paypalOnClick() {
-        await this._submitForm(new Event("PayPalClickEvent"));
+        await this.waitFor(this.submitForm(new Event("PayPalClickEvent")));
         return this.paypalData[this.selectedOptionId].paypalOrderId;
     },
 
     _processDirectFlow(providerCode, paymentOptionId, paymentMethodCode, processingValues) {
         if (providerCode !== 'paypal') {
-            this._super(...arguments);
+            super._processDirectFlow(...arguments);
             return;
         }
         this.paypalData[paymentOptionId].paypalOrderId = processingValues['order_id'];
@@ -156,21 +159,22 @@ paymentForm.include({
      */
     async _paypalOnApprove(data) {
         const orderID = data.orderID;
-
-        await rpc('/payment/paypal/complete_order', {
-            'order_id': orderID,
-            'reference': this.paypalData[this.selectedOptionId].paypalTxRef,
-        }).then(() => {
+        try{
+            await rpc('/payment/paypal/complete_order', {
+                'order_id': orderID,
+                'reference': this.paypalData[this.selectedOptionId].paypalTxRef,
+            });
             // Close the PayPal buttons that were rendered
             this.paypalData[this.selectedOptionId]['enabledButton'].close();
             window.location = '/payment/status';
-        }).catch(error => {
+        }
+        catch(error) {
             if (error instanceof RPCError) {
                 this._displayErrorDialog(_t("Payment processing failed"), error.data.message);
                 this._enableButton(); // The button has been disabled before initiating the flow.
             }
             return Promise.reject(error);
-        })
+        }
     },
 
     /**
