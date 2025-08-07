@@ -18,6 +18,7 @@ import {
 import { isBrowserFirefox } from "@web/core/browser/feature_detection";
 import { registry } from "@web/core/registry";
 import { uniqueId } from "@web/core/utils/functions";
+import { renderToFragment } from "@web/core/utils/render";
 
 export function patchWithCleanupImg() {
     const defaultImg =
@@ -92,7 +93,22 @@ class BuilderContainer extends Component {
                 }
 
                 const el = this.iframeRef.el;
-                el.contentDocument.body.innerHTML = `<div id="wrapwrap">${this.props.headerContent}<div id="wrap" class="oe_structure oe_empty" data-oe-model="ir.ui.view" data-oe-id="539" data-oe-field="arch">${this.props.content}</div></div>`;
+                el.contentDocument.body.replaceChildren(
+                    ...renderToFragment(
+                        xml`
+                            <div id="wrapwrap">
+                                <t t-out="headerContent"/>
+                                <div id="wrap" class="oe_structure oe_empty" data-oe-model="ir.ui.view" data-oe-id="539" data-oe-field="arch">
+                                    <t t-out="content"/>
+                                </div>
+                            </div>
+                        `,
+                        {
+                            headerContent: this.props.headerContent,
+                            content: this.props.content,
+                        }
+                    ).childNodes
+                );
                 resolve(el);
             });
         });
@@ -131,14 +147,13 @@ class IrUiView extends models.Model {
 /**
  * @typedef { import("@html_editor/editor").Editor } Editor
  *
- * @param {String} content
+ * @param {String} content if it contains html, it should be constructed with ``markup`...` ``
  * @param {Object} options
- * @param {String} options.headerContent
+ * @param {String} options.headerContent if it contains html, it should be constructed with ``markup`...` ``
  * @param {*} options.snippetContent
  * @param {*} options.dropzoneSelectors
  * @param {*} options.styleContent
  * @returns {Promise<{ editor: Editor, contentEl: HTMLElement, builderEl: HTMLElement, snippetContent: String}>}
-}}
  */
 export async function setupHTMLBuilder(
     content = "",
@@ -229,7 +244,7 @@ export async function setupHTMLBuilder(
     await animationFrame();
     return {
         editor: attachedEditor,
-        contentEl: comp.iframeRef.el.contentDocument.body.firstChild.firstChild,
+        contentEl: comp.iframeRef.el.contentDocument.body.firstChild.lastChild,
         builderEl: comp.env.builderRef.el.querySelector(".o-website-builder_sidebar"),
         snippetContent: snippets.snippet_content.join(""),
     };
