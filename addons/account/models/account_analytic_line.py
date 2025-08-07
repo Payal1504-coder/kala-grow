@@ -91,6 +91,10 @@ class AccountAnalyticLine(models.Model):
     def create(self, vals):
         analytic_lines = super().create(vals)
         analytic_lines.move_line_id._update_analytic_distribution()
+        if self.env.context.get('import_file') and (to_remove := analytic_lines.filtered(lambda l: l.move_line_id)):
+            # Delete analytic line created at move import, after setting the analytic distribution in the draft aml
+            to_remove.with_context(skip_analytic_sync=True).unlink()
+            return analytic_lines - to_remove
         return analytic_lines
 
     def write(self, vals):
