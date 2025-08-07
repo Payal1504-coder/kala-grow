@@ -48,6 +48,16 @@ class WebsiteSaleCollect(WebsiteSale):
             )
         return res
 
+    def _get_shop_payment_values(self, order, **kwargs):
+        """ Override of `website_sale` to change the payment button label from "Pay now"
+        to "Confirm" if pay_on_site is the only available method. In cases where multiple methods
+        are available, the label is updated on the front-end. """
+        values = super()._get_shop_payment_values(order, **kwargs)
+        payment_methods_sudo = values['payment_methods_sudo']
+        if payment_methods_sudo and all(pm.code == 'pay_on_site' for pm in payment_methods_sudo):
+            values['submit_button_label'] = _("Confirm")
+        return values
+
     def _get_shop_payment_errors(self, order):
         """ Override of `website_sale` to includes errors if no pickup location is selected or some
         products are unavailable. """
