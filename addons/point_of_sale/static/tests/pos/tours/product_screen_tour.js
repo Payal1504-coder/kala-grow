@@ -771,11 +771,69 @@ registry.category("web_tour.tours").add("test_one_attribute_value_scan_barcode",
             Chrome.startPoS(),
             Dialog.confirm("Open Register"),
 
+<<<<<<< bde7a4b07d0445f1f7e908cae3d4a293b7a29043
             scan_barcode("1234567"),
             ProductScreen.selectedOrderlineHas("Product Test", "1.0", "10", "Large, Red"),
+||||||| 4ea0e0eabc9fd386266ae4dbd9c252eab3901bb4
+            ProductScreen.searchProduct("12341357"),
+            ProductScreen.productIsDisplayed("Product with Attributes", 0),
+            ProductScreen.clickDisplayedProduct("Product with Attributes"),
+            ProductScreen.selectedOrderlineHas(
+                "Product with Attributes",
+                "1.0",
+                "10.0",
+                "Value 1, Value 3, Value 5, Value 7"
+            ),
+=======
+            // Step 1: Search and add first variant
+            ProductScreen.searchProduct("12341357"),
+            ProductScreen.productIsDisplayed("Product with Attributes", 0),
+            ProductScreen.clickDisplayedProduct("Product with Attributes"),
+            ProductScreen.selectedOrderlineHas(
+                "Product with Attributes",
+                "1.0",
+                "10.0",
+                "Value 1, Value 3, Value 5, Value 7"
+            ),
+            // Step 2: Search and add product without attributes (used to delay UI update)
+            ProductScreen.searchProduct("987654321"),
+            {
+                content: "Wait for the product without attributes to be visible",
+                trigger: '.product:contains("Product without Attributes")',
+            },
+            ProductScreen.clickDisplayedProduct("Product without Attributes"),
+            ProductScreen.selectedOrderlineHas("Product without Attributes", "1.0"),
+>>>>>>> 6ebbd537a33aa1e0ffd4bc5340338f8197b268c3
 
+<<<<<<< bde7a4b07d0445f1f7e908cae3d4a293b7a29043
             scan_barcode("1234568"),
             ProductScreen.selectedOrderlineHas("Product Test", "1.0", "10", "Large, Blue"),
+||||||| 4ea0e0eabc9fd386266ae4dbd9c252eab3901bb4
+            ProductScreen.searchProduct("123424689"),
+            ProductScreen.productIsDisplayed("Product with Attributes", 0).map(negateStep),
+            ProductScreen.searchProduct("12342468"),
+            ProductScreen.productIsDisplayed("Product with Attributes", 0),
+            ProductScreen.clickDisplayedProduct("Product with Attributes"),
+            ProductScreen.selectedOrderlineHas(
+                "Product with Attributes",
+                "1.0",
+                "10.0",
+                "Value 2, Value 4, Value 6, Value 8"
+            ),
+=======
+            // Step 3: Search and add second variant of the original product
+            ProductScreen.searchProduct("123424689"),
+            ProductScreen.productIsDisplayed("Product with Attributes", 0).map(negateStep),
+            ProductScreen.searchProduct("12342468"),
+            ProductScreen.productIsDisplayed("Product with Attributes", 0),
+            ProductScreen.clickDisplayedProduct("Product with Attributes"),
+            ProductScreen.selectedOrderlineHas(
+                "Product with Attributes",
+                "1.0",
+                "10.0",
+                "Value 2, Value 4, Value 6, Value 8"
+            ),
+>>>>>>> 6ebbd537a33aa1e0ffd4bc5340338f8197b268c3
 
             Chrome.endTour(),
         ].flat(),
