@@ -582,9 +582,15 @@ patch(PosStore.prototype, {
     },
 
     computeDiscountProductIdsForAllRewards(data) {
-        const products = this.models[data.model].readMany(data.ids);
+        const productsSerialized = this.models[data.model].readMany(data.ids).map((p) => {
+            return {
+                product: p,
+                serialized: p.serialize(),
+            };
+        });
+
         for (const reward of this.models["loyalty.reward"].getAll()) {
-            this.compute_discount_product_ids(reward, products);
+            this.compute_discount_product_ids(reward, undefined, productsSerialized);
         }
     },
 
@@ -603,7 +609,8 @@ patch(PosStore.prototype, {
         }
     },
 
-    compute_discount_product_ids(reward, products) {
+    compute_discount_product_ids(reward, products, productsSerialized = undefined) {
+        // TODO: remove products parameter in master
         const reward_product_domain = JSON.parse(reward.reward_product_domain);
         if (!reward_product_domain) {
             return;
@@ -614,7 +621,12 @@ patch(PosStore.prototype, {
         try {
             reward.update({
                 all_discount_product_ids: [
-                    ["link", ...products.filter((p) => domain.contains(p.serialize()))],
+                    [
+                        "link",
+                        ...productsSerialized
+                            .filter((p) => domain.contains(p.serialized))
+                            .map((p) => p.product),
+                    ],
                 ],
             });
         } catch (error) {
