@@ -1,10 +1,6 @@
-import { _t } from "@web/core/l10n/translation";
 import { cookie } from "@web/core/browser/cookie";
+import { _t } from "@web/core/l10n/translation";
 import { rpc } from "@web/core/network/rpc";
-import { utils as uiUtils } from "@web/core/ui/ui_service";
-import { scrollTo } from "@web/core/utils/scrolling";
-
-import SurveyPreloadImageMixin from "@survey/js/survey_preload_image_mixin";
 import { ConfirmationDialog } from "@web/core/confirmation_dialog/confirmation_dialog";
 import {
     deserializeDate,
@@ -14,12 +10,16 @@ import {
     serializeDateTime,
     serializeDate,
 } from "@web/core/l10n/dates";
+import { registry } from "@web/core/registry";
+import { utils as uiUtils } from "@web/core/ui/ui_service";
 import { resizeTextArea } from "@web/core/utils/autoresize";
 import { Interaction } from "@web/public/interaction";
-import { registry } from "@web/core/registry";
-import { fadeIn, fadeOut } from "@survey/utils";
 import { redirect } from "@web/core/utils/urls";
-import { sprintf } from "@web/core/utils/strings";
+import { scrollTo } from "@web/core/utils/scrolling";
+
+import SurveyPreloadImageMixin from "@survey/js/survey_preload_image_mixin";
+import { fadeIn, fadeOut } from "@survey/utils";
+
 const { DateTime } = luxon;
 
 export class SurveyForm extends Interaction {
@@ -65,7 +65,23 @@ export class SurveyForm extends Interaction {
         this.dialog = this.services.dialog;
         this.fadeInOutDelay = 400;
         this.formEl = this.el.querySelector("form.o_survey-fill-form");
-        this.options = this.services.survey.options;
+        const optionsData = this.el.querySelector("form.o_survey-fill-form").dataset;
+        this.options = {
+            scoringType: optionsData.scoringType,
+            answerToken: optionsData.answerToken,
+            surveyToken: optionsData.surveyToken,
+            usersCanGoBack: !!optionsData.usersCanGoBack,
+            sessionInProgress: !!optionsData.sessionInProgress,
+            isStartScreen: !!optionsData.isStartScreen,
+            readonly: !!optionsData.readonly,
+            hasAnswered: !!optionsData.hasAnswered,
+            isPageDescription: !!optionsData.isPageDescription,
+            questionsLayout: optionsData.questionsLayout,
+            triggeredQuestionsByAnswer: JSON.parse(optionsData.triggeredQuestionsByAnswer),
+            triggeringAnswersByQuestion: JSON.parse(optionsData.triggeringAnswersByQuestion),
+            selectedAnswers: JSON.parse(optionsData.selectedAnswers),
+            refreshBackground: !!optionsData.refreshBackground,
+        };
         this.readonly = this.options.readonly;
         this.selectedAnswers = this.options.selectedAnswers;
         this.imgZoomer = false;
@@ -186,53 +202,47 @@ export class SurveyForm extends Interaction {
             return;
         }
 
-        const key = ev.key;
-        switch (key) {
-            case "Enter":
-            case "ArrowRight": {
-                ev.preventDefault();
-                if (this.showingCorrectAnswers) {
-                    this.showingCorrectAnswers = false;
-                    this.nextScreen(this.nextScreenPromise, this.nextScreenOptions);
-                    return;
-                }
-                if (this.preventEnterSubmit) {
-                    return;
-                }
-                this.submitForm({
-                    isFinish: !!this.el.querySelector("button[value='finish']"),
-                    nextSkipped: this.el.querySelector("button[value='next_skipped']")
-                        ? ev.key === "Enter"
-                        : false,
-                });
+        if (ev.key === "Enter" || ev.key === "ArrowRight") {
+            // Enter or arrow-right: go Next
+            ev.preventDefault();
+            if (this.showingCorrectAnswers) {
+                this.showingCorrectAnswers = false;
+                this.nextScreen(this.nextScreenPromise, this.nextScreenOptions);
                 return;
             }
-            case "ArrowLeft": {
-                if (this.showingCorrectAnswers) {
-                    return;
-                }
-                // arrow-left: previous (if available)
-                // It's easier to actually click on the button (if in the DOM) as it contains necessary
-                // data that are used in the event handler.
-                // Again, global selector necessary since the navigation is outside of the form.
-                document.querySelector(".o_survey_navigation_submit[value='previous']")?.click();
+            if (this.preventEnterSubmit) {
                 return;
             }
-            default: {
-                if (this.showingCorrectAnswers || !key.match(/[a-z]/i)) {
-                    return;
-                }
-                const choiceInputEl = this.el.querySelector(
-                    `input[data-selection-key=${key.toUpperCase()}]`
-                );
-                if (choiceInputEl) {
-                    choiceInputEl.checked = !choiceInputEl.checked;
-                    this.triggerEvent(choiceInputEl, "change");
-                    // Avoid selection key to be typed into the textbox if 'other' is selected by key
-                    ev.preventDefault();
-                }
+            this.submitForm({
+                isFinish: !!this.el.querySelector("button[value='finish']"),
+                nextSkipped: this.el.querySelector("button[value='next_skipped']")
+                    ? ev.key === "Enter"
+                    : false,
+            });
+            return;
+        }
+        if (ev.key === "ArrowLeft") {
+            // arrow-left: previous (if available)
+            if (this.showingCorrectAnswers) {
                 return;
             }
+            // It's easier to actually click on the button (if in the DOM) as it contains necessary
+            // data that are used in the event handler.
+            // Again, global selector necessary since the navigation is outside of the form.
+            document.querySelector(".o_survey_navigation_submit[value='previous']")?.click();
+            return;
+        }
+        if (this.showingCorrectAnswers || !ev.key.match(/[a-z]/i)) {
+            return;
+        }
+        const choiceInputEl = this.el.querySelector(
+            `input[data-selection-key=${ev.key.toUpperCase()}]`
+        );
+        if (choiceInputEl) {
+            choiceInputEl.checked = !choiceInputEl.checked;
+            this.triggerEvent(choiceInputEl, "change");
+            // Avoid selection key to be typed into the textbox if 'other' is selected by key
+            ev.preventDefault();
         }
     }
 
@@ -245,7 +255,7 @@ export class SurveyForm extends Interaction {
      *
      * @param {Event} ev
      */
-    onChoiceItemChange(ev) {
+    async onChoiceItemChange(ev) {
         const targetEl = ev.currentTarget;
         let questionEl = targetEl.closest(".o_survey_form_choice");
         if (!questionEl) {
@@ -302,7 +312,7 @@ export class SurveyForm extends Interaction {
             targetEl.classList.contains("o_survey_js_form_other_comment") ||
             targetEl.closest(".js_question-wrapper").querySelector(".o_survey_comment");
         if (!questionHasComment) {
-            this.submitForm({
+            await this.submitForm({
                 nextSkipped: !!questionEl.dataset.isSkippedQuestion,
             });
         }
@@ -508,6 +518,7 @@ export class SurveyForm extends Interaction {
      *
      * @param {Array} [options]
      * @param {Integer} [options.previousPageId] navigates to page id
+     * @param {Boolean} [options.nextSkipped] navigates to next skipped page or question
      * @param {Boolean} [options.skipValidation] skips JS validation
      * @param {Boolean} [options.initTime] will force the re-init of the timer after next
      *   screen transition
@@ -839,7 +850,6 @@ export class SurveyForm extends Interaction {
             }
         }
         if (Object.keys(errors).length > 0) {
-            console.log("show errors");
             this.showErrors(errors);
             return false;
         }
@@ -858,6 +868,8 @@ export class SurveyForm extends Interaction {
     // -------------------------------------------------------------------------
     /**
      * For each type of question, extract the answer from inputs or textarea (comment or answer)
+     * @param {FormData} formData
+     * @param {Object} params
      */
     prepareSubmitValues(formData, params) {
         for (const [key, value] of formData) {
@@ -1033,7 +1045,7 @@ export class SurveyForm extends Interaction {
         }
         const data = this.breadcrumbEl.dataset;
         this.breadcrumbData = {
-            canGoBack: !!data.canGoBack,
+            surveyCanGoBack: !!data.canGoBack,
             pages: JSON.parse(data.pages),
         };
         this.showBreadcrumb = true;
@@ -1163,31 +1175,25 @@ export class SurveyForm extends Interaction {
     }
 
     async checkIsOnMainTab() {
-        const check = (shouldReloadMasterTab) =>
-            new Promise(async (resolve) => {
-                const isOnMainTab = await this.services.multi_tab.isOnMainTab();
-                if (isOnMainTab) {
-                    // Force reload the page when survey is ready to be followed, to force restart long polling
-                    if (shouldReloadMasterTab) {
-                        window.location.reload();
-                    }
-                    return resolve();
+        const check = async (shouldReloadMasterTab) => {
+            if (await this.services.multi_tab.isOnMainTab()) {
+                // Force reload the page when survey is ready to be followed, to force restart long polling
+                if (shouldReloadMasterTab) {
+                    window.location.reload();
                 }
-                this.dialog.add(ConfirmationDialog, {
-                    title: _t("A problem has occurred"),
-                    body: sprintf(
-                        _t(`To take this survey, please close all other tabs on %s`),
-                        window.location.hostname
-                    ),
-                    confirmLabel: _t("Continue here"),
-                    confirm: () => {
-                        this.waitForTimeout(() => check(true), 500);
-                    },
-                    dismiss: () => {
-                        this.waitForTimeout(() => check(true), 500);
-                    },
-                });
+                return;
+            }
+            const checkAgain = () => this.waitForTimeout(() => check(true), 1000);
+            this.dialog.add(ConfirmationDialog, {
+                title: _t("A problem has occurred"),
+                body: _t("To take this survey, please close all other tabs on %(hostname)s",
+                    { hostname: window.location.hostname }
+                ),
+                confirmLabel: _t("Continue here"),
+                confirm: checkAgain,
+                dismiss: checkAgain,
             });
+        };
         return check(false);
     }
 
@@ -1383,10 +1389,10 @@ export class SurveyForm extends Interaction {
         formEl.querySelector("button[type='submit']").classList.add("d-none");
         const nextPageButtonEl = formEl.querySelector("button[id='next_page']");
         nextPageButtonEl.classList.remove("d-none");
-        this.addListener(nextPageButtonEl, "click", (ev) => {
+        this.addListener(nextPageButtonEl, "click", async (ev) => {
             ev.preventDefault();
             this.showingCorrectAnswers = false;
-            this.nextScreen(submitPromise, options);
+            return this.nextScreen(submitPromise, options);
         });
     }
 

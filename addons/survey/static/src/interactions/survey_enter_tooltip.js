@@ -1,7 +1,7 @@
-import { Interaction } from "@web/public/interaction";
-import { registry } from "@web/core/registry";
-import { _t } from "@web/core/l10n/translation";
 import { isMacOS } from "@web/core/browser/feature_detection";
+import { _t } from "@web/core/l10n/translation";
+import { registry } from "@web/core/registry";
+import { Interaction } from "@web/public/interaction";
 
 export class SurveyEnterTooltip extends Interaction {
     static selector = ".o_survey_form #enter-tooltip";
@@ -23,8 +23,12 @@ export class SurveyEnterTooltip extends Interaction {
 
     setup() {
         this.isMac = isMacOS();
-        this.enterTooltipText = this.el.textContent;
-        this.options = this.services.survey.options;
+        this.defaultText = _t("or press Enter");
+        this.otherText = isMacOS() ? _t("or press ⌘+Enter") : _t("or press CTRL+Enter");
+        this.enterTooltipText = this.defaultText;
+        const { questionsLayout } =
+            document.querySelector("form.o_survey-fill-form")?.dataset || {};
+        this.surveyQuestionsLayout = questionsLayout;
     }
 
     start() {
@@ -44,10 +48,10 @@ export class SurveyEnterTooltip extends Interaction {
     }
 
     updateTooltip(isTextbox) {
-        this.enterTooltipText = _t("or press Enter");
-        if (["one_page", "page_per_section"].includes(this.options.questionsLayout) || isTextbox) {
-            this.enterTooltipText = this.isMac ? _t("or press ⌘+Enter") : _t("or press CTRL+Enter");
-        }
+        this.enterTooltipText =
+            isTextbox || ["one_page", "page_per_section"].includes(this.surveyQuestionsLayout)
+                ? this.otherText
+                : this.defaultText;
     }
 }
 

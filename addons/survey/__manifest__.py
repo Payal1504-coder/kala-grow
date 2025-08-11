@@ -79,7 +79,6 @@ sent mails with personal token for the invitation of the survey.
             'survey/static/src/xml/survey_paginated_results_rows_template.xml',
             'survey/static/src/js/survey_timer.js',  # TODO: remove once session_manage has been translated into interaction
             'survey/static/src/interactions/*',
-            'survey/static/src/survey_service.js',
         ],
         'survey.survey_user_input_session_assets': [
             'survey/static/src/js/survey_session_colors.js',

@@ -18,7 +18,16 @@ export class SurveyTimer extends Interaction {
                 deserializeDateTime(serverTime)
             ).milliseconds;
         }
+        this.setupTimer();
+    }
 
+    /**
+    * Two responsabilities : Validate that time limit is not exceeded and Run timer otherwise.
+    * If end-user's clock OR the system clock  is de-synchronized before the survey is started, we apply the
+    * difference in timer (if time difference is more than 5 seconds) so that we can
+    * display the 'absolute' counter
+    */
+    setupTimer() {
         this.countDownDate = DateTime.fromISO(this.timer, { zone: "utc" }).plus({
             minutes: this.timeLimitMinutes,
         });

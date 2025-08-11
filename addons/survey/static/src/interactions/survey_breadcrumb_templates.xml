@@ -3,7 +3,7 @@
 
 <t t-name="survey.survey_breadcrumb_template">
     <ol class="breadcrumb justify-content-end bg-transparent">
-        <t t-set="canGoBack" t-value="canGoBack"/>
+        <t t-set="canGoBack" t-value="surveyCanGoBack"/>
         <t t-foreach="pages" t-as="page" t-key="page_index">
             <t t-set="isActivePage" t-value="page.id === currentPageId"/>
             <li t-att-class="'breadcrumb-item' + (isActivePage ? ' active fw-bold' : '')"
