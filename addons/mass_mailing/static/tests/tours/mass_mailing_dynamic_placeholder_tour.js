@@ -44,7 +44,7 @@ registry.category("web_tour.tours").add('mass_mailing_dynamic_placeholder_tour',
         },
         {
             content: "Click on the the dynamic placeholder powerBox options",
-            trigger: '.oe-powerbox-commandName:contains("Dynamic Placeholder")',
+            trigger: '.o-we-command-name:contains("Dynamic Placeholder")',
             run: "click",
         },
         {

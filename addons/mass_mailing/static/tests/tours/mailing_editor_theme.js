@@ -116,6 +116,11 @@ registry.category("web_tour.tours").add('mailing_editor_theme', {
             run: "click",
         },
         {
+            content: "Open Solid tab",
+            trigger: ".btn-tab.solid-tab",
+            run: "click",
+        },
+        {
             content: "Pick a color",
             trigger: '.o_font_color_selector button[data-color="o-color-1"]',
             run: "click",

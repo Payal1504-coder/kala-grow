@@ -21,7 +21,7 @@ registry.category("web_tour.tours").add('snippets_mailing_menu_tabs', {
     },
     {
         content: "Click on the 'Design' tab.",
-        trigger: '.button[data-name="theme"]',
+        trigger: 'button[data-name="theme"]',
         run: "click",
     },
     {
@@ -35,7 +35,7 @@ registry.category("web_tour.tours").add('snippets_mailing_menu_tabs', {
     },
     {
         content: "Click on the 'Design' tab.",
-        trigger: '.button[data-name="theme"]',
+        trigger: 'button[data-name="theme"]',
         run: "click",
     },
     {
