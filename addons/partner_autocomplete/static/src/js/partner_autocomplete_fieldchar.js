@@ -65,6 +65,26 @@ export class PartnerAutoCompleteCharField extends CharField {
             data.company[logoField] = data.logo;
         }
 
+<<<<<<< d46073c818091221b0086011927fe1cbeda656f1
+||||||| 98d1c637e53fbc560a2ed091e4b83e608a6cae30
+        // Format the many2one fields
+        const many2oneFields = ['country_id', 'state_id'];
+        many2oneFields.forEach((field) => {
+            if (data.company[field]) {
+                data.company[field] = [data.company[field].id, data.company[field].display_name];
+            }
+        });
+
+=======
+        // Format the many2one fields
+        const many2oneFields = ['country_id', 'state_id', 'industry_id'];
+        many2oneFields.forEach((field) => {
+            if (data.company[field]) {
+                data.company[field] = [data.company[field].id, data.company[field].display_name];
+            }
+        });
+
+>>>>>>> 95ae41d764251d867434ab17047ca59452c09fe7
         // Save UNSPSC codes (tags)
         const unspsc_codes = data.company.unspsc_codes
 
