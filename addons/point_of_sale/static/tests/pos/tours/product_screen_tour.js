@@ -19,6 +19,14 @@ import * as combo from "@point_of_sale/../tests/pos/tours/utils/combo_popup_util
 import { generatePreparationReceipts } from "@point_of_sale/../tests/pos/tours/utils/preparation_receipt_util";
 import * as Utils from "@point_of_sale/../tests/pos/tours/utils/common";
 import * as BackendUtils from "@point_of_sale/../tests/pos/tours/utils/backend_utils";
+<<<<<<< 109bff656720a2601b90a0d52442d7d78a3d3e33
+||||||| 54801d8118ea9e3ead876b14350e2f21dadaf564
+import * as combo from "@point_of_sale/../tests/pos/tours/utils/combo_popup_util";
+import { generatePreparationReceiptElement } from "@point_of_sale/../tests/pos/tours/utils/preparation_receipt_util";
+=======
+import * as combo from "@point_of_sale/../tests/pos/tours/utils/combo_popup_util";
+import { checkPreparationTicketData } from "@point_of_sale/../tests/pos/tours/utils/preparation_receipt_util";
+>>>>>>> 6090b550f613f422ab0462c3a450d11518eb3267
 
 registry.category("web_tour.tours").add("ProductScreenTour", {
     steps: () =>
@@ -333,6 +341,7 @@ registry.category("web_tour.tours").add("test_restricted_categories_combo_produc
             ProductScreen.clickDisplayedProduct("Office Combo"),
             combo.select("Combo Product 5"),
             Dialog.confirm(),
+<<<<<<< 109bff656720a2601b90a0d52442d7d78a3d3e33
             {
                 content: "Check if order preparation has product correctly ordered",
                 trigger: "body",
@@ -346,6 +355,26 @@ registry.category("web_tour.tours").add("test_restricted_categories_combo_produc
                     }
                 },
             },
+||||||| 54801d8118ea9e3ead876b14350e2f21dadaf564
+            {
+                content: "Check if order preparation has product correctly ordered",
+                trigger: "body",
+                run: async () => {
+                    const rendered = generatePreparationReceiptElement();
+                    if (!rendered.innerHTML.includes("Office Combo")) {
+                        throw new Error("Office Combo not found in preparation receipt");
+                    }
+                    if (!rendered.innerHTML.includes("Combo Product 5")) {
+                        throw new Error("Combo Product 5 not found in preparation receipt");
+                    }
+                },
+            },
+=======
+            checkPreparationTicketData([
+                { name: "Office Combo", qty: 1 },
+                { name: "Combo Product 5", qty: 1 },
+            ]),
+>>>>>>> 6090b550f613f422ab0462c3a450d11518eb3267
             Chrome.endTour(),
         ].flat(),
 });
