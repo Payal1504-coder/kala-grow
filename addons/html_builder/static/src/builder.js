@@ -41,6 +41,8 @@ export class Builder extends Component {
         config: { type: Object, optional: true },
         getThemeTab: { type: Function, optional: true },
         editableSelector: { type: String },
+        toggleFullscreen: { type: Function, optional: true },
+        toggleCodeView: { type: Function, optional: true },
     };
     static defaultProps = {
         onEditorLoad: () => {},
@@ -84,6 +86,7 @@ export class Builder extends Component {
                         this.updateInvisibleEls();
                         this.editorBus.trigger("UPDATE_EDITING_ELEMENT");
                         this.triggerDomUpdated();
+                        this.props.config.onChange?.();
                     }
                 },
                 reloadEditor: async (param = {}) => {
