@@ -8,6 +8,7 @@ class ProductReplenish(models.TransientModel):
     _inherit = 'product.replenish'
 
     partner_id = fields.Many2one('res.partner', string='Supplier')
+    default_partner_name = fields.Char(compute='_compute_default_placeholders')  # For dynamic placeholder
 
     @api.model
     def default_get(self, fields):
@@ -26,8 +27,6 @@ class ProductReplenish(models.TransientModel):
                 res['route_id'] = orderpoint.route_id.id
             if orderpoint.supplier_id:
                 res['partner_id'] = orderpoint.supplier_id.partner_id.id
-            elif not orderpoint and product_tmpl_id.seller_ids:
-                res['partner_id'] = product_tmpl_id.seller_ids[0].partner_id.id
         return res
 
     @api.onchange('route_id')
@@ -37,12 +36,29 @@ class ProductReplenish(models.TransientModel):
         elif not self.show_vendor:
             self.partner_id = False
 
-    @api.depends('route_id', 'supplier_id')
+    @api.depends('quantity', 'route_id', 'partner_id', 'product_uom_id', 'default_partner_name')
     def _compute_date_planned(self):
         super()._compute_date_planned()
         for rec in self:
             if 'buy' in rec.route_id.rule_ids.mapped('action'):
-                rec.date_planned = rec._get_date_planned(rec.route_id, supplier=rec.supplier_id, show_vendor=rec.show_vendor)
+                partner_id = self.partner_id or self._resolve_default_partner_id()
+                partner_pricelists = self.product_tmpl_id.seller_ids.filtered(lambda s: s.partner_id == partner_id)
+                if not partner_pricelists:
+                    rec.date_planned = None  # No pricelist info
+                    continue
+
+                seller = self.product_id.with_company(self.company_id)._select_seller(
+                    partner_id=partner_id,
+                    quantity=self.quantity,
+                    uom_id=self.product_uom_id,
+                )
+                rec.date_planned = rec._get_date_planned(rec.route_id, supplier=seller, show_vendor=rec.show_vendor)
+
+    @api.depends('quantity', 'product_uom_id')
+    def _compute_default_placeholders(self):
+        for rec in self:
+            if 'buy' in rec.route_id.rule_ids.mapped('action'):
+                rec.default_partner_name = self._resolve_default_partner_id().display_name
 
     def _prepare_run_values(self):
         res = super()._prepare_run_values()
@@ -54,6 +70,11 @@ class ProductReplenish(models.TransientModel):
                 res['supplier_partner_override'] = False
                 res['supplierinfo_id'] = partner_pricelists[0]  # Pricelist selection logic handled in _select_seller
         return res
+
+    def launch_replenishment(self):
+        if not self.partner_id:
+            self.partner_id = self.partner_id or self._resolve_default_partner_id()
+        super().launch_replenishment()
 
     def action_stock_replenishment_info(self):
         self.ensure_one()
@@ -105,3 +126,11 @@ class ProductReplenish(models.TransientModel):
         if buy_route and not product_tmpl_id.seller_ids:
             domain = Domain.AND([domain, Domain('id', '!=', buy_route.id)])
         return domain
+
+    def _resolve_default_partner_id(self):
+        """ Get dynamic default partner """
+        default_partner = self.product_id.with_company(self.company_id)._select_seller(
+            quantity=self.quantity,
+            uom_id=self.product_uom_id,
+        )
+        return default_partner.partner_id
