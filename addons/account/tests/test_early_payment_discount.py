@@ -95,6 +95,13 @@ class TestAccountEarlyPaymentDiscount(AccountTestInvoicingCommon):
         self.assertTrue(inv._is_eligible_for_early_payment_discount(inv.currency_id, fields.Date.from_string('2019-01-10')))
         self.assertFalse(inv._is_eligible_for_early_payment_discount(inv.currency_id, fields.Date.from_string('2019-01-12')))
 
+        # Manually erase the discount date to recompute it with the discount_days = 5
+        inv.button_draft()
+        inv.line_ids.filtered(lambda line: line.display_type == 'payment_term').discount_date = False
+        inv.action_post()
+        self.assertTrue(inv._is_eligible_for_early_payment_discount(inv.currency_id, fields.Date.from_string('2019-01-06')))
+        self.assertFalse(inv._is_eligible_for_early_payment_discount(inv.currency_id, fields.Date.from_string('2019-01-07')))
+
     def test_invoice_report_without_invoice_date(self):
         """
         Ensure that an invoice with an early discount payment term
