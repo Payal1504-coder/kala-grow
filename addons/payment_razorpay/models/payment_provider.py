@@ -4,11 +4,9 @@ import hashlib
 import hmac
 import uuid
 from datetime import timedelta
-from urllib.parse import urlencode
 
 from odoo import _, fields, models
 from odoo.exceptions import RedirectWarning
-from odoo.http import request
 
 from odoo.addons.payment.logging import get_payment_logger
 from odoo.addons.payment_razorpay import const
@@ -89,7 +87,7 @@ class PaymentProvider(models.Model):
         if self.code != 'razorpay':
             return super().action_start_onboarding(menu_id=menu_id)
 
-        if self.company_id.currency_id.name not in const.SUPPORTED_CURRENCIES:
+        if self.company_id.currency_id.name not in const.SUPPORTED_CURRENCIES: #TODO ANKO the error message should refer to currency
             raise RedirectWarning(
                 _(
                     "Razorpay is not available in your country; please use another payment"
@@ -99,19 +97,17 @@ class PaymentProvider(models.Model):
                 _("Other Payment Providers"),
             )
 
-        params = {
-            'return_url': f'{self.get_base_url()}{RazorpayController.OAUTH_RETURN_URL}',
-            'provider_id': self.id,
-            'csrf_token': request.csrf_token(),
-        }
-        authorization_url = f'{const.OAUTH_URL}/authorize?{urlencode(params)}'
+        authorization_url = self._get_oauth_url(
+            proxy_url=const.OAUTH_URL,
+            return_endpoint=RazorpayController.OAUTH_RETURN_URL
+        )
         return {
             'type': 'ir.actions.act_url',
             'url': authorization_url,
             'target': 'self',
         }
 
-    def action_razorpay_reset_oauth_account(self):
+    def action_reset_oauth_account(self):
         """ Reset the Razorpay OAuth account.
 
         Note: self.ensure_one()
@@ -119,6 +115,10 @@ class PaymentProvider(models.Model):
         :return: None
         """
         self.ensure_one()
+        res = super().action_reset_oauth_account()
+
+        if self.code != 'razorpay':
+            return res
 
         return self.write({
             'razorpay_account_id': None,
@@ -126,8 +126,6 @@ class PaymentProvider(models.Model):
             'razorpay_refresh_token': None,
             'razorpay_access_token': None,
             'razorpay_access_token_expiry': None,
-            'state': 'disabled',
-            'is_published': False,
         })
 
     def action_razorpay_create_webhook(self):
