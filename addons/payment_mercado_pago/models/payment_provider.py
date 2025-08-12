@@ -3,21 +3,16 @@
 import json
 from datetime import timedelta
 
-from werkzeug import urls
-
-from urllib.parse import urlencode
-
-from odoo import _, api, fields, models
-from odoo.tools import urls
-
 from odoo import _, api, fields, models
 from odoo.exceptions import RedirectWarning
+from odoo.tools import urls
 
 from odoo.addons.payment import utils as payment_utils
 from odoo.addons.payment.const import REPORT_REASONS_MAPPING
 from odoo.addons.payment.logging import get_payment_logger
 from odoo.addons.payment_mercado_pago import const
 from odoo.addons.payment_mercado_pago.controllers.onboarding import MercadoPagoController
+
 
 _logger = get_payment_logger(__name__)
 

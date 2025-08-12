@@ -1,13 +1,7 @@
 # Part of Odoo. See LICENSE file for full copyright and licensing details.
 
-from urllib.parse import quote as url_quote
-
 from werkzeug.urls import url_decode, url_parse
-import pprint
 from urllib.parse import quote as url_quote
-
-from werkzeug import urls
-from werkzeug import urls
 
 from odoo import _, api, models
 from odoo.exceptions import ValidationError, UserError
@@ -129,12 +123,12 @@ class PaymentTransaction(models.Model):
         base_url = self.provider_id.get_base_url()
         sanitized_reference = url_quote(self.reference)
         tx_urls = {
-            'webhook_url': urls.url_join(
+            'webhook_url': urljoin(
                 base_url, f'{MercadoPagoController._webhook_url}/{sanitized_reference}'
             )
         }
         if self.operation == 'online_redirect':
-            tx_urls['return_url'] = urls.url_join(base_url, MercadoPagoController._return_url)
+            tx_urls['return_url'] = urljoin(base_url, MercadoPagoController._return_url)
 
         return tx_urls
 
