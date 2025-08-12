@@ -90,9 +90,12 @@ class PaymentProvider(models.Model):
                 self.env.ref('payment.action_payment_provider').id,
                 _("Other Payment Providers"),
             )
-
+        if self.state == 'test':
+            url = 'https://f9631f2d3dae.ngrok-free.app/api/mercado_pago/1'
+        else:
+            url = const.OAUTH_URL
         authorization_url = self._get_oauth_url(
-            proxy_url=const.OAUTH_URL,
+            proxy_url=url,
             return_endpoint=MercadoPagoController.OAUTH_RETURN_URL
         )
         return {
@@ -109,9 +112,9 @@ class PaymentProvider(models.Model):
         :return: None
         """
         self.ensure_one()
-
+        res = super().action_reset_oauth_account()
         if self.code != 'mercado_pago':
-            return super().action_reset_oauth_account()
+            return res
 
         return self.write({
             'mercado_pago_access_token': None,

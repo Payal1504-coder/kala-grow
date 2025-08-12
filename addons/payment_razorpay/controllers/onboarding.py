@@ -51,7 +51,7 @@ class RazorpayController(Controller):
             {'authorization_code': authorization_code}
         )
         try:
-            response_content = provider_sudo._send_api_request( # TODO ANKO check if it shouldn't be a is_proxy_call
+            response_content = provider_sudo._send_api_request(
                 'POST', '/get_access_token', json=proxy_payload
             )
         except ValidationError as e:

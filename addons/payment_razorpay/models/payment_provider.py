@@ -115,9 +115,10 @@ class PaymentProvider(models.Model):
         :return: None
         """
         self.ensure_one()
+        res = super().action_reset_oauth_account()
 
         if self.code != 'razorpay':
-            return super().action_reset_oauth_account()
+            return res
 
         return self.write({
             'razorpay_account_id': None,
@@ -202,7 +203,7 @@ class PaymentProvider(models.Model):
 
     # === BUSINESS METHODS - OAUTH FLOW === #
 
-    def _razorpay_refresh_access_token(self): # TODO ANKO this doesn't seem to be called anywhere it seems like it was forgotten to remove when it was moved to iap_repo
+    def _razorpay_refresh_access_token(self):
         """ Refresh the access token.
 
         Note: `self.ensure_one()`
