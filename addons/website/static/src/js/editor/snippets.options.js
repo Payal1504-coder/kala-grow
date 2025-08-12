@@ -2216,7 +2216,7 @@ options.registry.Parallax = options.Class.extend({
      */
     _updateBackgroundOptions() {
         this.trigger_up('option_update', {
-            optionNames: ['BackgroundImage', 'BackgroundPosition', 'BackgroundOptimize'],
+            optionNames: ["BackgroundPosition", "BackgroundImage", "BackgroundOptimize"],
             name: 'target',
             data: this.parallaxEl ? $(this.parallaxEl) : this.$target,
         });
