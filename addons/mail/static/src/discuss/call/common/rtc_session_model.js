@@ -175,20 +175,12 @@ export class RtcSession extends Record {
             // if we are not already in focus mode, do not force focus
             return;
         }
-        if (!this.is_screen_sharing_on && info.is_screen_sharing_on) {
-            this.channel.updateCallFocusStack(this.id, "add", "screen");
-            return;
-        }
-        if (this.is_screen_sharing_on && !info.is_screen_sharing_on) {
-            this.channel.updateCallFocusStack(this.id, "remove", "screen");
-            return;
-        }
         if (!this.isTalking && info.isTalking) {
-            this.channel.updateCallFocusStack(this.id, "add", "camera");
+            this.channel.updateCallFocusStack(this.id, true);
             return;
         }
         if (this.isTalking && !info.isTalking) {
-            this.channel.updateCallFocusStack(this.id, "remove", "camera");
+            this.channel.updateCallFocusStack(this.id, false);
         }
     }
 

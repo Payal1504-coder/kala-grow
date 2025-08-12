@@ -84,8 +84,7 @@ const ThreadPatch = {
                 return this.rtc_session_ids.filter((s) => s.hasVideo).length;
             },
         });
-        this._screenStack = [];
-        this._cameraStack = [];
+        this._focusStack = [];
         /** @type {import("@mail/discuss/call/common/call").CardData[]"} */
         this.visibleCards = fields.Attr([], {
             compute() {
@@ -142,46 +141,40 @@ const ThreadPatch = {
     },
     /**
      * @param {number} sessionId
-     * @param {"add"|"remove"} action
-     * @param {"screen"|"camera"} type
+     * @param {boolean} add
      */
-    updateCallFocusStack(sessionId, action, type) {
+    updateCallFocusStack(sessionId, add) {
         if (!this.eq(this.store.rtc?.channel)) {
             return;
         }
-        const stack = type === "screen" ? this._screenStack : this._cameraStack;
-        const index = stack.indexOf(sessionId);
+        const index = this._focusStack.indexOf(sessionId);
         if (index !== -1) {
-            stack.splice(index, 1);
+            this._focusStack.splice(index, 1);
         }
-        if (action === "add") {
-            stack.push(sessionId);
+        if (add) {
+            this._focusStack.push(sessionId);
         }
         this._updateActiveSession();
     },
 
     _updateActiveSession() {
-        if (!this.store.settings.useCallAutoFocus) {
+        if (this.activeRtcSession?.mainVideoStreamType === "screen") {
+            // not changing the focus if we are looking at a screen share.
             return;
         }
-        let type = "screen";
-        let activeSessionId = this._screenStack.at(-1);
+        const activeSessionId = this._focusStack.at(-1);
         if (!activeSessionId) {
-            type = "camera";
-            activeSessionId = this._cameraStack.at(-1);
-        }
-        if (!activeSessionId) {
-            // Ends the recursion if both stacks are emptied.
+            // Ends the recursion if the stack is empty.
             return;
         }
         const activeSession = this.store["discuss.channel.rtc.session"].get(activeSessionId);
         if (activeSession) {
             this.activeRtcSession = activeSession;
-            activeSession.mainVideoStreamType = type;
+            activeSession.mainVideoStreamType = "camera";
         } else {
             this.activeRtcSession = undefined;
             // Recursively clean and obtain the last existing session.
-            this.updateCallFocusStack(activeSessionId, "remove", type);
+            this.updateCallFocusStack(activeSessionId, false);
         }
     },
 };

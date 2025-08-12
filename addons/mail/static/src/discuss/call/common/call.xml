@@ -3,7 +3,6 @@
 
     <t t-name="discuss.Call">
         <PttAdBanner/>
-        <AutofocusWarning/>
         <div class="o-discuss-Call user-select-none d-flex position-relative shadow-sm" t-att-class="{
             'o-fullSize': isFullSize,
             'o-compact': props.compact and !isMobileOs,

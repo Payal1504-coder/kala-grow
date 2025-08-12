@@ -1530,8 +1530,7 @@ export class Rtc extends Record {
 
     disconnect(session) {
         const downloadTimeout = this.downloadTimeouts.get(session.id);
-        this.channel?.updateCallFocusStack(session.id, "remove", "screen");
-        this.channel?.updateCallFocusStack(session.id, "remove", "camera");
+        this.channel?.updateCallFocusStack(session.id, false);
         if (downloadTimeout) {
             clearTimeout(downloadTimeout);
             this.downloadTimeouts.delete(session.id);
