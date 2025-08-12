@@ -1,3 +1,4 @@
+import { AutofocusWarning } from "@mail/discuss/call/common/autofocus_warning";
 import { BlurPerformanceWarning } from "@mail/discuss/call/common/blur_performance_warning";
 import { CallActionList } from "@mail/discuss/call/common/call_action_list";
 import { CallParticipantCard } from "@mail/discuss/call/common/call_participant_card";
@@ -27,6 +28,7 @@ import { useHotkey } from "@web/core/hotkeys/hotkey_hook";
  */
 export class Call extends Component {
     static components = {
+        AutofocusWarning,
         BlurPerformanceWarning,
         CallActionList,
         CallParticipantCard,
