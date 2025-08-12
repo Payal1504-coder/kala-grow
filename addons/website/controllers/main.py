@@ -814,7 +814,7 @@ class Website(Home):
             req.raise_for_status()
             response = req.content
         except OSError:
-            return []
+            return json.dumps([])
         xmlroot = ET.fromstring(response)
         return json.dumps([sugg[0].attrib['data'] for sugg in xmlroot if len(sugg) and sugg[0].attrib['data']])
 
@@ -899,9 +899,9 @@ class Website(Home):
                 record.check_access('write')
             except AccessError:
                 raise werkzeug.exceptions.Forbidden()
-
-        fields = ['website_meta_title', 'website_meta_description', 'website_meta_keywords', 'website_meta_og_img']
-        res = {'can_edit_seo': True}
+        translatable_fields = ['website_meta_title', 'website_meta_description', 'website_meta_keywords']
+        fields = ['website_meta_og_img']
+        res = {'lang': request.lang, 'multi_lang': len(request.website.language_ids) > 1, 'can_edit_seo': True}
         record = request.env[res_model].browse(res_id)
         if res_model == 'website.page':
             fields.extend(['website_indexed', 'website_id'])
@@ -915,6 +915,15 @@ class Website(Home):
             record = record.sudo()
 
         res.update(record.read(fields)[0])
+        for translatable_field in translatable_fields:
+            if res_model == 'website.page':
+                view_record = record.view_id
+                content = view_record._fields[translatable_field]._get_stored_translations(view_record)
+            else:
+                content = record._fields[translatable_field]._get_stored_translations(record)
+            if content:
+                content = content.get(request.lang.code, None)
+            res.update({translatable_field: content or ""})
         res['has_social_default_image'] = request.website.has_social_default_image
 
         if res_model not in ('website.page', 'ir.ui.view') and 'seo_name' in record:  # allow custom slugify
