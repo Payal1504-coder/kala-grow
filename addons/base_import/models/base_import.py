@@ -1355,7 +1355,7 @@ class Base_ImportImport(models.TransientModel):
                         field=field
                     )
 
-            if not guess_mimetype(content).startswith('image/'):
+            if not guess_mimetype(bytes(content)).startswith('image/'):
                 return base64.b64encode(content)
 
             image = Image.open(io.BytesIO(content))
