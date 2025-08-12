@@ -27,6 +27,7 @@ import {
     isUnprotecting,
     listElementSelector,
     isEditorTab,
+    isEmpty,
 } from "../utils/dom_info";
 import {
     childNodes,
@@ -78,6 +79,7 @@ export class DomPlugin extends Plugin {
         },
         clipboard_content_processors: this.removeEmptyClassAndStyleAttributes.bind(this),
         functional_empty_node_predicates: [isSelfClosingElement, isEditorTab],
+        split_element_block_overrides: this.splitElementBlockAtBr.bind(this),
     };
     contentEditableToRemove = new Set();
 
@@ -439,6 +441,28 @@ export class DomPlugin extends Plugin {
             { normalize: false }
         );
         return firstInsertedNodes.concat(insertedNodes).concat(lastInsertedNodes);
+    }
+
+    /**
+     * @param {{ targetNode: Element, targetOffset: number }} param
+     * @returns {boolean | undefined}
+     */
+    splitElementBlockAtBr({ targetNode, targetOffset }) {
+        const children = childNodes(targetNode);
+        if (
+            children[targetOffset - 1]?.nodeName === "BR" &&
+            children[targetOffset]?.nodeName === "BR"
+        ) {
+            const [before, after] = this.dependencies.split.splitElement(targetNode, targetOffset);
+            if (before.lastChild?.nodeName === "BR") {
+                before.appendChild(document.createElement("br"));
+            }
+            if (isEmpty(after) && !after.firstChild?.nodeName === "BR") {
+                after.appendChild(document.createElement("br"));
+            }
+            this.dependencies.selection.setCursorStart(after);
+            return true;
+        }
     }
 
     isEditionBoundary(node) {
