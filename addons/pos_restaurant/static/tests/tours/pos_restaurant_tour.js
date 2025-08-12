@@ -87,7 +87,7 @@ registry.category("web_tour.tours").add("pos_restaurant_sync", {
             ]),
             ProductScreen.clickOrderButton(),
             {
-                ...Dialog.confirm(),
+                ...Dialog.discard(),
                 content:
                     "acknowledge printing error ( because we don't have printer in the test. )",
             },
@@ -124,7 +124,7 @@ registry.category("web_tour.tours").add("pos_restaurant_sync", {
             checkOrderChanges([{ name: "Desk Organizer (S, Leather)", quantity: 1 }]),
             ProductScreen.clickOrderButton(),
             {
-                ...Dialog.confirm(),
+                ...Dialog.discard(),
                 content:
                     "acknowledge printing error ( because we don't have printer in the test. )",
             },
@@ -158,7 +158,7 @@ registry.category("web_tour.tours").add("pos_restaurant_sync", {
             TicketScreen.deleteOrder("002"),
             Dialog.confirm(),
             {
-                ...Dialog.confirm(),
+                ...Dialog.discard(),
                 content:
                     "acknowledge printing error ( because we don't have printer in the test. )",
             },
@@ -334,7 +334,7 @@ registry.category("web_tour.tours").add("OrderChange", {
             ProductScreen.clickDisplayedProduct("Coca-Cola", true, "1"),
             ProductScreen.clickOrderButton(),
             {
-                ...Dialog.confirm(),
+                ...Dialog.discard(),
                 content:
                     "acknowledge printing error ( because we don't have printer in the test. )",
             },
@@ -541,8 +541,10 @@ registry.category("web_tour.tours").add("test_course_restaurant_preparation_tour
                 },
             },
             ProductScreen.clickOrderButton(),
-            Dialog.bodyIs("Failed in printing Preparation Printer, Printer changes of the order"),
-            Dialog.confirm(),
+            Dialog.bodyIs(
+                "Please note that some printers could not be contacted. The changes will be taken into account locally, but a preparation ticket may be missing. Here is the list of printers with errors: \nPreparation Printer (127.0.0.1)\nPrinter (0.0.0.0)\n Do you want to retry ?"
+            ),
+            Dialog.discard(),
             FloorScreen.clickTable("5"),
             ProductScreen.selectCourseLine("Course 2"),
             {
@@ -556,8 +558,10 @@ registry.category("web_tour.tours").add("test_course_restaurant_preparation_tour
                 },
             },
             ProductScreen.fireCourseButton(),
-            Dialog.bodyIs("Failed in printing Preparation Printer, Printer changes of the order"),
-            Dialog.confirm(),
+            Dialog.bodyIs(
+                "Please note that some printers could not be contacted. The changes will be taken into account locally, but a preparation ticket may be missing. Here is the list of printers with errors: \nPreparation Printer (127.0.0.1)\nPrinter (0.0.0.0)\n Do you want to retry ?"
+            ),
+            Dialog.discard(),
             FloorScreen.clickTable("5"),
             ProductScreen.selectCourseLine("Course 3"),
             {
@@ -627,8 +631,14 @@ registry.category("web_tour.tours").add("MultiPreparationPrinter", {
             FloorScreen.clickTable("5"),
             ProductScreen.clickDisplayedProduct("Product 1"),
             ProductScreen.clickOrderButton(),
-            Dialog.bodyIs("Failed in printing Printer 2 changes of the order"),
-            Dialog.confirm(),
+            Dialog.bodyIs(
+                "Please note that some printers could not be contacted. The changes will be taken into account locally, but a preparation ticket may be missing. Here is the list of printers with errors: \nPrinter 2 (0.0.0.0)\n Do you want to retry ?"
+            ),
+            Dialog.confirm("Retry"),
+            Dialog.bodyIs(
+                "Please note that some printers could not be contacted. The changes will be taken into account locally, but a preparation ticket may be missing. Here is the list of printers with errors: \nPrinter 2 (0.0.0.0)\n Do you want to retry ?"
+            ),
+            Dialog.discard(),
         ].flat(),
 });
 
@@ -683,8 +693,14 @@ registry.category("web_tour.tours").add("test_multiple_preparation_printer_diffe
             ProductScreen.clickDisplayedProduct("Product 1"),
             ProductScreen.clickDisplayedProduct("Product 2"),
             ProductScreen.clickOrderButton(),
-            Dialog.bodyIs("Failed in printing Printer 1, Printer 2 changes of the order"),
-            Dialog.confirm(),
+            Dialog.bodyIs(
+                "Please note that some printers could not be contacted. The changes will be taken into account locally, but a preparation ticket may be missing. Here is the list of printers with errors: \nPrinter 1 (0.0.0.0)\nPrinter 2 (0.0.0.0)\n Do you want to retry ?"
+            ),
+            Dialog.confirm("Retry"),
+            Dialog.bodyIs(
+                "Please note that some printers could not be contacted. The changes will be taken into account locally, but a preparation ticket may be missing. Here is the list of printers with errors: \nPrinter 1 (0.0.0.0)\nPrinter 2 (0.0.0.0)\n Do you want to retry ?"
+            ),
+            Dialog.discard(),
         ].flat(),
 });
 

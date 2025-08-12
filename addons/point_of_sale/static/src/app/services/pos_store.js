@@ -1,7 +1,7 @@
 /* global waitForWebfonts */
 
 import { Mutex } from "@web/core/utils/concurrency";
-import { markRaw, reactive } from "@odoo/owl";
+import { markRaw, reactive, markup } from "@odoo/owl";
 import { renderToElement } from "@web/core/utils/render";
 import { registry } from "@web/core/registry";
 import { AlertDialog } from "@web/core/confirmation_dialog/confirmation_dialog";
@@ -1834,11 +1834,10 @@ export class PosStore extends WithLazyGetterTrap {
         return receiptsData;
     }
 
-    async printChanges(order, orderChange, reprint = false) {
-        let isPrinted = false;
-        const unsuccedPrints = [];
+    async printChanges(order, orderChange, reprint = false, printers = this.unwatched.printers) {
+        const unsuccedPrinters = [];
 
-        for (const printer of this.unwatched.printers) {
+        for (const printer of printers) {
             const { orderData, changes } = this.generateOrderChange(
                 order,
                 orderChange,
@@ -1853,23 +1852,39 @@ export class PosStore extends WithLazyGetterTrap {
             for (const data of receiptsData) {
                 const result = await this.printOrderChanges(data, printer);
                 if (!result.successful) {
-                    unsuccedPrints.push(printer.config.name);
-                } else {
-                    isPrinted = true;
+                    unsuccedPrinters.push(printer);
                 }
             }
         }
 
-        // printing errors
-        if (unsuccedPrints.length) {
-            const failedReceipts = unsuccedPrints.join(", ");
-            this.dialog.add(AlertDialog, {
-                title: _t("Printing failed"),
-                body: _t("Failed in printing %s changes of the order", failedReceipts),
-            });
-        }
+        if (unsuccedPrinters.length) {
+            const printerNames = unsuccedPrinters
+                .map(
+                    (printer) =>
+                        `<li>${printer.config.name} (${
+                            printer.config.printer_type === "iot"
+                                ? printer.config.proxy_ip
+                                : printer.config.epson_printer_ip
+                        })</li>`
+                )
+                .join("");
 
-        return isPrinted;
+            const retry = await makeAwaitable(this.dialog, AlertDialog, {
+                title: _t("Printing failed"),
+                body: _t(
+                    "Please note that some printers could not be contacted. The changes will be taken into account locally, but a preparation ticket may be missing. Here is the list of printers with errors: %s Do you want to retry ?",
+                    markup(`<ul>${printerNames}</ul>`)
+                ),
+                confirmLabel: _t("Retry"),
+                cancelLabel: _t("Discard"),
+                cancel: () => {},
+            });
+
+            if (retry) {
+                return await this.printChanges(order, orderChange, reprint, unsuccedPrinters);
+            }
+        }
+        return unsuccedPrinters.length == 0;
     }
 
     async prepareReceiptGroupedData(data) {
