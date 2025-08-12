@@ -138,6 +138,21 @@ class Website(models.Model):
         inverse_name='website_id',
     )
 
+    product_page_container = fields.Selection(
+        selection=[
+            ('regular', "Regular"),
+            ('fluid', "Full-width"),
+        ],
+    )
+
+    product_page_cols_order = fields.Selection(
+        selection=[
+            ('regular', "Regular order"),
+            ('inverse', "Inverse order"),
+        ],
+        string="Product Page main columns order"
+    )
+
     product_page_image_layout = fields.Selection(
         selection=[
             ('carousel', "Carousel"),
@@ -149,6 +164,7 @@ class Website(models.Model):
     product_page_image_width = fields.Selection(
         selection=[
             ('none', "Hidden"),
+            ('33_pc', "33 %"),
             ('50_pc', "50 %"),
             ('66_pc', "66 %"),
             ('100_pc', "100 %"),
@@ -165,6 +181,23 @@ class Website(models.Model):
         ],
         required=True,
         default='small',
+    )
+
+    product_page_image_roundness = fields.Boolean(string="Enable images roundness")
+
+    product_page_image_ratio = fields.Selection(
+        selection=[
+            ('auto', "Auto"),
+            ('21_9', "Wider (21/9)"),
+            ('16_9', "Wide (16/9)"),
+            ('4_3', "Landscape (4/3)"),
+            ('6_5', "Horizontal (6/5)"),
+            ('1_1', "Default (1/1)"),
+            ('4_5', "Portrait (4/5)"),
+            ('2_3', "Vertical (2/3)"),
+        ],
+        required=True,
+        default='1_1',
     )
     ecommerce_access = fields.Selection(
         selection=[
@@ -811,10 +844,10 @@ class Website(models.Model):
 
     def _get_product_page_grid_image_spacing_classes(self):
         spacing_map = {
-            'none': 'm-0',
-            'small': 'm-1',
-            'medium': 'm-2',
-            'big': 'm-3',
+            'none': 'gap-0',
+            'small': 'gap-1',
+            'medium': 'gap-2',
+            'big': 'gap-3',
         }
         return spacing_map.get(self.product_page_image_spacing)
 
