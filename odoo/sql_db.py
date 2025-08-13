@@ -366,7 +366,17 @@ class Cursor(BaseCursor):
         self.connection.set_isolation_level(ISOLATION_LEVEL_REPEATABLE_READ)
         self.connection.set_session(readonly=pool.readonly)
 
+<<<<<<< d46073c818091221b0086011927fe1cbeda656f1
         if self.dbname != 'postgres' and os.getenv('ODOO_FAKETIME_TEST_MODE'):
+||||||| 5270973b6aee5cf0ef3603e485ef1dada47fe6af
+        self.cache = {}
+        self._now = None
+        if self.dbname != 'postgres' and os.getenv('ODOO_FAKETIME_TEST_MODE'):
+=======
+        self.cache = {}
+        self._now = None
+        if os.getenv('ODOO_FAKETIME_TEST_MODE') and self.dbname in tools.config['db_name'].split(','):
+>>>>>>> 09dbba3a11d67e61c018c0de4f575d274043ba4d
             self.execute("SET search_path = public, pg_catalog;")
             self.commit()  # ensure that the search_path remains after a rollback
 
