@@ -113,8 +113,12 @@ export class ComboPage extends Component {
         const selection = (selectedItems[item.id] ||= { item });
         selection.item = item;
         selection.qty = 1;
-
-        if (product.attribute_line_ids.length > 0) {
+        if (
+            product.attribute_line_ids.length > 0 &&
+            product.attribute_line_ids.some(
+                (line) => line.attribute_id?.create_variant === "no_variant"
+            )
+        ) {
             this.currentChoiceState.displayAttributesOfItem = item;
         } else if (!this.hasMultiItemSelection) {
             this.next();
@@ -248,7 +252,10 @@ export class ComboPage extends Component {
     isNextEnabled() {
         if (this.currentChoiceState.displayAttributesOfItem) {
             const selectedItem = this.currentChoiceState.displayAttributesOfItem;
-            if (!this.hasMissingAttributeValues(selectedItem) && !this.isArchivedCombination()) {
+            if (
+                (!this.hasMissingAttributeValues(selectedItem) && !this.isArchivedCombination()) ||
+                this.hasAllRequiredAttributesSelected(selectedItem)
+            ) {
                 return true;
             }
         } else {
@@ -260,6 +267,23 @@ export class ComboPage extends Component {
             }
         }
         return false;
+    }
+
+    hasAllRequiredAttributesSelected(selectedItem) {
+        const product = selectedItem.product_id;
+        const selection = this.state.selectedValues[product.id];
+        if (!selection) {
+            return false;
+        }
+        const requiredAttributeLines = product.attribute_line_ids.filter(
+            (line) => line.attribute_id?.create_variant === "no_variant"
+        );
+        const selectedAttributeCount = requiredAttributeLines.reduce((count, line) => {
+            const selectedValues = selection.getSelectedAttributeValues(line);
+            return count + (selectedValues?.length || 0);
+        }, 0);
+
+        return selectedAttributeCount === requiredAttributeLines.length;
     }
 
     next() {
@@ -286,7 +310,10 @@ export class ComboPage extends Component {
             if (selectedItem) {
                 // Display attributes of the selected item, if any are available
                 const hasAttributes = selectedItem.item.product_id.attribute_line_ids.length > 0;
-                if (hasAttributes) {
+                // Should not display the variant choices if it is a specific variant
+                const isVariant =
+                    selectedItem.item.product_id.product_template_attribute_value_ids?.length > 0;
+                if (hasAttributes && !isVariant) {
                     this.currentChoiceState.displayAttributesOfItem = selectedItem.item;
                     newSectionDisplayed = true;
                 }

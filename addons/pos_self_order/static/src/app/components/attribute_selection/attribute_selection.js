@@ -26,7 +26,9 @@ export class AttributeSelection extends Component {
 
     availableAttributeValue(attribute) {
         return this.selfOrder.config.self_ordering_mode === "kiosk"
-            ? attribute.product_template_value_ids.filter((a) => !a.is_custom)
+            ? attribute.product_template_value_ids.filter(
+                  (a) => !a.is_custom && attribute.attribute_id.create_variant == "no_variant"
+              )
             : attribute.product_template_value_ids;
     }
 
