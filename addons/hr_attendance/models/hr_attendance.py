@@ -7,7 +7,7 @@ from collections import defaultdict
 from datetime import datetime, timedelta
 from dateutil.relativedelta import relativedelta
 from operator import itemgetter
-from pytz import timezone
+from pytz import timezone, utc
 from random import randint
 
 from odoo.http import request
@@ -44,6 +44,7 @@ class HrAttendance(models.Model):
     is_manager = fields.Boolean(compute="_compute_is_manager")
     check_in = fields.Datetime(string="Check In", default=fields.Datetime.now, required=True, tracking=True, index=True)
     check_out = fields.Datetime(string="Check Out", tracking=True)
+    date = fields.Date(string="Date", compute='_compute_date', store=True, index=True)
     worked_hours = fields.Float(string='Worked Hours', compute='_compute_worked_hours', store=True, readonly=True)
     color = fields.Integer(compute='_compute_color')
     overtime_hours = fields.Float(string="Over Time", compute='_compute_overtime_hours', store=True)
@@ -77,6 +78,41 @@ class HrAttendance(models.Model):
                                 readonly=True,
                                 default='manual')
     expected_hours = fields.Float(compute="_compute_expected_hours", store=True, aggregator="sum")
+
+    @api.depends("check_in", "employee_id")
+    def _compute_date(self):
+        for attendance in self:
+            naive_date = attendance.check_in.date()  # TODO short overlap problem if change of tz between version
+            version = attendance.employee_id._get_version(naive_date)
+            tz = timezone(version._get_tz())
+            attendance.date = utc.localize(attendance.check_in).astimezone(tz).date()
+
+    def _get_week_date_range(self):
+        dates = self.mapped('date')
+        date_start, date_end = min(dates), max(dates)
+        date_start = date_start - relativedelta(days=date_start.weekday())
+        date_end = date_end + relativedelta(days=6-date_end.weekday())
+        return date_start, date_end
+
+    def _get_versions_by_employee_and_date(self):
+        date_to = max(self.mapped('date'))
+        employees = self.employee_id
+        all_versions = self.env['hr.version'].search([
+            ('employee_id', 'in', self.employee_id.ids),
+            ('date_version', '<=', date_to),
+            # note: no check on date_from because we don't store the version date end
+        ])
+        versions_by_employee = all_versions.grouped('employee_id')
+        version_by_employee_and_date = {employee: {} for employee in employees}
+        for employee, attendances in self.grouped('employee_id').items():
+            if not (versions := versions_by_employee[employee]):
+                continue
+            version_index = 0
+            for attendance in attendances:
+                if version_index + 1 < len(versions) and attendance.date >= versions[version_index+1].date_version:
+                    version_index += 1
+                version_by_employee_and_date[employee][attendance.date] = versions[version_index]
+        return version_by_employee_and_date
 
     @api.depends("worked_hours", "overtime_hours")
     def _compute_expected_hours(self):
@@ -287,167 +323,18 @@ class HrAttendance(models.Model):
         return attendances_emp
 
     def _update_overtime(self, employee_attendance_dates=None):
-        if employee_attendance_dates is None:
-            employee_attendance_dates = self._get_attendances_dates()
+        Rule = self.env['hr.attendance.overtime.rule']
+        date_start, date_end = self._get_week_date_range()
 
-        overtime_to_unlink = self.env['hr.attendance.overtime']
-        overtime_vals_list = []
-        affected_employees = self.env['hr.employee']
-        for emp, attendance_dates in employee_attendance_dates.items():
-            # get_attendances_dates returns the date translated from the local timezone without tzinfo,
-            # and contains all the date which we need to check for overtime
-            attendance_domain = Domain('employee_id', '=', emp.id) & (Domain.OR(
-                Domain('check_in', '>=', attendance_date[0]) & Domain('check_in', '<', attendance_date[0] + timedelta(hours=24))
-                for attendance_date in attendance_dates
-            ) if attendance_dates else Domain.TRUE)
+        self.env['hr.attendance.overtime.line'].search([
+            ('date', '>=', date_start),
+            ('date', '<=', date_end),
+            ('employee_id', 'in', self.employee_id.ids)
+        ]).unlink()
+        #self.env['hr.attendance.overtime.line'].flush_model()
+        #breakpoint()
 
-            # Attendances per LOCAL day
-            attendances_per_day = defaultdict(lambda: self.env['hr.attendance'])
-            all_attendances = self.env['hr.attendance'].search(attendance_domain)
-            for attendance in all_attendances:
-                check_in_day_start = attendance._get_day_start_and_day(attendance.employee_id, attendance.check_in)
-                attendances_per_day[check_in_day_start[1]] += attendance
-
-            # As _attendance_intervals_batch and _leave_intervals_batch both take localized dates we need to localize those date
-            start = pytz.utc.localize(min(attendance_dates, key=itemgetter(0))[0])
-            stop = pytz.utc.localize(max(attendance_dates, key=itemgetter(0))[0] + timedelta(hours=24))
-
-            # Retrieve expected attendance intervals
-            expected_attendances = emp._employee_attendance_intervals(start, stop)
-
-            # working_times = {date: [(start, stop)]}
-            working_times = defaultdict(list)
-            for expected_attendance in expected_attendances:
-                # Exclude resource.calendar.attendance
-                working_times[expected_attendance[0].date()].append(expected_attendance[:2])
-
-            overtimes = self.env['hr.attendance.overtime'].sudo().search([
-                ('employee_id', '=', emp.id),
-                ('date', 'in', [day_data[1] for day_data in attendance_dates]),
-                ('adjustment', '=', False),
-            ])
-
-            company_threshold = emp.company_id.overtime_company_threshold / 60.0
-
-            for day_data in attendance_dates:
-                attendance_date = day_data[1]
-                attendances = attendances_per_day.get(attendance_date, self.browse())
-                unfinished_shifts = attendances.filtered(lambda a: not a.check_out)
-                overtime_duration = 0
-                overtime_duration_real = 0
-                # Overtime is not counted if any shift is not closed or if there are no attendances for that day,
-                # this could happen when deleting attendances.
-
-                # No overtime computed for fully flexible employees
-                if emp.sudo().is_fully_flexible:
-                    continue
-
-                if not unfinished_shifts and attendances:
-                    # The employee usually doesn't work on that day
-                    if not working_times[attendance_date]:
-                        # User does not have any resource_calendar_attendance for that day (week-end for example)
-                        overtime_duration = sum(attendances.mapped('worked_hours'))
-                        overtime_duration_real = overtime_duration
-                    # The employee usually work on that day
-                    else:
-                        # Count time before, during and after 'working hours'
-                        pre_work_time, work_duration, post_work_time, planned_work_duration = attendances._get_pre_post_work_time(emp, working_times, attendance_date)
-                        # Overtime within the planned work hours + overtime before/after work hours is > company threshold
-                        overtime_duration = work_duration - planned_work_duration
-                        if pre_work_time > company_threshold:
-                            overtime_duration += pre_work_time
-                        if post_work_time > company_threshold:
-                            overtime_duration += post_work_time
-                        # Global overtime including the thresholds
-                        overtime_duration_real = sum(attendances.mapped('worked_hours')) - planned_work_duration
-
-                overtime = overtimes.filtered(lambda o: o.date == attendance_date)
-                if not float_is_zero(overtime_duration, 2) or unfinished_shifts:
-                    # Do not create if any attendance doesn't have a check_out, update if exists
-                    if unfinished_shifts:
-                        overtime_duration = 0
-                    if not overtime and overtime_duration:
-                        overtime_vals_list.append({
-                            'employee_id': emp.id,
-                            'date': attendance_date,
-                            'duration': overtime_duration,
-                            'duration_real': overtime_duration_real,
-                        })
-                    elif overtime:
-                        overtime.sudo().write({
-                            'duration': overtime_duration,
-                            'duration_real': overtime_duration
-                        })
-                        affected_employees |= overtime.employee_id
-                elif overtime:
-                    overtime_to_unlink |= overtime
-        created_overtimes = self.env['hr.attendance.overtime'].sudo().create(overtime_vals_list)
-        employees_worked_hours_to_compute = (affected_employees.ids +
-                                             created_overtimes.employee_id.ids +
-                                             overtime_to_unlink.employee_id.ids)
-        overtime_to_unlink.sudo().unlink()
-        to_recompute = self.search([('employee_id', 'in', employees_worked_hours_to_compute)])
-        # for automatically validated attendances, avoid recomputing extra hours if user has changed its value
-        validated_modified = to_recompute.filtered(lambda att: att.employee_id.company_id.attendance_overtime_validation == 'no_validation'
-                                                        and float_compare(att.overtime_hours, att.validated_overtime_hours, precision_digits=2))
-        self.env.add_to_compute(self._fields['overtime_hours'],
-                                to_recompute)
-        self.env.add_to_compute(self._fields['validated_overtime_hours'],
-                                to_recompute - validated_modified)
-        self.env.add_to_compute(self._fields['expected_hours'],
-                                to_recompute)
-
-    def _get_pre_post_work_time(self, employee, working_times, attendance_date):
-        pre_work_time, work_duration, post_work_time = 0, 0, 0
-        company_threshold = employee.company_id.overtime_company_threshold / 60.0
-        employee_threshold = employee.company_id.overtime_employee_threshold / 60.0
-        # Compute start and end time for that day
-        planned_start_dt, planned_end_dt = False, False
-        planned_work_duration = 0
-        for calendar_attendance in working_times[attendance_date]:
-            planned_start_dt = min(planned_start_dt, calendar_attendance[0]) if planned_start_dt else calendar_attendance[0]
-            planned_end_dt = max(planned_end_dt, calendar_attendance[1]) if planned_end_dt else calendar_attendance[1]
-            planned_work_duration += (calendar_attendance[1] - calendar_attendance[0]).total_seconds() / 3600.0
-        for attendance in self:
-            # consider check_in as planned_start_dt if within threshold
-            # if delta_in < 0: Checked in after supposed start of the day
-            # if delta_in > 0: Checked in before supposed start of the day
-            local_check_in = pytz.utc.localize(attendance.check_in)
-            delta_in = (planned_start_dt - local_check_in).total_seconds() / 3600.0
-
-            # Started before or after planned date within the threshold interval
-            if (delta_in > 0 and delta_in <= company_threshold) or\
-                (delta_in < 0 and abs(delta_in) <= employee_threshold):
-                local_check_in = planned_start_dt
-            local_check_out = pytz.utc.localize(attendance.check_out)
-
-            # same for check_out as planned_end_dt
-            delta_out = (local_check_out - planned_end_dt).total_seconds() / 3600.0
-            # if delta_out < 0: Checked out before supposed start of the day
-            # if delta_out > 0: Checked out after supposed start of the day
-
-            # Finised before or after planned date within the threshold interval
-            if (delta_out > 0 and delta_out <= company_threshold) or\
-                (delta_out < 0 and abs(delta_out) <= employee_threshold):
-                local_check_out = planned_end_dt
-
-            # There is an overtime at the start of the day
-            if local_check_in < planned_start_dt:
-                pre_work_time += (min(planned_start_dt, local_check_out) - local_check_in).total_seconds() / 3600.0
-            # Interval inside the working hours -> Considered as working time
-            if local_check_in <= planned_end_dt and local_check_out >= planned_start_dt:
-                start_dt = max(planned_start_dt, local_check_in)
-                stop_dt = min(planned_end_dt, local_check_out)
-                work_duration += (stop_dt - start_dt).total_seconds() / 3600.0
-                # remove lunch time from work duration
-                if not employee.is_flexible:
-                    lunch_intervals = employee._employee_attendance_intervals(start_dt, stop_dt, lunch=True)
-                    work_duration -= sum((i[1] - i[0]).total_seconds() / 3600.0 for i in lunch_intervals)
-
-            # There is an overtime at the end of the day
-            if local_check_out > planned_end_dt:
-                post_work_time += (local_check_out - max(planned_end_dt, local_check_in)).total_seconds() / 3600.0
-        return pre_work_time, work_duration, post_work_time, planned_work_duration
+        Rule.search([]).process_rules(self) # we get all rules for now (TODO)
 
     @api.model_create_multi
     def create(self, vals_list):

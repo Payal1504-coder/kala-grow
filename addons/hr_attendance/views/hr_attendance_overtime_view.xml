@@ -12,6 +12,21 @@
         </field>
     </record>
 
+    <!-- TODO probably remove -->
+    <record id="view_attendance_overtime_line_tree" model="ir.ui.view">
+        <field name="name">hr.attendance.overtime.line.list</field>
+        <field name="model">hr.attendance.overtime.line</field>
+        <field name="arch" type="xml">
+            <list edit="0" create="0">
+                <field name="date"/>
+                <field name="time_start"/>
+                <field name="time_stop"/>
+                <field name="employee_id"/>
+                <field name="duration" widget="float_time"/>
+            </list>
+        </field>
+    </record>
+
     <record id="view_attendance_overtime_search" model="ir.ui.view">
         <field name="name">hr.attendance.overtime.search</field>
         <field name="model">hr.attendance.overtime</field>
@@ -73,4 +88,12 @@
 
     </record>
 
+    <record id="hr_attendance_overtime_line_action" model="ir.actions.act_window">
+        <field name="name">Overtime Details</field>
+        <field name="res_model">hr.attendance.overtime.line</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <menuitem id="menu_hr_attendance_view_overtime_line" name="Overtime Details" action="hr_attendance_overtime_line_action" parent="menu_hr_attendance_root" sequence="1000"/>
+    
 </odoo>
