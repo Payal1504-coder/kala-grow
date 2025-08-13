@@ -148,8 +148,6 @@ class HrVersion(models.Model):
         groups="hr.group_hr_manager")
     trial_date_end = fields.Date('End of Trial Period', help="End date of the trial period (if there is one).",
                                  groups="hr.group_hr_manager")
-    date_start = fields.Date(compute='_compute_dates', groups="hr.group_hr_manager")
-    date_end = fields.Date(compute='_compute_dates', groups="hr.group_hr_manager")
     is_current = fields.Boolean(compute='_compute_is_current', groups="hr.group_hr_manager")
     is_past = fields.Boolean(compute='_compute_is_past', groups="hr.group_hr_manager")
     is_future = fields.Boolean(compute='_compute_is_future', groups="hr.group_hr_manager")
@@ -344,17 +342,17 @@ class HrVersion(models.Model):
     def _compute_is_current(self):
         today = fields.Date.today()
         for version in self:
-            version.is_current = version.date_start <= today and (not version.date_end or version.date_end >= today)
+            version.is_current = version._get_starting_date() <= today and (not version._get_ending_date() or version._get_ending_date() >= today)
 
     def _compute_is_past(self):
         today = fields.Date.today()
         for version in self:
-            version.is_past = version.date_end and version.date_end < today
+            version.is_past = version._get_ending_date() and version._get_ending_date() < today
 
     def _compute_is_future(self):
         today = fields.Date.today()
         for version in self:
-            version.is_future = version.date_start > today
+            version.is_future = version._get_starting_date() > today
 
     def _compute_is_in_contract(self):
         for version in self:
@@ -364,7 +362,7 @@ class HrVersion(models.Model):
         # Return True if the employee is in contract on a given date
         if not self.contract_date_start:
             return False
-        return self.date_start <= date and (not self.date_end or self.date_end >= date)
+        return self._get_starting_date() <= date and (not self.contract_date_end or self._get_ending_date() >= date)
 
     def _is_overlapping_period(self, date_from, date_to):
         """
@@ -374,7 +372,7 @@ class HrVersion(models.Model):
         """
         if not self.contract_date_start:
             return False
-        return self.date_start <= date_to and (not self.date_end or self.date_end >= date_from)
+        return self._get_starting_date() <= date_to and (not self.contract_date_end or self._get_ending_date() >= date_from)
 
     def _is_fully_flexible(self):
         """ return True if the version has a fully flexible working calendar """
@@ -511,27 +509,6 @@ class HrVersion(models.Model):
         for version in self:
             version.distance_home_work = version.km_home_work / 1.609 if version.distance_home_work_unit == "miles" else version.km_home_work
 
-    @api.depends(
-        'contract_date_start', 'contract_date_end', 'date_version', 'employee_id',
-        'employee_id.version_ids.date_version')
-    def _compute_dates(self):
-        for version in self:
-            version.date_start = max(version.date_version, version.contract_date_start) \
-                if version.contract_date_start \
-                else version.date_version
-
-            next_version = self.env['hr.version'].search([
-                ('employee_id', 'in', version.employee_id.ids),
-                ('date_version', '>', version.date_version)], limit=1)
-            date_version_end = next_version.date_version + relativedelta(days=-1) if next_version else False
-
-            if date_version_end and version.contract_date_end:
-                version.date_end = min(date_version_end, version.contract_date_end)
-            elif date_version_end:
-                version.date_end = date_version_end
-            else:
-                version.date_end = version.contract_date_end
-
     @api.model
     def _get_marital_status_selection(self):
         return [
@@ -557,3 +534,23 @@ class HrVersion(models.Model):
         self.ensure_one()
         self_sudo = self.sudo()
         return self_sudo.structure_type_id and self_sudo.structure_type_id.country_id.code == country_code
+
+    def _get_starting_date(self):
+        date_start = max(self.date_version, self.contract_date_start) \
+                if self.contract_date_start \
+                else self.date_version
+        return date_start
+
+    def _get_ending_date(self):
+        next_version = self.env['hr.version'].search([
+                ('employee_id', 'in', self.employee_id.ids),
+                ('date_version', '>', self.date_version)], limit=1)
+        date_version_end = next_version.date_version + relativedelta(days=-1) if next_version else False
+
+        if date_version_end and self.contract_date_end:
+            date_end = min(date_version_end, self.contract_date_end)
+        elif date_version_end:
+            date_end = date_version_end
+        else:
+            date_end = self.contract_date_end
+        return date_end

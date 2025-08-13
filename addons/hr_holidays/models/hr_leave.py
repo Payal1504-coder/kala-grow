@@ -358,8 +358,8 @@ class HrLeave(models.Model):
             if not leave.employee_id:
                 continue
             contracts = self.env['hr.version'].search([('employee_id', '=', leave.employee_id.id)]).filtered(
-                lambda c: c.date_start <= leave.request_date_to and
-                          (not c.date_end or c.date_end >= leave.request_date_from))
+                lambda c: c._get_starting_date() <= leave.request_date_to and
+                          (not c.contract_date_end or c._get_ending_date() >= leave.request_date_from))
             if contracts:
                 # If there are more than one contract they should all have the
                 # same calendar, otherwise a constraint is violated.
@@ -401,7 +401,7 @@ Contracts:
                       contracts='\n'.join(_(
                           "Contract %(contract)s from %(start_date)s to %(end_date)s",
                           contract=contract.name or contract.employee_id.name,
-                          start_date=format_date(self.env, contract.date_start),
+                          start_date=format_date(self.env, contract._get_starting_date()),
                           end_date=format_date(self.env, contract.date_end) if contract.date_end else _("undefined"),
                       ) for contract in contracts)))
 
