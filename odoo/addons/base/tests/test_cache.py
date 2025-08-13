@@ -128,3 +128,33 @@ class TestRecordCache(TransactionCaseWithUserDemo):
             mem_usage, MAX_MEMORY * 1024 * 1024,
             "Caching %s records must take less than %sMB of memory" % (NB_RECORDS, MAX_MEMORY),
         )
+
+    def test_multilang_persistence(self):
+        """ Check that the cache persists across multiple language reads and writes. """
+        # Installing the second language
+        self.env['res.lang']._activate_lang('fr_FR')
+        self.env['res.lang']._activate_lang('en_US')
+
+        # Ensure the value in env lang persists after reading the second lang value
+        record = self.env['ir.actions.actions'].new({'name': 'Test Action'})
+        _ = record.with_context(lang='fr_FR').name
+        self.assertTrue(record.name)
+
+        # Ensure the value in second lang persists after reading the env lang value
+        record = self.env['ir.actions.actions'].with_context(lang='fr_FR').new({'name': 'action de test'})
+        _ = record.name
+        self.assertTrue(record.with_context(lang='fr_FR').name)
+
+        # Ensure _update_cache does not nullify the values in other langs
+        record = self.env['ir.actions.actions'].new({'name': 'Another Test Action'})
+        record.with_context(lang='fr_FR')._update_cache({'name': 'Autre action de test'}, validate=False)
+        self.assertTrue(record.name and record.with_context(lang='fr_FR').name)
+
+        # Ensure update does not nullify the values in other langs
+        record = self.env['ir.actions.actions'].new({'name': 'Last Test Action', 'type': 'ir.actions.act_window'})
+        field = record._fields['name']
+        self.env.cache.update(record, field, ['Last Test Action'])
+        self.env.cache.update(record.with_context(lang='fr_FR'), field, ['Dernière action de test'])
+        french_cached = self.env.cache.get(record.with_context(lang='fr_FR'), field)
+        default_cached = self.env.cache.get(record, field)
+        self.assertTrue(default_cached and french_cached)

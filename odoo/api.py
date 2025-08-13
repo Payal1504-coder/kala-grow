@@ -1024,6 +1024,10 @@ class Cache(object):
             lang = record.env.lang or 'en_US'
             cache_value = field_cache.get(record_id) or {}
             cache_value[lang] = value
+            if not record._origin:
+                for code, _ in list({('en_US', 'English (US)')} | set(record.env['res.lang'].get_installed())):
+                    if code != lang:
+                        cache_value.setdefault(code, value)
             value = cache_value
 
         field_cache[record_id] = value
@@ -1058,6 +1062,7 @@ class Cache(object):
         if field.translate:
             # only for model translated fields
             lang = records.env.lang or 'en_US'
+            langs = list({('en_US', 'English (US)')} | set(records.env['res.lang'].get_installed()))
             field_cache = self._get_field_cache(records, field)
             cache_values = []
             for id_, value in zip(records._ids, values):
@@ -1065,6 +1070,10 @@ class Cache(object):
                     cache_values.append(None)
                 else:
                     cache_value = field_cache.get(id_) or {}
+                    if not records._origin:
+                        for code, _ in langs:
+                            if code != lang:
+                                cache_value.setdefault(code, value)
                     cache_value[lang] = value
                     cache_values.append(cache_value)
             values = cache_values
