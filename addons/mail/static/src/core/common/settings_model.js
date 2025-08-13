@@ -6,6 +6,7 @@ import { debounce } from "@web/core/utils/timing";
 import { rpc } from "@web/core/network/rpc";
 
 const MESSAGE_SOUND = "mail.user_setting.message_sound";
+const AUTOFOCUS_ACTIVATED_VALUES = new Set(["true", null, undefined]);
 
 export class Settings extends Record {
     id;
@@ -229,6 +230,16 @@ export class Settings extends Record {
         );
     }
     /**
+     * @param {Boolean} value
+     */
+    setCameraAutoFocus(value) {
+        this.useCallAutoFocus = Boolean(value);
+        browser.localStorage.setItem(
+            "mail_user_setting_use_call_auto_focus",
+            this.useCallAutoFocus
+        );
+    }
+    /**
      * @param {string} value
      */
     setDelayValue(value) {
@@ -363,6 +374,10 @@ export class Settings extends Record {
         this.backgroundBlurAmount = backgroundBlurAmount ? parseInt(backgroundBlurAmount) : 10;
         const edgeBlurAmount = browser.localStorage.getItem("mail_user_setting_edge_blur_amount");
         this.edgeBlurAmount = edgeBlurAmount ? parseInt(edgeBlurAmount) : 10;
+        const autoFocusStoredSetting = browser.localStorage.getItem(
+            "mail_user_setting_use_call_auto_focus"
+        );
+        this.useCallAutoFocus = AUTOFOCUS_ACTIVATED_VALUES.has(autoFocusStoredSetting);
     }
     /**
      * @private

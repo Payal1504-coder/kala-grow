@@ -41,6 +41,19 @@ const ThreadPatch = {
                 const lastSessionIds = this.lastSessionIds;
                 this.hadSelfSession = Boolean(this.store.rtc.selfSession?.in(this.rtc_session_ids));
                 this.lastSessionIds = new Set(this.rtc_session_ids.map((s) => s.id));
+                if (
+                    this.store.settings.useCallAutoFocus &&
+                    !this.isDisplayedInDiscussAppDesktop &&
+                    !hadSelfSession
+                ) {
+                    const otherSession = this.rtc_session_ids.filter((s) =>
+                        s.notEq(this.store.rtc.selfSession)
+                    )?.[0];
+                    if (otherSession) {
+                        this.activeRtcSession = otherSession;
+                        otherSession.mainVideoStreamType = "camera";
+                    }
+                }
                 const shouldPlayJoinSound = [...this.lastSessionIds].some(
                     (id) => !lastSessionIds.has(id)
                 );
@@ -84,6 +97,7 @@ const ThreadPatch = {
                 return this.rtc_session_ids.filter((s) => s.hasVideo).length;
             },
         });
+        this._focusStack = [];
         /** @type {import("@mail/discuss/call/common/call").CardData[]"} */
         this.visibleCards = fields.Attr([], {
             compute() {
@@ -137,6 +151,47 @@ const ThreadPatch = {
     },
     get showCallView() {
         return !this.store.rtc.state.isFullscreen && this.rtc_session_ids.length > 0;
+    },
+    /**
+     * @param {number} sessionId
+     * @param {boolean} add
+     */
+    updateCallFocusStack(sessionId, add) {
+        if (!this.eq(this.store.rtc?.channel)) {
+            return;
+        }
+        const index = this._focusStack.indexOf(sessionId);
+        if (index !== -1) {
+            this._focusStack.splice(index, 1);
+        }
+        if (add) {
+            this._focusStack.push(sessionId);
+        }
+        this._updateActiveSession();
+    },
+
+    _updateActiveSession() {
+        if (!this.store.settings.useCallAutoFocus) {
+            return;
+        }
+        if (this.activeRtcSession?.mainVideoStreamType === "screen") {
+            // not changing the focus if we are looking at a screen share.
+            return;
+        }
+        const activeSessionId = this._focusStack.at(-1);
+        if (!activeSessionId) {
+            // Ends the recursion if the stack is empty.
+            return;
+        }
+        const activeSession = this.store["discuss.channel.rtc.session"].get(activeSessionId);
+        if (activeSession) {
+            this.activeRtcSession = activeSession;
+            activeSession.mainVideoStreamType = "camera";
+        } else {
+            this.activeRtcSession = undefined;
+            // Recursively clean and obtain the last existing session.
+            this.updateCallFocusStack(activeSessionId, false);
+        }
     },
 };
 patch(Thread.prototype, ThreadPatch);

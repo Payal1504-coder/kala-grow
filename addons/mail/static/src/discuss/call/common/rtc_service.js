@@ -1255,17 +1255,10 @@ export class Rtc extends Record {
                 if (!session || !this.channel) {
                     return;
                 }
-                if (
-                    this.channel.activeRtcSession === session &&
-                    session.is_screen_sharing_on &&
-                    !info.isScreenSharingOn
-                ) {
-                    this.channel.activeRtcSession = undefined;
-                }
                 // `isRaisingHand` is turned into the Date `raisingHand`
                 this.setRemoteRaiseHand(session, info.isRaisingHand);
                 delete info.isRaisingHand;
-                assignDefined(session, {
+                session.updateInfo({
                     is_muted: info.isSelfMuted ?? info.is_muted,
                     is_deaf: info.isDeaf ?? info.is_deaf,
                     isTalking: info.isTalking,
@@ -1537,6 +1530,7 @@ export class Rtc extends Record {
 
     disconnect(session) {
         const downloadTimeout = this.downloadTimeouts.get(session.id);
+        this.channel?.updateCallFocusStack(session.id, false);
         if (downloadTimeout) {
             clearTimeout(downloadTimeout);
             this.downloadTimeouts.delete(session.id);
