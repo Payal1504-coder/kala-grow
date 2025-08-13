@@ -1,7 +1,7 @@
 import { BackgroundOption } from "@website/builder/plugins/background_option/background_option";
 import { BackgroundPositionOverlay } from "@website/builder/plugins/background_option/background_position_overlay";
 import { expect, test } from "@odoo/hoot";
-import { animationFrame, queryOne, waitFor } from "@odoo/hoot-dom";
+import { animationFrame, queryOne, scroll, waitFor } from "@odoo/hoot-dom";
 import { contains, patchWithCleanup } from "@web/../tests/web_test_helpers";
 import { addOption, defineWebsiteModels, setupWebsiteBuilder } from "../website_helpers";
 
@@ -92,21 +92,182 @@ test("Check if an element with a background image has necessary classes", async 
 
 test("Change the background position and apply", async () => {
     await dragAndDropBgImage();
-    await contains(".overlay .btn-primary").click();
+    await contains(".o_we_background_position_overlay .btn-primary").click();
+    expect(".o_we_background_position_overlay").toHaveCount(0);
     expect("button.fa-undo").toBeEnabled();
 });
 
 test("Change the background position and discard", async () => {
     await dragAndDropBgImage();
-    await contains(".overlay .btn-primary").click();
-    expect("button.fa-undo").toBeEnabled();
+    await contains(".o_we_background_position_overlay .btn-danger").click();
+    expect(".o_we_background_position_overlay").toHaveCount(0);
+    expect("button.fa-undo").not.toBeEnabled();
 });
 
 test("Change the background position and click out of the iframe", async () => {
     await dragAndDropBgImage();
     await contains(".o_customize_tab").click();
+    expect(".o_we_background_position_overlay").toHaveCount(0);
     expect("button.fa-undo").not.toBeEnabled();
 });
+
+test("Background position overlay layout", async () => {
+    expect.assertions(18);
+
+    const { getEditor } = await setupWebsiteBuilder(
+        `<section>
+            <div class="container">
+                <section style="background-image: url('/web/image/123/transparent.png'); width: 500px; height: 500px">
+                </section>
+            </div>
+        </section>`
+    );
+
+    const iframe = getEditor().editable.ownerDocument.defaultView.frameElement;
+    const body = queryOne(":iframe body");
+    const section = queryOne(":iframe .container section");
+
+    const testLayout = async () => {
+        await openBgPositionOverlay(section);
+
+        // The overlay should cover exactly the iframe
+        const iframeRect = iframe.getBoundingClientRect();
+        const bgOverlayRect = queryOne(".o_we_background_position_overlay").getBoundingClientRect();
+        expect(bgOverlayRect.left).toBeCloseTo(iframeRect.left);
+        expect(bgOverlayRect.top).toBeCloseTo(iframeRect.top);
+        expect(bgOverlayRect.width).toBeCloseTo(body.clientWidth);
+        expect(bgOverlayRect.height).toBeCloseTo(body.clientHeight);
+
+        // The content of the overlay should cover the editing element
+        const editingElementRect = section.getBoundingClientRect();
+        const overlayContentStyle = getComputedStyle(queryOne(".o_we_overlay_content"));
+        expect(parseFloat(overlayContentStyle.left)).toBeCloseTo(editingElementRect.left);
+        expect(parseFloat(overlayContentStyle.top)).toBeCloseTo(editingElementRect.top);
+        expect(parseFloat(overlayContentStyle.width)).toBeCloseTo(editingElementRect.width);
+        expect(parseFloat(overlayContentStyle.height)).toBeCloseTo(editingElementRect.height);
+
+        // The loading spinner should not be displayed
+        expect(":iframe .o_loading_screen").not.toHaveClass("o_we_ui_loading");
+    };
+
+    await testLayout();
+    await contains("button[data-action=mobile]").click();
+    await testLayout();
+});
+
+test("Background position overlay behavior", async () => {
+    expect.assertions(7);
+
+    const movement = 42;
+    patchWithCleanup(BackgroundPositionOverlay.prototype, {
+        onDragBackgroundMove(ev) {
+            // Mock the movementX and movementY readonly property
+            super.onDragBackgroundMove({
+                preventDefault: () => {},
+                movementX: ev.clientX === 200 ? movement : 0,
+                movementY: ev.clientY === 200 ? movement : 0,
+            });
+        },
+    });
+
+    const drag = async () => {
+        const bgDraggerSelector = ".o-overlay-container .o_we_background_dragger";
+        const dragActions = await contains(bgDraggerSelector).drag({
+            position: { x: 199, y: 199 },
+        });
+        expect(".o-overlay-container .o_we_background_position_overlay").toHaveClass(
+            "o_we_grabbing"
+        );
+        await dragActions.moveTo(bgDraggerSelector, { position: { x: 200, y: 200 } });
+        await dragActions.drop();
+    };
+
+    const getBgPosPercent = (el) => {
+        const positions = getComputedStyle(el).backgroundPosition.split(" ");
+        return {
+            x: parseFloat(positions[0]),
+            y: parseFloat(positions[1]),
+        };
+    };
+
+    const { getEditor } = await setupWebsiteBuilder(
+        `<section>
+            <div class="container">
+                <section style="background-image: url('/web/image/123/transparent.png'); width: 500px;">
+                </section>
+            </div>
+        </section>`,
+        {
+            // Load the CSS related to the Scroll Effect
+            loadIframeBundles: true,
+        }
+    );
+
+    // Force the dimensions of the web client in order to have consistent result values after dragging
+    Object.assign(document.querySelector(".o_web_client").style, {
+        left: "0px",
+        top: "0px",
+        width: "2000px",
+        height: "900px",
+        transform: "none",
+    });
+
+    const section = queryOne(":iframe .container section");
+    // Make sure we can scroll
+    section.style.height = "1000px";
+
+    await openBgPositionOverlay(section);
+
+    // Scrolling on the overlay should scroll the iframe
+    await scroll(queryOne(".o_we_background_position_overlay"), { y: 50 }, { scrollable: false });
+    await animationFrame();
+    expect(":iframe body").toHaveProperty("scrollTop", 50);
+
+    // Set Scroll Effect to "None"
+    await contains("[data-label='Scroll Effect'] button").click();
+    await contains("[data-action-value='none']").click();
+    await openBgPositionOverlay(section);
+    expect(section).toHaveClass("o_we_background_positioning");
+
+    // Drag and check that the background moves properly
+    await drag();
+    const sectionRect = section.getBoundingClientRect();
+    expect(getBgPosPercent(section).x).toBeCloseTo(
+        50 + (movement / (sectionRect.width - sectionRect.height)) * 100,
+        {
+            message:
+                "Background X position should be dragged correctly with Scroll Effect set to None ",
+        }
+    );
+
+    // Set Scroll Effect to "Fixed"
+    await contains("[data-label='Scroll Effect'] button").click();
+    await contains("[data-action-value='fixed']").click();
+    await openBgPositionOverlay(section);
+    // The element with the background is not the section when the Scroll Effect is not "None".
+    // However the section (i.e. its parent element) needs to have this class set to hide its content.
+    expect(section).toHaveClass("o_we_background_positioning");
+
+    // Drag and check that the background moves properly
+    await drag();
+    const iframe = getEditor().editable.ownerDocument.defaultView.frameElement;
+    const iframeRect = iframe.getBoundingClientRect();
+    expect(getBgPosPercent(queryOne(":iframe .s_parallax_bg")).y).toBeCloseTo(
+        50 + (movement / (iframeRect.height - iframeRect.width)) * 100,
+        {
+            message:
+                "Background Y position should be dragged correctly with Scroll Effect set to Fixed ",
+        }
+    );
+});
+
+async function openBgPositionOverlay(editingElement) {
+    await contains(editingElement).click();
+    await contains(
+        await waitFor("button[data-action-id='backgroundPositionOverlay']", { timeout: 2000 })
+    ).click();
+    await waitFor(".o-overlay-container .o_we_background_dragger", { timeout: 2000 });
+}
 
 async function dragAndDropBgImage() {
     patchWithCleanup(BackgroundPositionOverlay.prototype, {
@@ -128,16 +289,12 @@ async function dragAndDropBgImage() {
                 AAAA
             </div>
         </section>`);
-    await contains(":iframe section").click();
-    await contains("button[data-action-id='backgroundPositionOverlay']").click();
-
-    const sectionOverlaySelector = ".overlay .o_overlay_background section";
-    await waitFor(sectionOverlaySelector);
-    expect(sectionOverlaySelector).not.toHaveStyle("background-position", { inline: true });
-    const dragActions = await contains(sectionOverlaySelector).drag({
+    await openBgPositionOverlay(":iframe section");
+    const bgDraggerSelector = ".o-overlay-container .o_we_background_dragger";
+    const dragActions = await contains(bgDraggerSelector).drag({
         position: { x: 199, y: 199 },
     });
-    await dragActions.moveTo(sectionOverlaySelector, { position: { x: 200, y: 200 } });
+    await dragActions.moveTo(bgDraggerSelector, { position: { x: 200, y: 200 } });
     await dragActions.drop();
 }
 
