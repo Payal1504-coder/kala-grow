@@ -85,3 +85,7 @@
         max-width: #{$size}rem!important;
     }
 }
+
+.o_hr_version_list_view th[data-name="date_version"] {
+    width: 8rem !important;
+}
