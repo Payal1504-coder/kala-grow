@@ -1,50 +1,11 @@
 {
-  "version": "18.4.14",
+  "version": "18.5.10",
   "sheets": [
     {
       "id": "sheet1",
       "name": "Dashboard",
       "colNumber": 7,
       "rowNumber": 55,
-      "rows": {
-        "6": { "size": 40 },
-        "22": { "size": 40 },
-        "23": { "size": 40 },
-        "24": { "size": 30 },
-        "25": { "size": 30 },
-        "26": { "size": 30 },
-        "27": { "size": 30 },
-        "28": { "size": 30 },
-        "29": { "size": 30 },
-        "30": { "size": 30 },
-        "31": { "size": 30 },
-        "32": { "size": 30 },
-        "33": { "size": 30 },
-        "34": { "size": 30 },
-        "35": { "size": 40 },
-        "36": { "size": 40 },
-        "37": { "size": 30 },
-        "38": { "size": 30 },
-        "39": { "size": 30 },
-        "40": { "size": 30 },
-        "41": { "size": 30 },
-        "42": { "size": 30 },
-        "43": { "size": 30 },
-        "44": { "size": 30 },
-        "45": { "size": 30 },
-        "46": { "size": 30 },
-        "47": { "size": 30 }
-      },
-      "cols": {
-        "0": { "size": 275 },
-        "1": { "size": 103 },
-        "2": { "size": 100 },
-        "3": { "size": 50 },
-        "4": { "size": 275 },
-        "5": { "size": 103 },
-        "6": { "size": 100 }
-      },
-      "merges": [],
       "cells": {
         "A7": "[Tasks by Stage](odoo://view/{\"viewType\":\"graph\",\"action\":{\"domain\":[],\"context\":{\"group_by\":[\"stage_id\",\"state\"],\"graph_measure\":\"__count\",\"graph_mode\":\"bar\",\"graph_groupbys\":[\"stage_id\",\"state\"]},\"modelName\":\"report.project.task.user\",\"views\":[[false,\"graph\"],[false,\"pivot\"],[false,\"list\"],[false,\"search\"]]},\"threshold\":0,\"name\":\"Tasks Analysis\"})",
         "A23": "[Top Assignees](odoo://view/{\"viewType\":\"pivot\",\"action\":{\"domain\":[[\"user_ids\",\"!=\",false]],\"context\":{\"group_by\":[],\"pivot_measures\":[\"effective_hours\",\"nbr\"],\"pivot_column_groupby\":[],\"pivot_row_groupby\":[\"user_ids\"]},\"modelName\":\"report.project.task.user\",\"views\":[[false,\"graph\"],[false,\"pivot\"],[false,\"list\"],[false,\"search\"]]},\"threshold\":0,\"name\":\"Tasks Analysis\"})",
@@ -236,6 +197,45 @@
         "E35:G35": 6,
         "E48:G48": 6
       },
+      "cols": {
+        "0": { "size": 275 },
+        "1": { "size": 103 },
+        "2": { "size": 100 },
+        "3": { "size": 50 },
+        "4": { "size": 275 },
+        "5": { "size": 103 },
+        "6": { "size": 100 }
+      },
+      "rows": {
+        "6": { "size": 40 },
+        "22": { "size": 40 },
+        "23": { "size": 40 },
+        "24": { "size": 30 },
+        "25": { "size": 30 },
+        "26": { "size": 30 },
+        "27": { "size": 30 },
+        "28": { "size": 30 },
+        "29": { "size": 30 },
+        "30": { "size": 30 },
+        "31": { "size": 30 },
+        "32": { "size": 30 },
+        "33": { "size": 30 },
+        "34": { "size": 30 },
+        "35": { "size": 40 },
+        "36": { "size": 40 },
+        "37": { "size": 30 },
+        "38": { "size": 30 },
+        "39": { "size": 30 },
+        "40": { "size": 30 },
+        "41": { "size": 30 },
+        "42": { "size": 30 },
+        "43": { "size": 30 },
+        "44": { "size": 30 },
+        "45": { "size": 30 },
+        "46": { "size": 30 },
+        "47": { "size": 30 }
+      },
+      "merges": [],
       "conditionalFormats": [
         {
           "rule": { "type": "DataBarRule", "color": 15531509, "rangeValues": "C25:C34" },
@@ -265,7 +265,60 @@
           "width": 475,
           "height": 344,
           "tag": "chart",
-          "data": {
+          "offset": { "x": 0, "y": 178 },
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "70a88eff-8ce0-4392-8905-156ef2771086",
+          "width": 480,
+          "height": 344,
+          "tag": "chart",
+          "offset": { "x": 525, "y": 178 },
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "8eae55ae-5435-49ee-ad58-dae822bbd9dd",
+          "width": 200,
+          "height": 108,
+          "tag": "chart",
+          "offset": { "x": 0, "y": 10 },
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "746a2799-0dc9-4bce-b309-4cedffa67a3a",
+          "width": 200,
+          "height": 108,
+          "tag": "chart",
+          "offset": { "x": 210, "y": 10 },
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "488da38e-01db-46a0-b4b0-e2fafc4ad390",
+          "width": 200,
+          "height": 108,
+          "tag": "chart",
+          "offset": { "x": 420, "y": 10 },
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "ce7e17ea-eed0-493e-9968-5905c0969ca9",
+          "width": 200,
+          "height": 108,
+          "tag": "chart",
+          "offset": { "x": 629, "y": 10 },
+          "col": 0,
+          "row": 0
+        }
+      ],
+      "charts": {
+        "26f09a19-26d7-4d7d-b8d9-9eda7661ef5a": {
+          "figureId": "26f09a19-26d7-4d7d-b8d9-9eda7661ef5a",
+          "chart": {
             "title": { "text": "" },
             "background": "#FFFFFF",
             "legendPosition": "top",
@@ -274,8 +327,7 @@
               "measure": "__count",
               "order": null,
               "resModel": "report.project.task.user",
-              "mode": "bar",
-              "cumulatedStart": false
+              "mode": "bar"
             },
             "searchParams": {
               "comparison": null,
@@ -298,17 +350,11 @@
               "cfccbf2c-c86e-4915-a73d-c1e8ae69abe9": { "chain": "tag_ids", "type": "many2many" },
               "9c9461c3-974d-41c1-8cbd-2fa8e89de148": { "chain": "partner_id", "type": "many2one" }
             }
-          },
-          "offset": { "x": 0, "y": 178 },
-          "col": 0,
-          "row": 0
+          }
         },
-        {
-          "id": "70a88eff-8ce0-4392-8905-156ef2771086",
-          "width": 480,
-          "height": 344,
-          "tag": "chart",
-          "data": {
+        "70a88eff-8ce0-4392-8905-156ef2771086": {
+          "figureId": "70a88eff-8ce0-4392-8905-156ef2771086",
+          "chart": {
             "title": { "text": "" },
             "background": "#FFFFFF",
             "legendPosition": "top",
@@ -317,8 +363,7 @@
               "measure": "__count",
               "order": null,
               "resModel": "report.project.task.user",
-              "mode": "pie",
-              "cumulatedStart": false
+              "mode": "pie"
             },
             "searchParams": {
               "comparison": null,
@@ -339,17 +384,11 @@
               "cfccbf2c-c86e-4915-a73d-c1e8ae69abe9": { "chain": "tag_ids", "type": "many2many" },
               "9c9461c3-974d-41c1-8cbd-2fa8e89de148": { "chain": "partner_id", "type": "many2one" }
             }
-          },
-          "offset": { "x": 525, "y": 178 },
-          "col": 0,
-          "row": 0
+          }
         },
-        {
-          "id": "8eae55ae-5435-49ee-ad58-dae822bbd9dd",
-          "width": 200,
-          "height": 108,
-          "tag": "chart",
-          "data": {
+        "8eae55ae-5435-49ee-ad58-dae822bbd9dd": {
+          "figureId": "8eae55ae-5435-49ee-ad58-dae822bbd9dd",
+          "chart": {
             "baselineColorDown": "#DC6965",
             "baselineColorUp": "#00A04A",
             "baselineMode": "difference",
@@ -358,17 +397,11 @@
             "background": "#EFF6FF",
             "keyValue": "Data!D2",
             "humanize": false
-          },
-          "offset": { "x": 0, "y": 10 },
-          "col": 0,
-          "row": 0
+          }
         },
-        {
-          "id": "746a2799-0dc9-4bce-b309-4cedffa67a3a",
-          "width": 200,
-          "height": 108,
-          "tag": "chart",
-          "data": {
+        "746a2799-0dc9-4bce-b309-4cedffa67a3a": {
+          "figureId": "746a2799-0dc9-4bce-b309-4cedffa67a3a",
+          "chart": {
             "baselineColorDown": "#DC6965",
             "baselineColorUp": "#00A04A",
             "baselineMode": "percentage",
@@ -379,17 +412,11 @@
             "baselineDescr": { "text": "since last period" },
             "keyValue": "Data!D3",
             "humanize": false
-          },
-          "offset": { "x": 210, "y": 10 },
-          "col": 0,
-          "row": 0
+          }
         },
-        {
-          "id": "488da38e-01db-46a0-b4b0-e2fafc4ad390",
-          "width": 200,
-          "height": 108,
-          "tag": "chart",
-          "data": {
+        "488da38e-01db-46a0-b4b0-e2fafc4ad390": {
+          "figureId": "488da38e-01db-46a0-b4b0-e2fafc4ad390",
+          "chart": {
             "baselineColorDown": "#DC6965",
             "baselineColorUp": "#00A04A",
             "baselineMode": "difference",
@@ -400,17 +427,11 @@
             "baselineDescr": { "text": "last period" },
             "keyValue": "Data!D4",
             "humanize": false
-          },
-          "offset": { "x": 420, "y": 10 },
-          "col": 0,
-          "row": 0
+          }
         },
-        {
-          "id": "ce7e17ea-eed0-493e-9968-5905c0969ca9",
-          "width": 200,
-          "height": 108,
-          "tag": "chart",
-          "data": {
+        "ce7e17ea-eed0-493e-9968-5905c0969ca9": {
+          "figureId": "ce7e17ea-eed0-493e-9968-5905c0969ca9",
+          "chart": {
             "baselineColorDown": "#DC6965",
             "baselineColorUp": "#00A04A",
             "baselineMode": "difference",
@@ -421,12 +442,11 @@
             "baselineDescr": { "text": "last period" },
             "keyValue": "Data!D5",
             "humanize": false
-          },
-          "offset": { "x": 629, "y": 10 },
-          "col": 0,
-          "row": 0
+          }
         }
-      ],
+      },
+      "carousels": {},
+      "images": {},
       "tables": [
         {
           "range": "A24:C34",
@@ -489,8 +509,8 @@
           }
         }
       ],
-      "areGridLinesVisible": true,
       "isVisible": true,
+      "areGridLinesVisible": true,
       "headerGroups": {
         "ROW": [],
         "COL": []
@@ -502,15 +522,6 @@
       "name": "Data",
       "colNumber": 26,
       "rowNumber": 90,
-      "rows": {},
-      "cols": {
-        "0": { "size": 119 },
-        "1": { "size": 119 },
-        "2": { "size": 97 },
-        "3": { "size": 144 },
-        "4": { "size": 138 }
-      },
-      "merges": [],
       "cells": {
         "A1": "=_t(\"KPI\")",
         "A2": "=_t(\"Tasks\")",
@@ -541,12 +552,24 @@
       "styles": { "A1:C1": 5, "D1:E1": 6, "D2:E3": 7, "D4:E5": 8 },
       "formats": {},
       "borders": {},
+      "cols": {
+        "0": { "size": 119 },
+        "1": { "size": 119 },
+        "2": { "size": 97 },
+        "3": { "size": 144 },
+        "4": { "size": 138 }
+      },
+      "rows": {},
+      "merges": [],
       "conditionalFormats": [],
       "dataValidationRules": [],
       "figures": [],
+      "charts": {},
+      "carousels": {},
+      "images": {},
       "tables": [],
-      "areGridLinesVisible": true,
       "isVisible": true,
+      "areGridLinesVisible": true,
       "headerGroups": {
         "ROW": [],
         "COL": []

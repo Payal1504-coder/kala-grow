@@ -1,85 +1,11 @@
 {
-  "version": "18.4.14",
+  "version": "18.5.10",
   "sheets": [
     {
       "id": "sheet1",
       "name": "Dashboard",
       "colNumber": 8,
       "rowNumber": 82,
-      "rows": {
-        "6": { "size": 38 },
-        "22": { "size": 40 },
-        "23": { "size": 21 },
-        "24": { "size": 21 },
-        "25": { "size": 21 },
-        "26": { "size": 21 },
-        "27": { "size": 21 },
-        "28": { "size": 21 },
-        "29": { "size": 21 },
-        "30": { "size": 21 },
-        "31": { "size": 21 },
-        "32": { "size": 21 },
-        "33": { "size": 21 },
-        "34": { "size": 21 },
-        "35": { "size": 21 },
-        "36": { "size": 21 },
-        "37": { "size": 21 },
-        "38": { "size": 21 },
-        "39": { "size": 21 },
-        "40": { "size": 41 },
-        "41": { "size": 21 },
-        "42": { "size": 21 },
-        "43": { "size": 21 },
-        "44": { "size": 21 },
-        "45": { "size": 21 },
-        "46": { "size": 21 },
-        "47": { "size": 21 },
-        "48": { "size": 21 },
-        "49": { "size": 21 },
-        "50": { "size": 21 },
-        "51": { "size": 21 },
-        "52": { "size": 21 },
-        "53": { "size": 21 },
-        "54": { "size": 21 },
-        "55": { "size": 21 },
-        "56": { "size": 21 },
-        "57": { "size": 36 },
-        "58": { "size": 38 },
-        "59": { "size": 27 },
-        "60": { "size": 27 },
-        "61": { "size": 27 },
-        "62": { "size": 27 },
-        "63": { "size": 27 },
-        "64": { "size": 27 },
-        "65": { "size": 27 },
-        "66": { "size": 27 },
-        "67": { "size": 27 },
-        "68": { "size": 27 },
-        "69": { "size": 21 },
-        "70": { "size": 21 },
-        "71": { "size": 21 },
-        "72": { "size": 21 },
-        "73": { "size": 21 },
-        "74": { "size": 21 },
-        "75": { "size": 21 },
-        "76": { "size": 21 },
-        "77": { "size": 21 },
-        "78": { "size": 21 },
-        "79": { "size": 21 },
-        "80": { "size": 21 },
-        "81": { "size": 21 }
-      },
-      "cols": {
-        "0": { "size": 332 },
-        "1": { "size": 100 },
-        "2": { "size": 69 },
-        "3": { "size": 40 },
-        "4": { "size": 50 },
-        "5": { "size": 275 },
-        "6": { "size": 100 },
-        "7": { "size": 55 }
-      },
-      "merges": [],
       "cells": {
         "A7": "Available and reserved stock qty (top locations)",
         "A23": "Available and reserved stock qty (top products)",
@@ -149,6 +75,80 @@
         "E24:H24": 2,
         "E42:H42": 2
       },
+      "cols": {
+        "0": { "size": 332 },
+        "1": { "size": 100 },
+        "2": { "size": 69 },
+        "3": { "size": 40 },
+        "4": { "size": 50 },
+        "5": { "size": 275 },
+        "6": { "size": 100 },
+        "7": { "size": 55 }
+      },
+      "rows": {
+        "6": { "size": 38 },
+        "22": { "size": 40 },
+        "23": { "size": 21 },
+        "24": { "size": 21 },
+        "25": { "size": 21 },
+        "26": { "size": 21 },
+        "27": { "size": 21 },
+        "28": { "size": 21 },
+        "29": { "size": 21 },
+        "30": { "size": 21 },
+        "31": { "size": 21 },
+        "32": { "size": 21 },
+        "33": { "size": 21 },
+        "34": { "size": 21 },
+        "35": { "size": 21 },
+        "36": { "size": 21 },
+        "37": { "size": 21 },
+        "38": { "size": 21 },
+        "39": { "size": 21 },
+        "40": { "size": 41 },
+        "41": { "size": 21 },
+        "42": { "size": 21 },
+        "43": { "size": 21 },
+        "44": { "size": 21 },
+        "45": { "size": 21 },
+        "46": { "size": 21 },
+        "47": { "size": 21 },
+        "48": { "size": 21 },
+        "49": { "size": 21 },
+        "50": { "size": 21 },
+        "51": { "size": 21 },
+        "52": { "size": 21 },
+        "53": { "size": 21 },
+        "54": { "size": 21 },
+        "55": { "size": 21 },
+        "56": { "size": 21 },
+        "57": { "size": 36 },
+        "58": { "size": 38 },
+        "59": { "size": 27 },
+        "60": { "size": 27 },
+        "61": { "size": 27 },
+        "62": { "size": 27 },
+        "63": { "size": 27 },
+        "64": { "size": 27 },
+        "65": { "size": 27 },
+        "66": { "size": 27 },
+        "67": { "size": 27 },
+        "68": { "size": 27 },
+        "69": { "size": 21 },
+        "70": { "size": 21 },
+        "71": { "size": 21 },
+        "72": { "size": 21 },
+        "73": { "size": 21 },
+        "74": { "size": 21 },
+        "75": { "size": 21 },
+        "76": { "size": 21 },
+        "77": { "size": 21 },
+        "78": { "size": 21 },
+        "79": { "size": 21 },
+        "80": { "size": 21 },
+        "81": { "size": 21 }
+      },
+      "merges": [],
       "conditionalFormats": [],
       "dataValidationRules": [],
       "figures": [
@@ -157,7 +157,87 @@
           "width": 237,
           "height": 108,
           "tag": "chart",
-          "data": {
+          "offset": { "x": 246, "y": 9 },
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "de7010e1-2cdc-4e19-a1de-1c7fd4795bf4",
+          "width": 237,
+          "height": 108,
+          "tag": "chart",
+          "offset": { "x": 0, "y": 9 },
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "0d527983-ee0f-44cb-af82-f637574a4e1e",
+          "width": 499,
+          "height": 344,
+          "tag": "chart",
+          "offset": { "x": 0, "y": 176 },
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "e7f90aaf-95ec-4f1d-9b0c-ec7e4465d772",
+          "width": 501,
+          "height": 355,
+          "tag": "chart",
+          "offset": { "x": 0, "y": 561 },
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "8324b219-c649-4392-9fee-a3e7f396d70c",
+          "width": 483,
+          "height": 344,
+          "tag": "chart",
+          "offset": { "x": 540, "y": 176 },
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "ebde3556-983a-475a-95f0-4edb2515b3bb",
+          "width": 482,
+          "height": 358,
+          "tag": "chart",
+          "offset": { "x": 540, "y": 561 },
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "fad86b76-037f-4b7f-8afc-bc028c2536de",
+          "width": 500,
+          "height": 335,
+          "tag": "chart",
+          "offset": { "x": 0, "y": 959 },
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "73f61914-d895-4484-b3ba-585107daeb44",
+          "width": 480,
+          "height": 335,
+          "tag": "chart",
+          "offset": { "x": 541, "y": 959 },
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "639d221d-d74d-4762-984e-9debac4f5a82",
+          "width": 237,
+          "height": 108,
+          "tag": "chart",
+          "offset": { "x": 492, "y": 9 },
+          "col": 0,
+          "row": 0
+        }
+      ],
+      "charts": {
+        "833374d1-d09f-4a4e-bb09-2831ceee5465": {
+          "figureId": "833374d1-d09f-4a4e-bb09-2831ceee5465",
+          "chart": {
             "baselineColorDown": "#E06666",
             "baselineColorUp": "#6AA84F",
             "baselineMode": "text",
@@ -172,17 +252,11 @@
             "baseline": "Data!E4",
             "keyValue": "Data!B4",
             "humanize": false
-          },
-          "offset": { "x": 246, "y": 9 },
-          "col": 0,
-          "row": 0
+          }
         },
-        {
-          "id": "de7010e1-2cdc-4e19-a1de-1c7fd4795bf4",
-          "width": 237,
-          "height": 108,
-          "tag": "chart",
-          "data": {
+        "de7010e1-2cdc-4e19-a1de-1c7fd4795bf4": {
+          "figureId": "de7010e1-2cdc-4e19-a1de-1c7fd4795bf4",
+          "chart": {
             "baselineColorDown": "#E06666",
             "baselineColorUp": "#6AA84F",
             "baselineMode": "text",
@@ -197,17 +271,11 @@
             "baseline": "Data!E3",
             "keyValue": "Data!B3",
             "humanize": false
-          },
-          "offset": { "x": 0, "y": 9 },
-          "col": 0,
-          "row": 0
+          }
         },
-        {
-          "id": "0d527983-ee0f-44cb-af82-f637574a4e1e",
-          "width": 499,
-          "height": 344,
-          "tag": "chart",
-          "data": {
+        "0d527983-ee0f-44cb-af82-f637574a4e1e": {
+          "figureId": "0d527983-ee0f-44cb-af82-f637574a4e1e",
+          "chart": {
             "type": "bar",
             "dataSetsHaveTitle": true,
             "dataSets": [
@@ -219,17 +287,11 @@
             "title": { "text": "" },
             "stacked": true,
             "aggregated": false
-          },
-          "offset": { "x": 0, "y": 176 },
-          "col": 0,
-          "row": 0
+          }
         },
-        {
-          "id": "e7f90aaf-95ec-4f1d-9b0c-ec7e4465d772",
-          "width": 501,
-          "height": 355,
-          "tag": "chart",
-          "data": {
+        "e7f90aaf-95ec-4f1d-9b0c-ec7e4465d772": {
+          "figureId": "e7f90aaf-95ec-4f1d-9b0c-ec7e4465d772",
+          "chart": {
             "type": "bar",
             "dataSetsHaveTitle": true,
             "dataSets": [
@@ -241,17 +303,11 @@
             "title": { "text": "" },
             "stacked": true,
             "aggregated": false
-          },
-          "offset": { "x": 0, "y": 561 },
-          "col": 0,
-          "row": 0
+          }
         },
-        {
-          "id": "8324b219-c649-4392-9fee-a3e7f396d70c",
-          "width": 483,
-          "height": 344,
-          "tag": "chart",
-          "data": {
+        "8324b219-c649-4392-9fee-a3e7f396d70c": {
+          "figureId": "8324b219-c649-4392-9fee-a3e7f396d70c",
+          "chart": {
             "type": "bar",
             "dataSetsHaveTitle": true,
             "dataSets": [
@@ -263,17 +319,11 @@
             "title": { "text": "" },
             "stacked": true,
             "aggregated": false
-          },
-          "offset": { "x": 540, "y": 176 },
-          "col": 0,
-          "row": 0
+          }
         },
-        {
-          "id": "ebde3556-983a-475a-95f0-4edb2515b3bb",
-          "width": 482,
-          "height": 358,
-          "tag": "chart",
-          "data": {
+        "ebde3556-983a-475a-95f0-4edb2515b3bb": {
+          "figureId": "ebde3556-983a-475a-95f0-4edb2515b3bb",
+          "chart": {
             "type": "bar",
             "dataSetsHaveTitle": true,
             "dataSets": [
@@ -285,17 +335,11 @@
             "title": { "text": "" },
             "stacked": true,
             "aggregated": false
-          },
-          "offset": { "x": 540, "y": 561 },
-          "col": 0,
-          "row": 0
+          }
         },
-        {
-          "id": "fad86b76-037f-4b7f-8afc-bc028c2536de",
-          "width": 500,
-          "height": 335,
-          "tag": "chart",
-          "data": {
+        "fad86b76-037f-4b7f-8afc-bc028c2536de": {
+          "figureId": "fad86b76-037f-4b7f-8afc-bc028c2536de",
+          "chart": {
             "title": { "text": "" },
             "background": "#FFFFFF",
             "legendPosition": "none",
@@ -304,8 +348,7 @@
               "measure": "quantity",
               "order": null,
               "resModel": "stock.quant",
-              "mode": "bar",
-              "cumulatedStart": false
+              "mode": "bar"
             },
             "searchParams": {
               "comparison": null,
@@ -332,17 +375,11 @@
               "8dea5478-ff09-41fc-ada0-cf23c66e4f8b": { "chain": "product_id", "type": "many2one" },
               "0725cf6d-c980-46a1-bd7b-bd75e34348e7": { "chain": "lot_id", "type": "many2one" }
             }
-          },
-          "offset": { "x": 0, "y": 959 },
-          "col": 0,
-          "row": 0
+          }
         },
-        {
-          "id": "73f61914-d895-4484-b3ba-585107daeb44",
-          "width": 480,
-          "height": 335,
-          "tag": "chart",
-          "data": {
+        "73f61914-d895-4484-b3ba-585107daeb44": {
+          "figureId": "73f61914-d895-4484-b3ba-585107daeb44",
+          "chart": {
             "title": { "text": "" },
             "background": "#FFFFFF",
             "legendPosition": "none",
@@ -351,8 +388,7 @@
               "measure": "value",
               "order": null,
               "resModel": "stock.quant",
-              "mode": "bar",
-              "cumulatedStart": false
+              "mode": "bar"
             },
             "searchParams": {
               "comparison": null,
@@ -379,17 +415,11 @@
               "8dea5478-ff09-41fc-ada0-cf23c66e4f8b": { "chain": "product_id", "type": "many2one" },
               "0725cf6d-c980-46a1-bd7b-bd75e34348e7": { "chain": "lot_id", "type": "many2one" }
             }
-          },
-          "offset": { "x": 541, "y": 959 },
-          "col": 0,
-          "row": 0
+          }
         },
-        {
-          "id": "639d221d-d74d-4762-984e-9debac4f5a82",
-          "width": 237,
-          "height": 108,
-          "tag": "chart",
-          "data": {
+        "639d221d-d74d-4762-984e-9debac4f5a82": {
+          "figureId": "639d221d-d74d-4762-984e-9debac4f5a82",
+          "chart": {
             "baselineColorDown": "#E06666",
             "baselineColorUp": "#6AA84F",
             "baselineMode": "difference",
@@ -403,12 +433,11 @@
             "background": "#EFF6FF",
             "keyValue": "Data!B5",
             "humanize": true
-          },
-          "offset": { "x": 492, "y": 9 },
-          "col": 0,
-          "row": 0
+          }
         }
-      ],
+      },
+      "carousels": {},
+      "images": {},
       "tables": [
         {
           "range": "A58:B69",
@@ -441,8 +470,8 @@
           }
         }
       ],
-      "areGridLinesVisible": true,
       "isVisible": true,
+      "areGridLinesVisible": true,
       "headerGroups": {
         "ROW": [],
         "COL": []
@@ -454,16 +483,6 @@
       "name": "Data",
       "colNumber": 22,
       "rowNumber": 82,
-      "rows": {},
-      "cols": {
-        "0": { "size": 227 },
-        "1": { "size": 136 },
-        "2": { "size": 111 },
-        "3": { "size": 113 },
-        "4": { "size": 205 },
-        "6": { "size": 107 }
-      },
-      "merges": [],
       "cells": {
         "A1": "=_t(\"KPI\")",
         "A2": "=_t(\"Total inventory value\")",
@@ -486,12 +505,25 @@
       "styles": { "A1:D1": 8, "A2:A5": 9 },
       "formats": { "B3:B4": 1, "B5:C5": 2 },
       "borders": {},
+      "cols": {
+        "0": { "size": 227 },
+        "1": { "size": 136 },
+        "2": { "size": 111 },
+        "3": { "size": 113 },
+        "4": { "size": 205 },
+        "6": { "size": 107 }
+      },
+      "rows": {},
+      "merges": [],
       "conditionalFormats": [],
       "dataValidationRules": [],
       "figures": [],
+      "charts": {},
+      "carousels": {},
+      "images": {},
       "tables": [],
-      "areGridLinesVisible": true,
       "isVisible": true,
+      "areGridLinesVisible": true,
       "headerGroups": {
         "ROW": [],
         "COL": []
@@ -503,17 +535,6 @@
       "name": "Stock location Qty",
       "colNumber": 12,
       "rowNumber": 99,
-      "rows": {},
-      "cols": {
-        "0": { "size": 134 },
-        "1": { "size": 112 },
-        "2": { "size": 115 },
-        "3": { "size": 55 },
-        "4": { "size": 316 },
-        "5": { "size": 112 },
-        "6": { "size": 115 }
-      },
-      "merges": [],
       "cells": {
         "A1": "Location",
         "A2": "=PIVOT.HEADER(8,\"#location_id\",1)",
@@ -584,9 +605,23 @@
       "styles": {},
       "formats": { "F2:G12": 2 },
       "borders": {},
+      "cols": {
+        "0": { "size": 134 },
+        "1": { "size": 112 },
+        "2": { "size": 115 },
+        "3": { "size": 55 },
+        "4": { "size": 316 },
+        "5": { "size": 112 },
+        "6": { "size": 115 }
+      },
+      "rows": {},
+      "merges": [],
       "conditionalFormats": [],
       "dataValidationRules": [],
       "figures": [],
+      "charts": {},
+      "carousels": {},
+      "images": {},
       "tables": [
         {
           "range": "A1:C11",
@@ -617,8 +652,8 @@
           }
         }
       ],
-      "areGridLinesVisible": true,
       "isVisible": true,
+      "areGridLinesVisible": true,
       "headerGroups": {
         "ROW": [],
         "COL": []
@@ -630,38 +665,6 @@
       "name": "Stock location Value",
       "colNumber": 28,
       "rowNumber": 99,
-      "rows": {},
-      "cols": {
-        "0": { "size": 113 },
-        "1": { "size": 98 },
-        "2": { "size": 97 },
-        "3": { "size": 72 },
-        "4": { "size": 72 },
-        "5": { "size": 115 },
-        "6": { "size": 92 },
-        "7": { "size": 207 },
-        "8": { "size": 139 },
-        "9": { "size": 139 },
-        "10": { "size": 139 },
-        "11": { "size": 139 },
-        "12": { "size": 139 },
-        "13": { "size": 139 },
-        "14": { "size": 139 },
-        "15": { "size": 139 },
-        "16": { "size": 139 },
-        "17": { "size": 139 },
-        "18": { "size": 139 },
-        "19": { "size": 139 },
-        "20": { "size": 139 },
-        "21": { "size": 139 },
-        "22": { "size": 139 },
-        "23": { "size": 139 },
-        "24": { "size": 139 },
-        "25": { "size": 139 },
-        "26": { "size": 139 },
-        "27": { "size": 139 }
-      },
-      "merges": [],
       "cells": {
         "A2": "=PIVOT.HEADER(21,\"#location_id\",row()-1)",
         "A3": "=PIVOT.HEADER(21,\"#location_id\",row()-1)",
@@ -803,9 +806,44 @@
       "styles": {},
       "formats": { "D4:E11": 2, "B2:B3": 3, "C2:C12": 3, "D2:F3": 3, "J2:J11": 3 },
       "borders": {},
+      "cols": {
+        "0": { "size": 113 },
+        "1": { "size": 98 },
+        "2": { "size": 97 },
+        "3": { "size": 72 },
+        "4": { "size": 72 },
+        "5": { "size": 115 },
+        "6": { "size": 92 },
+        "7": { "size": 207 },
+        "8": { "size": 139 },
+        "9": { "size": 139 },
+        "10": { "size": 139 },
+        "11": { "size": 139 },
+        "12": { "size": 139 },
+        "13": { "size": 139 },
+        "14": { "size": 139 },
+        "15": { "size": 139 },
+        "16": { "size": 139 },
+        "17": { "size": 139 },
+        "18": { "size": 139 },
+        "19": { "size": 139 },
+        "20": { "size": 139 },
+        "21": { "size": 139 },
+        "22": { "size": 139 },
+        "23": { "size": 139 },
+        "24": { "size": 139 },
+        "25": { "size": 139 },
+        "26": { "size": 139 },
+        "27": { "size": 139 }
+      },
+      "rows": {},
+      "merges": [],
       "conditionalFormats": [],
       "dataValidationRules": [],
       "figures": [],
+      "charts": {},
+      "carousels": {},
+      "images": {},
       "tables": [
         {
           "range": "H1:M11",
@@ -836,8 +874,8 @@
           }
         }
       ],
-      "areGridLinesVisible": true,
       "isVisible": true,
+      "areGridLinesVisible": true,
       "headerGroups": {
         "ROW": [],
         "COL": []

@@ -1,50 +1,11 @@
 {
-  "version": "18.4.14",
+  "version": "18.5.10",
   "sheets": [
     {
       "id": "sheet1",
       "name": "Dashboard",
       "colNumber": 9,
       "rowNumber": 57,
-      "rows": {
-        "6": { "size": 40 },
-        "22": { "size": 40 },
-        "23": { "size": 40 },
-        "24": { "size": 31 },
-        "25": { "size": 31 },
-        "26": { "size": 31 },
-        "27": { "size": 31 },
-        "28": { "size": 31 },
-        "29": { "size": 31 },
-        "30": { "size": 31 },
-        "31": { "size": 31 },
-        "32": { "size": 31 },
-        "33": { "size": 31 },
-        "35": { "size": 40 },
-        "36": { "size": 40 },
-        "37": { "size": 31 },
-        "38": { "size": 31 },
-        "39": { "size": 31 },
-        "40": { "size": 31 },
-        "41": { "size": 31 },
-        "42": { "size": 31 },
-        "43": { "size": 31 },
-        "44": { "size": 31 },
-        "45": { "size": 31 },
-        "46": { "size": 31 }
-      },
-      "cols": {
-        "0": { "size": 175 },
-        "1": { "size": 100 },
-        "2": { "size": 100 },
-        "3": { "size": 100 },
-        "4": { "size": 50 },
-        "5": { "size": 175 },
-        "6": { "size": 100 },
-        "7": { "size": 100 },
-        "8": { "size": 100 }
-      },
-      "merges": [],
       "cells": {
         "A7": "[Time Billed by Week](odoo://view/{\"viewType\":\"graph\",\"action\":{\"domain\":[[\"project_id\",\"!=\",false]],\"context\":{\"group_by\":[\"date:week\"],\"graph_measure\":\"billable_time\",\"graph_mode\":\"line\",\"graph_groupbys\":[\"date:week\"]},\"modelName\":\"timesheets.analysis.report\",\"views\":[[false,\"pivot\"],[false,\"graph\"],[false,\"search\"]]},\"threshold\":0,\"name\":\"Timesheets by Billing Type\"})",
         "A23": "[Top Projects](odoo://view/{\"viewType\":\"pivot\",\"action\":{\"domain\":[\"&\",[\"project_id\",\"!=\",false],[\"project_id\",\"!=\",false]],\"context\":{\"group_by\":[\"project_id\"],\"pivot_measures\":[\"unit_amount\",\"billable_time\"],\"pivot_column_groupby\":[],\"pivot_row_groupby\":[\"project_id\"]},\"modelName\":\"timesheets.analysis.report\",\"views\":[[false,\"pivot\"],[false,\"graph\"],[false,\"search\"]]},\"threshold\":0,\"name\":\"Top Projects\"})",
@@ -282,6 +243,45 @@
         "F35:I35": 5,
         "F48:I48": 5
       },
+      "cols": {
+        "0": { "size": 175 },
+        "1": { "size": 100 },
+        "2": { "size": 100 },
+        "3": { "size": 100 },
+        "4": { "size": 50 },
+        "5": { "size": 175 },
+        "6": { "size": 100 },
+        "7": { "size": 100 },
+        "8": { "size": 100 }
+      },
+      "rows": {
+        "6": { "size": 40 },
+        "22": { "size": 40 },
+        "23": { "size": 40 },
+        "24": { "size": 31 },
+        "25": { "size": 31 },
+        "26": { "size": 31 },
+        "27": { "size": 31 },
+        "28": { "size": 31 },
+        "29": { "size": 31 },
+        "30": { "size": 31 },
+        "31": { "size": 31 },
+        "32": { "size": 31 },
+        "33": { "size": 31 },
+        "35": { "size": 40 },
+        "36": { "size": 40 },
+        "37": { "size": 31 },
+        "38": { "size": 31 },
+        "39": { "size": 31 },
+        "40": { "size": 31 },
+        "41": { "size": 31 },
+        "42": { "size": 31 },
+        "43": { "size": 31 },
+        "44": { "size": 31 },
+        "45": { "size": 31 },
+        "46": { "size": 31 }
+      },
+      "merges": [],
       "conditionalFormats": [
         {
           "rule": { "type": "DataBarRule", "color": 15531509, "rangeValues": "C25:C34" },
@@ -311,7 +311,42 @@
           "width": 200,
           "height": 109,
           "tag": "chart",
-          "data": {
+          "offset": { "x": 0, "y": 9 },
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "c484c691-bb4a-4a9d-8a25-8464162ee96a",
+          "width": 200,
+          "height": 109,
+          "tag": "chart",
+          "offset": { "x": 210, "y": 9 },
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "0b033641-2a0f-4db7-893d-f14fbb320b94",
+          "width": 200,
+          "height": 109,
+          "tag": "chart",
+          "offset": { "x": 420, "y": 9 },
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "39c6667b-b74a-478e-87e9-75c22de5ea1f",
+          "width": 1000,
+          "height": 344,
+          "tag": "chart",
+          "offset": { "x": 0, "y": 178 },
+          "col": 0,
+          "row": 0
+        }
+      ],
+      "charts": {
+        "14907ee1-177b-4dda-97d7-223b1b00abe5": {
+          "figureId": "14907ee1-177b-4dda-97d7-223b1b00abe5",
+          "chart": {
             "baselineColorDown": "#DC6965",
             "baselineColorUp": "#00A04A",
             "baselineMode": "percentage",
@@ -322,17 +357,11 @@
             "baselineDescr": { "text": "since last period" },
             "keyValue": "Data!D5",
             "humanize": false
-          },
-          "offset": { "x": 0, "y": 9 },
-          "col": 0,
-          "row": 0
+          }
         },
-        {
-          "id": "c484c691-bb4a-4a9d-8a25-8464162ee96a",
-          "width": 200,
-          "height": 109,
-          "tag": "chart",
-          "data": {
+        "c484c691-bb4a-4a9d-8a25-8464162ee96a": {
+          "figureId": "c484c691-bb4a-4a9d-8a25-8464162ee96a",
+          "chart": {
             "baselineColorDown": "#DC6965",
             "baselineColorUp": "#00A04A",
             "baselineMode": "percentage",
@@ -343,17 +372,11 @@
             "baselineDescr": { "text": "since last period" },
             "keyValue": "Data!D6",
             "humanize": false
-          },
-          "offset": { "x": 210, "y": 9 },
-          "col": 0,
-          "row": 0
+          }
         },
-        {
-          "id": "0b033641-2a0f-4db7-893d-f14fbb320b94",
-          "width": 200,
-          "height": 109,
-          "tag": "chart",
-          "data": {
+        "0b033641-2a0f-4db7-893d-f14fbb320b94": {
+          "figureId": "0b033641-2a0f-4db7-893d-f14fbb320b94",
+          "chart": {
             "baselineColorDown": "#DC6965",
             "baselineColorUp": "#00A04A",
             "baselineMode": "text",
@@ -364,17 +387,11 @@
             "baselineDescr": { "text": "last period" },
             "keyValue": "Data!D8",
             "humanize": false
-          },
-          "offset": { "x": 420, "y": 9 },
-          "col": 0,
-          "row": 0
+          }
         },
-        {
-          "id": "39c6667b-b74a-478e-87e9-75c22de5ea1f",
-          "width": 1000,
-          "height": 344,
-          "tag": "chart",
-          "data": {
+        "39c6667b-b74a-478e-87e9-75c22de5ea1f": {
+          "figureId": "39c6667b-b74a-478e-87e9-75c22de5ea1f",
+          "chart": {
             "title": { "text": "" },
             "background": "#FFFFFF",
             "legendPosition": "none",
@@ -408,12 +425,11 @@
               "541de762-4a6c-435e-a5ff-e94d393cf6df": { "chain": "department_id", "type": "many2one" },
               "4788ea63-ee8f-4082-a118-a26b4b6f1a71": { "chain": "employee_id", "type": "many2one" }
             }
-          },
-          "offset": { "x": 0, "y": 178 },
-          "col": 0,
-          "row": 0
+          }
         }
-      ],
+      },
+      "carousels": {},
+      "images": {},
       "tables": [
         {
           "range": "A24:D34",
@@ -476,8 +492,8 @@
           }
         }
       ],
-      "areGridLinesVisible": true,
       "isVisible": true,
+      "areGridLinesVisible": true,
       "headerGroups": {
         "ROW": [],
         "COL": []
@@ -489,15 +505,6 @@
       "name": "Data",
       "colNumber": 26,
       "rowNumber": 100,
-      "rows": {},
-      "cols": {
-        "0": { "size": 159 },
-        "1": { "size": 93 },
-        "2": { "size": 93 },
-        "3": { "size": 93 },
-        "4": { "size": 93 }
-      },
-      "merges": [],
       "cells": {
         "A1": "=_t(\"KPI\")",
         "A2": "=_t(\"Billed fixed price\")",
@@ -543,12 +550,24 @@
       "styles": { "A1:E1": 5, "A2:E8": 6 },
       "formats": { "D8:E8": 1 },
       "borders": {},
+      "cols": {
+        "0": { "size": 159 },
+        "1": { "size": 93 },
+        "2": { "size": 93 },
+        "3": { "size": 93 },
+        "4": { "size": 93 }
+      },
+      "rows": {},
+      "merges": [],
       "conditionalFormats": [],
       "dataValidationRules": [],
       "figures": [],
+      "charts": {},
+      "carousels": {},
+      "images": {},
       "tables": [],
-      "areGridLinesVisible": true,
       "isVisible": true,
+      "areGridLinesVisible": true,
       "headerGroups": {
         "ROW": [],
         "COL": []

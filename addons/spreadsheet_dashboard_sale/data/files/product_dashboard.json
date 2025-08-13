@@ -1,37 +1,11 @@
 {
-  "version": "18.4.14",
+  "version": "18.5.10",
   "sheets": [
     {
       "id": "sheet1",
       "name": "Dashboard",
       "colNumber": 7,
       "rowNumber": 69,
-      "rows": {
-        "6": { "size": 40 },
-        "26": { "size": 40 },
-        "46": { "size": 40 },
-        "47": { "size": 40 },
-        "48": { "size": 29 },
-        "49": { "size": 29 },
-        "50": { "size": 29 },
-        "51": { "size": 29 },
-        "52": { "size": 29 },
-        "53": { "size": 29 },
-        "54": { "size": 29 },
-        "55": { "size": 29 },
-        "56": { "size": 29 },
-        "57": { "size": 29 }
-      },
-      "cols": {
-        "0": { "size": 275 },
-        "1": { "size": 100 },
-        "2": { "size": 100 },
-        "3": { "size": 50 },
-        "4": { "size": 275 },
-        "5": { "size": 100 },
-        "6": { "size": 100 }
-      },
-      "merges": [],
       "cells": {
         "A7": "[Best Sellers by Revenue](odoo://view/{\"viewType\":\"graph\",\"action\":{\"domain\":[[\"state\", \"not in\", [\"draft\", \"sent\", \"cancel\"]]],\"context\":{\"group_by\":[\"product_id\"],\"graph_measure\":\"price_subtotal\",\"graph_mode\":\"bar\",\"graph_groupbys\":[\"product_id\"]},\"modelName\":\"sale.report\",\"views\":[[false,\"graph\"],[false,\"pivot\"],[false,\"search\"]]},\"threshold\":0,\"name\":\"Best Sellers by Revenue\"})",
         "A27": "[Best Sellers by Units Sold](odoo://view/{\"viewType\":\"graph\",\"action\":{\"domain\":[[\"state\", \"not in\", [\"draft\", \"sent\", \"cancel\"]]],\"context\":{\"group_by\":[\"product_id\"],\"graph_measure\":\"__count\",\"graph_mode\":\"bar\",\"graph_groupbys\":[\"product_id\"]},\"modelName\":\"sale.report\",\"views\":[[false,\"graph\"],[false,\"pivot\"],[false,\"search\"]]},\"threshold\":0,\"name\":\"Sales Analysis\"})",
@@ -133,6 +107,32 @@
         "A59:C59": 5,
         "E59:G59": 5
       },
+      "cols": {
+        "0": { "size": 275 },
+        "1": { "size": 100 },
+        "2": { "size": 100 },
+        "3": { "size": 50 },
+        "4": { "size": 275 },
+        "5": { "size": 100 },
+        "6": { "size": 100 }
+      },
+      "rows": {
+        "6": { "size": 40 },
+        "26": { "size": 40 },
+        "46": { "size": 40 },
+        "47": { "size": 40 },
+        "48": { "size": 29 },
+        "49": { "size": 29 },
+        "50": { "size": 29 },
+        "51": { "size": 29 },
+        "52": { "size": 29 },
+        "53": { "size": 29 },
+        "54": { "size": 29 },
+        "55": { "size": 29 },
+        "56": { "size": 29 },
+        "57": { "size": 29 }
+      },
+      "merges": [],
       "conditionalFormats": [
         {
           "rule": { "type": "DataBarRule", "color": 15531509, "rangeValues": "C49:C58" },
@@ -152,43 +152,6 @@
           "width": 1000,
           "height": 436,
           "tag": "chart",
-          "data": {
-            "title": { "text": "" },
-            "background": "#FFFFFF",
-            "legendPosition": "none",
-            "metaData": {
-              "groupBy": ["product_id"],
-              "measure": "price_subtotal",
-              "order": "DESC",
-              "resModel": "sale.report",
-              "mode": "bar",
-              "cumulatedStart": false
-            },
-            "searchParams": {
-              "comparison": null,
-              "context": {
-                "group_by": []
-              },
-              "domain": [
-                [
-                  "state",
-                  "not in",
-                  ["draft", "sent", "cancel"]
-                ]
-              ],
-              "groupBy": ["product_id"],
-              "orderBy": []
-            },
-            "type": "odoo_bar",
-            "dataSets": [],
-            "verticalAxisPosition": "left",
-            "stacked": true,
-            "fieldMatching": {
-              "a6c3274b-e53c-4c6b-90a8-bc3e3d109f52": { "chain": "date", "type": "datetime", "offset": 0 },
-              "36814ad9-adac-4aba-a5ad-df595a306ef7": { "chain": "product_id", "type": "many2one" },
-              "edaf4d0c-df4b-48bc-b61a-48a07e8afd91": { "chain": "categ_id", "type": "many2one" }
-            }
-          },
           "offset": { "x": 0, "y": 178 },
           "col": 0,
           "row": 0
@@ -198,17 +161,42 @@
           "width": 1000,
           "height": 438,
           "tag": "chart",
-          "data": {
+          "offset": { "x": 0, "y": 655 },
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "5f383918-4073-4f19-9cc9-603216c953ad",
+          "width": 450,
+          "height": 108,
+          "tag": "chart",
+          "offset": { "x": 0, "y": 12 },
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "ec57f69b-f2b1-4dfc-990c-91ab61b526bf",
+          "width": 450,
+          "height": 108,
+          "tag": "chart",
+          "offset": { "x": 459, "y": 12 },
+          "col": 0,
+          "row": 0
+        }
+      ],
+      "charts": {
+        "e35856cf-9090-489b-b055-2d441380d954": {
+          "figureId": "e35856cf-9090-489b-b055-2d441380d954",
+          "chart": {
             "title": { "text": "" },
             "background": "#FFFFFF",
             "legendPosition": "none",
             "metaData": {
               "groupBy": ["product_id"],
-              "measure": "product_uom_qty",
+              "measure": "price_subtotal",
               "order": "DESC",
               "resModel": "sale.report",
-              "mode": "bar",
-              "cumulatedStart": false
+              "mode": "bar"
             },
             "searchParams": {
               "comparison": null,
@@ -234,17 +222,50 @@
               "36814ad9-adac-4aba-a5ad-df595a306ef7": { "chain": "product_id", "type": "many2one" },
               "edaf4d0c-df4b-48bc-b61a-48a07e8afd91": { "chain": "categ_id", "type": "many2one" }
             }
-          },
-          "offset": { "x": 0, "y": 655 },
-          "col": 0,
-          "row": 0
+          }
         },
-        {
-          "id": "5f383918-4073-4f19-9cc9-603216c953ad",
-          "width": 450,
-          "height": 108,
-          "tag": "chart",
-          "data": {
+        "d0171069-d2cd-4c2c-a686-cd7515e93bb5": {
+          "figureId": "d0171069-d2cd-4c2c-a686-cd7515e93bb5",
+          "chart": {
+            "title": { "text": "" },
+            "background": "#FFFFFF",
+            "legendPosition": "none",
+            "metaData": {
+              "groupBy": ["product_id"],
+              "measure": "product_uom_qty",
+              "order": "DESC",
+              "resModel": "sale.report",
+              "mode": "bar"
+            },
+            "searchParams": {
+              "comparison": null,
+              "context": {
+                "group_by": []
+              },
+              "domain": [
+                [
+                  "state",
+                  "not in",
+                  ["draft", "sent", "cancel"]
+                ]
+              ],
+              "groupBy": ["product_id"],
+              "orderBy": []
+            },
+            "type": "odoo_bar",
+            "dataSets": [],
+            "verticalAxisPosition": "left",
+            "stacked": true,
+            "fieldMatching": {
+              "a6c3274b-e53c-4c6b-90a8-bc3e3d109f52": { "chain": "date", "type": "datetime", "offset": 0 },
+              "36814ad9-adac-4aba-a5ad-df595a306ef7": { "chain": "product_id", "type": "many2one" },
+              "edaf4d0c-df4b-48bc-b61a-48a07e8afd91": { "chain": "categ_id", "type": "many2one" }
+            }
+          }
+        },
+        "5f383918-4073-4f19-9cc9-603216c953ad": {
+          "figureId": "5f383918-4073-4f19-9cc9-603216c953ad",
+          "chart": {
             "baselineColorDown": "#DC6965",
             "baselineColorUp": "#00A04A",
             "baselineMode": "text",
@@ -255,17 +276,11 @@
             "baselineDescr": { "text": "sold" },
             "keyValue": "Data!B2",
             "humanize": false
-          },
-          "offset": { "x": 0, "y": 12 },
-          "col": 0,
-          "row": 0
+          }
         },
-        {
-          "id": "ec57f69b-f2b1-4dfc-990c-91ab61b526bf",
-          "width": 450,
-          "height": 108,
-          "tag": "chart",
-          "data": {
+        "ec57f69b-f2b1-4dfc-990c-91ab61b526bf": {
+          "figureId": "ec57f69b-f2b1-4dfc-990c-91ab61b526bf",
+          "chart": {
             "baselineColorDown": "#DC6965",
             "baselineColorUp": "#00A04A",
             "baselineMode": "text",
@@ -276,12 +291,11 @@
             "baselineDescr": { "text": "sold" },
             "keyValue": "Data!B3",
             "humanize": false
-          },
-          "offset": { "x": 459, "y": 12 },
-          "col": 0,
-          "row": 0
+          }
         }
-      ],
+      },
+      "carousels": {},
+      "images": {},
       "tables": [
         {
           "range": "A48:C58",
@@ -314,8 +328,8 @@
           }
         }
       ],
-      "areGridLinesVisible": true,
       "isVisible": true,
+      "areGridLinesVisible": true,
       "headerGroups": {
         "ROW": [],
         "COL": []
@@ -327,9 +341,6 @@
       "name": "Data",
       "colNumber": 23,
       "rowNumber": 88,
-      "rows": {},
-      "cols": {},
-      "merges": [],
       "cells": {
         "A1": "=_t(\"KPI\")",
         "A2": "=_t(\"Best selling product\")",
@@ -347,12 +358,18 @@
       "styles": { "A1:D3": 5 },
       "formats": {},
       "borders": {},
+      "cols": {},
+      "rows": {},
+      "merges": [],
       "conditionalFormats": [],
       "dataValidationRules": [],
       "figures": [],
+      "charts": {},
+      "carousels": {},
+      "images": {},
       "tables": [],
-      "areGridLinesVisible": true,
       "isVisible": true,
+      "areGridLinesVisible": true,
       "headerGroups": {
         "ROW": [],
         "COL": []
