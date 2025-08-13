@@ -60,8 +60,11 @@ export class ProductCatalogKanbanRecord extends KanbanRecord {
     //--------------------------------------------------------------------------
 
     async _updateQuantity() {
-        const price = await this._updateQuantityAndGetPrice();
+        const {price, productUnitPrice} = await this._updateQuantityAndGetPrice();
+        if (price)
         this.productCatalogData.price = parseFloat(price);
+        if(productUnitPrice)
+        this.productCatalogData.productUnitPrice = parseFloat(productUnitPrice) // To update the productUnitPrice in Purchase, if a match happens with another price
     }
 
     _updateQuantityAndGetPrice() {
