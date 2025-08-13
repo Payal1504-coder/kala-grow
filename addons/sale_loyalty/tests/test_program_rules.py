@@ -2,10 +2,12 @@
 # Part of Odoo. See LICENSE file for full copyright and licensing details.
 
 from datetime import date, timedelta
+from freezegun import freeze_time
 
+from odoo import Command, fields
 from odoo.addons.sale_loyalty.tests.common import TestSaleCouponCommon
 from odoo.exceptions import ValidationError
-from odoo import Command
+
 
 class TestProgramRules(TestSaleCouponCommon):
     # Test all the validity rules to allow a customer to have a reward.
@@ -302,7 +304,8 @@ class TestProgramRules(TestSaleCouponCommon):
             'max_usage': 1,
         })
 
-        order = self.empty_order
+        self.steve.tz = 'America/Los_Angeles'
+        order = self.empty_order.with_context(tz=self.steve.tz)
         order.write({'order_line': [
             (0, False, {
                 'product_id': self.product_A.id,
@@ -319,6 +322,15 @@ class TestProgramRules(TestSaleCouponCommon):
         ]})
         self._auto_rewards(order, self.immediate_promotion_program)
         self.assertEqual(len(order.order_line.ids), 2, "The promo offer shouldn't have been applied we're not between the validity dates")
+
+        self.immediate_promotion_program.date_to = yesterday = date.today() - timedelta(days=1)
+        with freeze_time(date.today()):
+            self.assertLessEqual(fields.Date.context_today(order), yesterday)
+            self._auto_rewards(order, self.immediate_promotion_program)
+            self.assertFalse(
+                order.order_line.filtered('is_reward_line'),
+                "Promo should not be applied if only valid in the customer's timezone",
+            )
 
         self.immediate_promotion_program.write({
             'date_to': date.today() + timedelta(days=2),
