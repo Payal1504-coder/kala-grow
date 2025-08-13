@@ -7,7 +7,6 @@ export class NotificationContainer extends Component {
     static props = {
         notifications: Object,
     };
-
     static template = xml`
         <div class="o_notification_manager">
             <t t-foreach="notifications" t-as="notification" t-key="notification">
