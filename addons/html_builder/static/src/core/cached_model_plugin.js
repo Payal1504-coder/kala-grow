@@ -29,7 +29,8 @@ export class CachedModelPlugin extends Plugin {
         this.modelEditCache.invalidate();
     }
     ormRead(model, ids, fields) {
-        return this.ormReadCache.read({ model, ids, fields });
+        const newIds = ids.map((id) => (id === null ? NaN : id));
+        return this.ormReadCache.read({ model, ids: newIds, fields });
     }
     ormSearchRead(model, domain, fields) {
         return this.ormSearchReadCache.read({ model, domain, fields });
