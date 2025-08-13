@@ -1,5 +1,6 @@
 # Part of Odoo. See LICENSE file for full copyright and licensing details.
 from odoo import models, _
+from odoo.tools import float_is_zero
 
 ANZ_TAX_CATEGORIES = {'S', 'E', 'Z', 'G', 'O'}
 
@@ -81,6 +82,22 @@ class AccountEdiXmlUBLPINTANZ(models.AbstractModel):
                 vals['company_id_attrs'] = {'schemeID': partner.peppol_eas}
         return vals_list
 
+    def _get_tax_category_node(self, vals):
+        # OVERRIDE account.edi.xml.ubl_bis3
+        # As of PINT A-NZ v1.1.1: [aligned-ibrp-o-05-aunz] tax categories of type "Not Subject to tax" (i.e. tax_category_code == 'O') must NOT have
+        # tax rate ('cbc:Percent').
+        grouping_key = vals['grouping_key']
+        if grouping_key['tax_category_code'] == 'O' and float_is_zero(grouping_key['tax_category_percent'], precision_digits=2):
+            return {
+                'cbc:ID': {'_text': grouping_key['tax_category_code']},
+                'cbc:TaxExemptionReasonCode': {'_text': grouping_key.get('tax_exemption_reason_code')},
+                'cbc:TaxExemptionReason': {'_text': grouping_key.get('tax_exemption_reason')},
+                'cac:TaxScheme': {
+                    'cbc:ID': {'_text': 'VAT'}
+                }
+            }
+        return super()._get_tax_category_node(vals)
+
     def _export_invoice_vals(self, invoice):
         # EXTENDS account_edi_ubl_cii
         vals = super()._export_invoice_vals(invoice)
@@ -105,6 +122,15 @@ class AccountEdiXmlUBLPINTANZ(models.AbstractModel):
             for tax_subtotal_val in tax_total_val.get('tax_subtotal_vals', ()):
                 if tax_subtotal_val['tax_category_vals']['tax_category_code'] not in ANZ_TAX_CATEGORIES:
                     constraints['sg_vat_category_required'] = _("You must set a tax category on each taxes of the invoice.\nValid categories are: S, E, Z, G, O")
+
+        # There should be at most one tax breakdown of type "Not subject to tax".
+        if len([b for b in vals['taxes_vals']['tax_details'] if b.get('tax_category_id') == 'O']) > 1:
+            constraints['anz_duplicate_tax_breakdown'] = self.env._("Tax category of type \"Not subject to tax\" should appear at most once in the tax breakdown")
+
+        # Tax category of type "Not subject to tax" must have tax amount 0
+        for tax_category, tax_category_vals in vals['taxes_vals']['tax_details'].items():
+            if tax_category['tax_category_id'] == 'O' and not float_is_zero(tax_category_vals['tax_amount'], precision_digits=2):
+                constraints['anz_tax_breakdown_amount'] = self.env._("Tax category of type \"Not subject to tax\" must have tax amount 0")
 
         # ALIGNED-IBR-001-AUNZ and ALIGNED-IBR-002-AUNZ
         for partner_type in ('supplier', 'customer'):
