@@ -594,9 +594,21 @@ patch(PosStore.prototype, {
         const domain = new Domain(reward_product_domain);
 
         try {
+<<<<<<< 109bff656720a2601b90a0d52442d7d78a3d3e33
             reward.all_discount_product_ids = [
                 ["link", ...products.filter((p) => domain.contains(p.raw))],
             ];
+||||||| 192b1006253b815c116e4e66078b3a0482e8693b
+            reward.all_discount_product_ids = [
+                ["link", ...products.filter((p) => domain.contains(p.serialize()))],
+            ];
+=======
+            reward.update({
+                all_discount_product_ids: [
+                    ["link", ...products.filter((p) => domain.contains(p.serialize()))],
+                ],
+            });
+>>>>>>> 2d1652b83d11a5ec7f5aebd8c7447ffb8d19d0a5
         } catch (error) {
             if (!(error instanceof InvalidDomainError || error instanceof TypeError)) {
                 throw error;
