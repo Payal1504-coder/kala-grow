@@ -148,6 +148,21 @@ export class ControlPanel extends Component {
             };
         });
 
+        useEffect(
+            (el, showEmbedded) => {
+                const timer = setTimeout(() => {
+                    if (
+                        showEmbedded &&
+                        this.state.embeddedInfos.visibleEmbeddedActions.length === 1
+                    ) {
+                        el.querySelector(".btn[name='openEmbeddedActions']")?.click();
+                    }
+                }, 100);
+                return () => clearTimeout(timer);
+            },
+            () => [this.root.el, this.state.embeddedInfos.showEmbedded]
+        );
+
         onMounted(async () => {
             if (this.state.embeddedInfos.embeddedActions?.length > 0) {
                 const embeddedOrderLocalStorageKey =
