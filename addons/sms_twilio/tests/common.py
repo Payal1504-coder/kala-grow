@@ -104,6 +104,13 @@ class MockSmsTwilioApi(TransactionCase):
     def _validate_twilio_signature_mocked(self, model, *args, **kwargs):
         return True
 
+    @classmethod
+    def _setup_sms_twilio(cls, company):
+        company.sudo().write({
+            "sms_provider": "twilio",
+            "sms_twilio_account_sid": "AC12345678987654321234567898765432",
+        })
+
     @contextmanager
     def setup_and_mock_sms_twilio_gateway(self):
         self.env.company.sudo().sms_provider = "twilio"  # Setting this needs admin mode

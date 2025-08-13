@@ -36,12 +36,12 @@ class ResCompany(models.Model):
             raise UserError(_("Invalid Twilio Account SID: must only contain alphanumeric characters after 'AC'."))
 
     def _action_sms_twilio_open_manage_connection_wizard(self, wizard=False):
-        wizard = wizard or self.env['sms_twilio.manage.connection.wizard'].create({
+        wizard = wizard or self.env['sms.twilio.account.manage'].create({
             'company_id': self.id,
         })
         return {
             'name': _('Manage Twilio SMS'),
-            'res_model': 'sms_twilio.manage.connection.wizard',
+            'res_model': 'sms.twilio.account.manage',
             'res_id': wizard.id,
             'context': self.env.context,
             'type': 'ir.actions.act_window',

@@ -9,8 +9,8 @@ from odoo.addons.sms_twilio.tools.sms_tools import get_country_code_from_phone, 
 _logger = logging.getLogger(__name__)
 
 
-class SmsTwilioManageConnectionWizard(models.TransientModel):
-    _name = 'sms_twilio.manage.connection.wizard'
+class SmsTwilioAccountManage(models.TransientModel):
+    _name = 'sms.twilio.account.manage'
     _description = 'SMS Twilio Connection Wizard'
 
     company_id = fields.Many2one(comodel_name='res.company', required=True, readonly=True, default=lambda self: self.env.company)
