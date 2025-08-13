@@ -70,7 +70,7 @@ class ResPartnerBank(models.Model):
         id2duplicates = dict(self.env.execute_query(SQL(
             """
                 SELECT this.id,
-                       ARRAY_AGG(other.partner_id)
+                       ARRAY_AGG(other.partner_id) FILTER (WHERE other.partner_id IS NOT NULL)
                   FROM res_partner_bank this
              LEFT JOIN res_partner_bank other ON this.acc_number = other.acc_number
                                              AND this.id != other.id
