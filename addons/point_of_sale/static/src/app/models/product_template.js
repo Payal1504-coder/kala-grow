@@ -255,7 +255,7 @@ export class ProductTemplate extends Base {
     }
 
     get searchString() {
-        const fields = ["display_name", "default_code"];
+        const fields = ["display_name", "barcode", "default_code"];
         return fields
             .map((field) => this[field] || "")
             .filter(Boolean)
@@ -263,18 +263,8 @@ export class ProductTemplate extends Base {
     }
 
     exactMatch(searchWord) {
-        const fields = ["barcode"];
-        const variantMatch = this.product_variant_ids.some(
-            (variant) =>
-                (variant.barcode && variant.barcode.toLowerCase() == searchWord) ||
-                variant.product_template_variant_value_ids.some((vv) =>
-                    vv.name.toLowerCase().includes(searchWord)
-                )
-        );
-        return (
-            variantMatch ||
-            fields.some((field) => this[field] && this[field].toLowerCase() == searchWord)
-        );
+        // this method is kept for backward compatibility
+        return [];
     }
 
     _isArchivedCombination(attributeValueIds) {
