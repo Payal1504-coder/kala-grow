@@ -1549,6 +1549,12 @@ class TestFormattedReadGroup(common.TransactionCase):
             ]
         )
 
+        # Test sequence of fields have the same result than the related one (no ir.rule)
+        self.assertEqual(
+            RelatedFoo.formatted_read_group([], ['bar_base_ids'], ['__count']),
+            RelatedFoo.formatted_read_group([], ['bar_id.base_ids'], ['__count']),
+        )
+
         field_info = RelatedFoo.fields_get(['bar_base_ids'], ['groupable'])
         self.assertTrue(field_info['bar_base_ids']['groupable'])
 

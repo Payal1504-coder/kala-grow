@@ -623,3 +623,52 @@ class TestFormattedReadGroupingSets(common.TransactionCase):
             SequenceInherits.formatted_read_grouping_sets([], grouping_sets, ['__count']),
             expected_result,
         )
+
+    def test_sequence_many2many(self):
+        bases = self.env['test_read_group.related_base'].create(
+            [
+                {'name': 'A'},
+                {'name': 'B'},
+                {'name': 'C'},
+                {'name': 'D'},
+            ],
+        )
+        bars = self.env['test_read_group.related_bar'].create(
+            [
+                {'base_ids': [Command.link(bases[0].id)]},
+                {'base_ids': [Command.link(bases[0].id), Command.link(bases[1].id)]},
+                {'base_ids': [Command.link(bases[2].id)]},
+                {'base_ids': []},
+            ],
+        )
+
+        RelatedFoo = self.env['test_read_group.related_foo']
+        RelatedFoo.create(
+            [
+                {'bar_id': bars[0].id},
+                {'bar_id': bars[0].id},
+                {'bar_id': bars[1].id},
+                {'bar_id': bars[2].id},
+                {'bar_id': bars[3].id},
+            ],
+        )
+
+        grouping_sets = [['bar_id.base_ids'], ['bar_id'], []]
+        expected_result = [
+            RelatedFoo.formatted_read_group([], groupby, ['__count'])
+            for groupby in grouping_sets
+        ]
+        self.assertEqual(
+            RelatedFoo.formatted_read_grouping_sets([], grouping_sets, ['__count']),
+            expected_result,
+        )
+
+        grouping_sets = [['bar_id.base_ids'], ['bar_id'], []]
+        expected_result = [
+            RelatedFoo.formatted_read_group([], groupby, ['__count', 'id:sum'])
+            for groupby in grouping_sets
+        ]
+        self.assertEqual(
+            RelatedFoo.formatted_read_grouping_sets([], grouping_sets, ['__count', 'id:sum']),
+            expected_result,
+        )

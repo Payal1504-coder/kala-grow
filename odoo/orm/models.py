@@ -1659,6 +1659,11 @@ class BaseModel(metaclass=MetaModel):
         # --- Many2many Special Handling ---
         many2many_groupby_specs = []
         if len(grouping_sets) > 1:  # many2many logic only applies if we have multiple groupings
+
+            def get_model_field(model, spec):
+                # TODO
+                fname, property_name, __ = parse_read_group_spec(spec)
+
             for spec in all_groupby_specs:
                 fname, property_name, __ = parse_read_group_spec(spec)
                 field = self._fields[fname]
