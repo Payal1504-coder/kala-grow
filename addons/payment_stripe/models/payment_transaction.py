@@ -374,17 +374,30 @@ class PaymentTransaction(models.Model):
         if self.provider_code != 'stripe':
             return super()._compare_notification_data(notification_data)
 
-        if self.operation == 'validation':
-            payment_data = notification_data['setup_intent']
-        elif self.operation == 'refund':
-            payment_data = notification_data['refund']
-        else:  # 'online_direct', 'online_token', 'offline'
-            payment_data = notification_data['payment_intent']
+        match self.operation:
+            case 'refund':
+                payment_data = notification_data['refund']
+            case 'validation':
+                payment_data = notification_data['setup_intent']
+            case _:
+                payment_data = notification_data['payment_intent']
+
+        if payment_data.get('object') != 'setup_intent':
+            # operation in {'online_direct', 'online_token', 'offline', 'refund'}
+            currency_code = payment_data.get('currency', '').upper()
+        elif self.currency_id.name in const.INDIAN_MANDATES_SUPPORTED_CURRENCIES:
+            payment_method_options = payment_data.get('payment_method_options', {})
+            mandate_options = payment_method_options.get('card', {}).get('mandate_options', {})
+            currency_code = mandate_options.get('currency', '').upper()
+        else:
+            # not part of SetupIntent, see: https://docs.stripe.com/api/setup_intents/confirm
+            currency_code = self.currency_id.name
+
         amount = payment_utils.to_major_currency_units(
             payment_data.get('amount', 0), self.currency_id
         )
-        currency_code = payment_data.get('currency').upper()
         self._validate_amount_and_currency(amount, currency_code)
+        return None
 
     def _process_notification_data(self, notification_data):
         """ Override of `payment` to process the transaction based on Stripe data.

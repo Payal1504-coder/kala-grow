@@ -710,7 +710,7 @@ class PaymentTransaction(models.Model):
         """
         self.ensure_one()
 
-        if not amount or not currency_code:
+        if not currency_code or (not amount and self.amount):
             raise ValidationError(_("The amount or currency is missing from the payment data."))
 
         # Convert the amount to a float, as some providers send it as a string.
