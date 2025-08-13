@@ -88,7 +88,7 @@
                             <field name="partner_id"/>
                             <field name="bank_id"/>
                         </group>
-                        <group>
+                        <group name="group_right">
                             <field name="allow_out_payment" widget="boolean_toggle"/>
                             <field name="company_id" groups="base.group_multi_company" options="{'no_create': True}"/>
                             <field name="currency_id" groups="base.group_multi_currency" options="{'no_create': True}"/>
