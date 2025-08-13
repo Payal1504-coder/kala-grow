@@ -704,6 +704,9 @@ class MailComposeMessage(models.TransientModel):
         self._action_schedule_message()
         return {'type': 'ir.actions.act_window_close'}
 
+    def _action_schedule_message_additional_create_values(self, post_values):
+        return {}
+
     def _action_schedule_message(self):
         """ Create a 'scheduled message' to be posted automatically later. """
         # currently only allowed in mono-comment mode
@@ -731,6 +734,7 @@ class MailComposeMessage(models.TransientModel):
                 'scheduled_date': post_values.pop('scheduled_date'),
                 'send_context': cleaned_ctx,
                 'subject': post_values.pop('subject'),
+                **self._action_schedule_message_additional_create_values(post_values),
                 'notification_parameters': json.dumps(post_values),  # last to not include popped post_values
             })
         return self.env['mail.scheduled.message'].create(create_values)

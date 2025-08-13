@@ -68,6 +68,7 @@ class ThreadController(http.Controller):
         messages = res.pop("messages")
         if not request.env.user._is_public():
             messages.set_message_done()
+        print([(m.id, m.annotated_for) for m in messages])
         return {
             **res,
             "data": Store().add(messages).get_result(),

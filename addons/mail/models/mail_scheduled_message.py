@@ -189,6 +189,7 @@ class MailScheduledMessage(models.Model):
                     author_id=scheduled_message.author_id.id,
                     subject=scheduled_message.subject,
                     body=scheduled_message.body,
+                    # annotated_for=scheduled_message.annotated_for,
                     partner_ids=list(scheduled_message.partner_ids.ids),
                     subtype_xmlid='mail.mt_note' if scheduled_message.is_note else 'mail.mt_comment',
                     **{k: v for k, v in json.loads(scheduled_message.notification_parameters or '{}').items() if k in notification_parameters_whitelist},
