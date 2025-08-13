@@ -1,5 +1,5 @@
 {
-    "version": 16,
+    "version": "18.5.10",
     "sheets": [
         {
             "id": "Sheet1",
@@ -11,15 +11,10 @@
             "merges": [],
             "cells": {},
             "conditionalFormats": [],
-            "figures": [
-                {
-                    "id": "1",
-                    "x": 0,
-                    "y": 0,
-                    "width": 100,
-                    "height": 100,
-                    "tag": "chart",
-                    "data": {
+            "charts": {
+                "chart1": {
+                    "figureId": "1",
+                    "chart": {
                         "type": "bar",
                         "dataSetsHaveTitle": false,
                         "background": "#FFFFFF",
@@ -46,14 +41,9 @@
                         }
                     }
                 },
-                {
-                    "id": "2",
-                    "x": 0,
-                    "y": 0,
-                    "width": 100,
-                    "height": 100,
-                    "tag": "chart",
-                    "data": {
+                "chart2": {
+                    "figureId": "2",
+                    "chart": {
                         "baselineColorDown": "#DC6965",
                         "baselineColorUp": "#00A04A",
                         "baselineMode": "difference",
@@ -65,14 +55,9 @@
                         "keyValue": "A5"
                     }
                 },
-                {
-                    "id": "3",
-                    "x": 541,
-                    "y": 61,
-                    "width": 536,
-                    "height": 335,
-                    "tag": "chart",
-                    "data": {
+                "chart3": {
+                    "figureId": "3",
+                    "chart":  {
                         "title": {
                             "text": "Opportunities"
                         },
@@ -106,6 +91,32 @@
                         "verticalAxisPosition": "left",
                         "stacked": true
                     }
+                }
+            },
+            "figures": [
+                {
+                    "id": "1",
+                    "x": 0,
+                    "y": 0,
+                    "width": 100,
+                    "height": 100,
+                    "tag": "chart"
+                },
+                {
+                    "id": "2",
+                    "x": 0,
+                    "y": 0,
+                    "width": 100,
+                    "height": 100,
+                    "tag": "chart"
+                },
+                {
+                    "id": "3",
+                    "x": 541,
+                    "y": 61,
+                    "width": 536,
+                    "height": 335,
+                    "tag": "chart"
                 }
             ],
             "areGridLinesVisible": true,
