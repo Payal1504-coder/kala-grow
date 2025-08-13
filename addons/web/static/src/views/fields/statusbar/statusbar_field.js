@@ -54,6 +54,7 @@ export class StatusBarField extends Component {
         domain: { type: [Array, Function], optional: true },
         foldField: { type: String, optional: true },
         isDisabled: { type: Boolean, optional: true },
+        order: { type: String, optional: true },
         visibleSelection: { type: Array, element: String, optional: true },
         withCommand: { type: Boolean, optional: true },
     };
@@ -106,7 +107,9 @@ export class StatusBarField extends Component {
                         record.evalContext
                     );
                 }
-                return orm.searchRead(relation, domain, fieldNames);
+                // PiaCOS: is there a better way to know if isStudio ?
+                props.order = fieldName.slice(0, 2) === "x_" ? "x_studio_sequence" : "";
+                return orm.searchRead(relation, domain, fieldNames, { order: props.order });
             });
         }
 
@@ -336,7 +339,7 @@ export const statusBarField = {
             label: _t("Clickable"),
             name: "clickable",
             type: "boolean",
-            default: true,
+            default: false,
         },
         {
             label: _t("Fold field"),
