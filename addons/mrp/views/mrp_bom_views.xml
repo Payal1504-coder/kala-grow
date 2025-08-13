@@ -186,6 +186,8 @@
                     <field name="company_id" groups="base.group_multi_company" optional="show"/>
                     <field name="product_qty" optional="hide"/>
                     <field name="product_uom_id" groups="uom.group_uom" optional="hide" widget="many2one_uom"/>
+                    <!--<field name="component_qty" column_invisible="not context.get('filter_bom_components_by')" optional="show"/>-->
+                    <!--<field name="component_uom_id" column_invisible="not context.get('filter_bom_components_by')" optional="show"/>-->
                 </list>
             </field>
         </record>
@@ -238,7 +240,6 @@
             <field name="domain">[]</field> <!-- force empty -->
             <field name="view_mode">list,kanban,form</field>
             <field name="search_view_id" ref="view_mrp_bom_filter"/>
-            <field name="context">{'default_company_id': allowed_company_ids[0]}</field>
             <field name="help" type="html">
               <p class="o_view_nocontent_smiling_face">
                 No bill of materials found. Let's create one!
@@ -247,6 +248,46 @@
                 materials used to make a finished product; through a manufacturing
                 order or a pack of products.
               </p>
+            </field>
+        </record>
+
+        <record id="mrp_bom_line_form_action" model="ir.actions.act_window">
+            <field name="name">BoM Line TODO</field>
+            <field name="res_model">mrp.bom.line</field>
+            <field name="path">used_in_boms</field>
+            <field name="domain">[]</field>
+            <field name="view_mode">list</field>
+            <!--TODO: add a search view-->
+            <!--<field name="search_view_id" ref="view_mrp_bom_filter"/>-->
+            <field name="help" type="html">
+              <p class="o_view_nocontent_smiling_face">
+                No bill of materials found. Let's create one!
+              </p><p>
+                Bills of materials allow you to define the list of required raw
+                materials used to make a finished product; through a manufacturing
+                order or a pack of products.
+              </p>
+            </field>
+        </record>
+
+        <record id="mrp_bom_line_tree_view" model="ir.ui.view">
+            <field name="name">mrp.bom.line.list</field>
+            <field name="model">mrp.bom.line</field>
+            <field name="arch" type="xml">
+                <list string="BoM Line TODO" sample="1" multi_edit="1" js_class="bom_line_list">
+                    <field name="company_id" column_invisible="True"/>
+                    <field name="bom_id" column_invisible="True"/>
+                    <field name="bom_product_tmpl_id"/>
+                    <field name="bom_code" optional="show"/>
+                    <field name="product_id" groups="product.group_product_variant" optional="hide"/>
+                    <field name="product_id" groups="!product.group_product_variant" column_invisible="1"/>
+                    <field name="bom_product_template_attribute_value_ids" widget="many2many_tags" options="{'no_create': True}" groups="product.group_product_variant"/>
+                    <field name="company_id" groups="base.group_multi_company" optional="show"/>
+                    <field name="bom_product_qty" optional="hide"/>
+                    <field name="bom_product_uom_id" groups="uom.group_uom" optional="hide"/>
+                    <field name="product_qty" string="Component Quantity" optional="hide"/>
+                    <field name="product_uom_id" string="Component UoM" groups="uom.group_uom" optional="hide"/>
+                </list>
             </field>
         </record>
 
