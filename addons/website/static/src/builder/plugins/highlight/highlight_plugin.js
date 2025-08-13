@@ -8,7 +8,7 @@ import { HighlightConfigurator } from "./highlight_configurator";
 import { StackingComponent, useStackingComponentState } from "./stacking_component";
 import { formatsSpecs } from "@html_editor/utils/formatting";
 import { closestElement, descendants } from "@html_editor/utils/dom_traversal";
-import { removeClass, removeStyle } from "@html_editor/utils/dom";
+import { removeClass, removeStyle, unwrapContents } from "@html_editor/utils/dom";
 import { isTextNode } from "@html_editor/utils/dom_info";
 import { getCurrentTextHighlight } from "@website/js/highlight_utils";
 import { isCSSColor, rgbaToHex } from "@web/core/utils/colors";
@@ -224,6 +224,17 @@ formatsSpecs.highlight = {
     isFormatted: (node) => closestElement(node)?.classList.contains("o_text_highlight"),
     hasStyle: (node) => closestElement(node)?.classList.contains("o_text_highlight"),
     addStyle: (node, { highlightId, thicknessToRestore, colorToRestore }) => {
+        let formattedNode = node;
+        // If the current node has an ancestor with same textContent having
+        // a text highlight we remove it to only have the new one visible
+        while (formattedNode.textContent === node.textContent) {
+            if (formatsSpecs.highlight.isFormatted(formattedNode)) {
+                formatsSpecs.highlight.removeStyle(formattedNode);
+                formattedNode = unwrapContents(formattedNode)[0].parentNode;
+            } else {
+                formattedNode = formattedNode.parentNode;
+            }
+        }
         node.classList.add("o_text_highlight", `o_text_highlight_${highlightId}`);
         if (colorToRestore && colorToRestore !== "currentColor") {
             node.style.setProperty("--text-highlight-color", colorToRestore);
