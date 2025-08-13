@@ -4,14 +4,15 @@
         <Dialog
             title="props.display_name"
             contentClass="'sale-combo-configurator-dialog'"
+            bodyClass="'d-flex flex-column gap-4'"
         >
             <div t-foreach="props.combos" t-as="combo" t-key="combo.id">
                 <span
                     name="sale_combo_configurator_title"
-                    class="d-inline-block mt-4 mb-3 h4"
+                    class="d-inline-block mb-3 h4"
                     t-out="combo.name"
                 />
-                <div class="combo-item-grid d-flex d-md-grid gap-4 pb-2 pb-md-0 overflow-x-auto">
+                <div class="combo-item-grid row row-cols-1 row-cols-md-3 g-3">
                     <t t-foreach="combo.combo_items" t-as="comboItem" t-key="comboItem.id">
                         <ProductCard
                             product="getSelectedOrProvidedComboItem(combo.id, comboItem).product"
@@ -38,10 +39,11 @@
                 >
                     Cancel
                 </button>
-                <!-- This div acts as a spacer to left-align the elements before it and right-align
-                the elements after it. -->
-                <div style="flex: 1" class="d-none d-md-block"/>
-                <div t-if="props.options?.showQuantity ?? true" class="w-100 w-md-auto mx-0 mx-md-2">
+                <div
+                    name="sale_combo_configurator_quantity_wrapper"
+                    t-if="props.options?.showQuantity ?? true"
+                    class="w-100 w-md-auto mx-0 me-md-2 ms-md-2 border-start ps-3"
+                >
                     <QuantityButtons
                         quantity="state.quantity"
                         setQuantity="quantity => this.setQuantity(quantity)"
@@ -49,7 +51,10 @@
                         btnClasses="'d-inline-block w-auto'"
                     />
                 </div>
-                <div class="d-flex flex-column justify-content-center">
+                <div
+                    name="sale_combo_configurator_total_wrapper"
+                    class="d-flex flex-column justify-content-center"
+                >
                     <span
                         name="sale_combo_configurator_total"
                         class="h4 mb-0"

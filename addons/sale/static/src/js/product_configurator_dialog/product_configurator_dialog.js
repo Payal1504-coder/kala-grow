@@ -38,6 +38,7 @@ export class ProductConfiguratorDialog extends Component {
         save: Function,
         discard: Function,
         close: Function, // This is the close from the env of the Dialog Component
+        size: { type: String, optional: true },
     };
     static defaultProps = {
         edit: false,

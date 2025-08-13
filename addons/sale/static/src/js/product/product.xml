@@ -38,10 +38,10 @@
                 <t t-call="sale.product_price" name="sale_product_configurator_price"/>
             </td>
             <td
+                t-if="env.showQuantity"
                 class="o_sale_product_configurator_qty py-3 px-0 text-end text-md-center d-block d-md-table-cell"
             >
                 <QuantityButtons
-                    t-if="env.showQuantity"
                     quantity="this.props.quantity"
                     setQuantity="quantity => this.env.setQuantity(this.props.product_tmpl_id, quantity)"
                     isMinusButtonDisabled="this.props.quantity === 1 &amp;&amp; isMainProduct"
