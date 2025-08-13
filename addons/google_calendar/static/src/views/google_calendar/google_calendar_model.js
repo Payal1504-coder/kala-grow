@@ -3,7 +3,7 @@ import { rpc } from "@web/core/network/rpc";
 import { patch } from "@web/core/utils/patch";
 import { useState } from "@odoo/owl";
 
-patch(AttendeeCalendarModel.prototype, {
+export class GoogleCalendarModel extends AttendeeCalendarModel {
     setup(params) {
         super.setup(...arguments);
         this.isAlive = params.isAlive;
@@ -12,7 +12,7 @@ patch(AttendeeCalendarModel.prototype, {
             googleIsSync: true,
             googleIsPaused: false,
         });
-    },
+    }
 
     /**
      * @override
@@ -37,7 +37,7 @@ patch(AttendeeCalendarModel.prototype, {
             return super.updateData(...arguments);
         }
         return new Promise(() => {});
-    },
+    }
 
     async syncGoogleCalendar(silent = false) {
         this.googlePendingSync = true;
@@ -59,9 +59,9 @@ patch(AttendeeCalendarModel.prototype, {
         this.state.googleIsPaused = result.status == "sync_paused";
         this.googlePendingSync = false;
         return result;
-    },
+    }
 
     get googleCredentialsSet() {
         return this.credentialStatus['google_calendar'] ?? false;
     }
-});
+}
