@@ -471,9 +471,38 @@ export class HistoryPlugin extends Plugin {
     /**
      * @param {HistoryMutationRecord} record
      */
+<<<<<<< 39c1bd75203b64f8413f18361eb3bb7b43aa98b2
     setIdOnAddedNodes(record) {
         if (record.type !== "childList") {
             return;
+||||||| 19228d774d76b828eb2ba6779252e3e51e4bb049
+    setIdOnRecords(records) {
+        for (const record of records) {
+            if (record.type === "childList" && record.addedNodes.length) {
+                const { addedNodes, removedNodes } = record;
+                if (this.isSameTextContentMutation(record)) {
+                    const oldId = this.nodeToIdMap.get(removedNodes[0]);
+                    if (oldId) {
+                        this.nodeToIdMap.delete(removedNodes[0]);
+                        this.idToNodeMap.delete(oldId);
+                        this.nodeToIdMap.set(addedNodes[0], oldId);
+                        this.idToNodeMap.set(oldId, addedNodes[0]);
+                    }
+                } else {
+                    for (const node of addedNodes) {
+                        this.setNodeId(node);
+                    }
+                }
+            }
+=======
+    setIdOnRecords(records) {
+        for (const record of records) {
+            if (record.type === "childList") {
+                for (const node of record.addedNodes) {
+                    this.setNodeId(node);
+                }
+            }
+>>>>>>> 0f87cc9e8e35416018eeb48f22f9c74b668c862a
         }
         record.addedTrees
             .flatMap(treeToNodes)
@@ -512,6 +541,7 @@ export class HistoryPlugin extends Plugin {
     }
 
     /**
+<<<<<<< 39c1bd75203b64f8413f18361eb3bb7b43aa98b2
      * @param { MutationRecord[] } records
      * @returns { MutationRecord[] }
      */
@@ -541,6 +571,34 @@ export class HistoryPlugin extends Plugin {
      *  states that we do not care about. Discarding them allows us to store a
      *  single record representing the accumulated changes, instead of
      *  reconstructing the new value introduced by each mutation.
+||||||| 19228d774d76b828eb2ba6779252e3e51e4bb049
+     * @todo: handle characterData mutations
+=======
+     * @param { MutationRecord[] } records
+     * @returns { MutationRecord[] }
+     */
+    filterSameTextContentMutationRecords(records) {
+        const filteredRecords = [];
+        for (const record of records) {
+            if (record.type === "childList" && this.isSameTextContentMutation(record)) {
+                const { addedNodes, removedNodes } = record;
+                const oldId = this.nodeToIdMap.get(removedNodes[0]);
+                if (oldId) {
+                    this.nodeToIdMap.delete(removedNodes[0]);
+                    this.idToNodeMap.delete(oldId);
+                    this.nodeToIdMap.set(addedNodes[0], oldId);
+                    this.idToNodeMap.set(oldId, addedNodes[0]);
+                    continue;
+                }
+            }
+            filteredRecords.push(record);
+        }
+        return filteredRecords;
+    }
+
+    /**
+     * @todo: handle characterData mutations
+>>>>>>> 0f87cc9e8e35416018eeb48f22f9c74b668c862a
      *
      * @param { MutationRecord[] } records
      */
