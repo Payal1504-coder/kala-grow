@@ -1,3 +1,5 @@
+import stdnum
+
 from odoo import fields, models
 
 
@@ -17,3 +19,14 @@ class ResPartner(models.Model):
         formats_info = super()._get_ubl_cii_formats_info()
         formats_info['ciusro'] = {'countries': ['RO']}
         return formats_info
+
+    def _is_company_ro(self):
+        _, vat_number = self._split_vat(self.vat)
+        if not (
+            self._check_tin1_ro_natural_persons.match(vat_number)
+            or self._check_tin2_ro_natural_persons.match(vat_number)
+        ):
+            # If it's a valid Romanian CUI, consider it B2B
+            if stdnum.util.get_cc_module('ro', 'vat').is_valid(vat_number):
+                return True
+        return False

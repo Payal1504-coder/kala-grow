@@ -35,6 +35,8 @@ class ResPartner(models.Model):
         store=True,
         readonly=False,
     )
+    # Stored because it's used in filter domain
+    l10n_tr_is_company = fields.Boolean(string="Is Company (TR)", compute="_compute_l10n_tr_is_company", store=True)
 
     # This field is only used technically for optimisation purposes. It's needed for check_nilvera_customer.
     l10n_tr_nilvera_customer_alias_ids = fields.One2many(
@@ -57,6 +59,13 @@ class ResPartner(models.Model):
                 # Reset the alias if no VAT or UBL format changed.
                 partner.l10n_tr_nilvera_customer_status = 'not_checked'
                 partner.l10n_tr_nilvera_customer_alias_id = False
+
+    @api.depends('vat')
+    def _compute_l10n_tr_is_company(self):
+        for rec in self:
+            # A company has a 10-digit Tax ID & an individual contact has an 11-digit Tax ID
+            if len(rec.vat) < 11 and rec.country_code == 'TR':
+                rec.l10n_tr_is_company = True
 
     def check_nilvera_customer(self):
         self.ensure_one()

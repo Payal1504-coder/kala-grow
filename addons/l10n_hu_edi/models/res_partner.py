@@ -9,9 +9,20 @@ class ResPartner(models.Model):
     l10n_hu_group_vat = fields.Char(
         string='Group Tax ID',
         size=13,
-        help="If this company belongs to a VAT group, indicate the group's VAT number here.",
+    help="If this company belongs to a VAT group, indicate the group's VAT number here.",
         index=True,
     )
+    l10n_hu_is_company = fields.Boolean(
+        string="Is Company(HU)",
+        compute="_compute_l10n_hu_is_company",
+    )
+
+    @api.depends('vat')
+    def _compute_l10n_hu_is_company(self):
+        for partner in self:
+            vat = (partner.vat or '').replace(' ', '').upper()
+            partner.l10n_hu_is_company = (vat.startswith('HU') and len(vat) == 10) \
+                or bool(self._check_tin_hu_companies_re.fullmatch(vat))
 
     @api.model
     def _commercial_fields(self):
