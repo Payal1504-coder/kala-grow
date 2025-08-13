@@ -691,3 +691,21 @@ registry.category("web_tour.tours").add("test_barcode_search_attributes_preset",
             Chrome.endTour(),
         ].flat(),
 });
+
+registry.category("web_tour.tours").add("test_single_attributes_dont_show", {
+    steps: () =>
+        [
+            Chrome.startPoS(),
+            Dialog.confirm("Open Register"),
+            ProductScreen.clickDisplayedProduct("Product with Attributes"),
+            {
+                content: "Check that the product configurator is opened",
+                trigger: ".section-product-info-title:contains('Product with Attributes')",
+            },
+            Dialog.confirm("Add"),
+            ProductScreen.selectedOrderlineHas("Product with Attributes (red)", "1.0"),
+            ProductScreen.clickDisplayedProduct("Product without Attributes"),
+            scan_barcode("0100201"),
+            ProductScreen.selectedOrderlineHas("Product without Attributes", "2.0"),
+        ].flat(),
+});

@@ -33,8 +33,13 @@ export function deduceUrl(url) {
 
 export function constructFullProductName(line) {
     let attributeString = "";
-
-    if (line.attribute_value_ids && line.attribute_value_ids.length > 0) {
+    if (
+        line.attribute_value_ids &&
+        line.attribute_value_ids.length > 0 &&
+        line.attribute_value_ids.some(
+            (value) => value.attribute_line_id.product_template_value_ids.length > 1
+        )
+    ) {
         for (const value of line.attribute_value_ids) {
             if (value.is_custom) {
                 const customValue = line.custom_attribute_value_ids.find(
