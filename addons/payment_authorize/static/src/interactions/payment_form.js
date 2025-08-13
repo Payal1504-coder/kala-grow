@@ -10,7 +10,7 @@ import { PaymentForm } from '@payment/interactions/payment_form';
 patch(PaymentForm.prototype, {
 
     setup() {
-        super.setup(...arguments);
+        super.setup();
         this.authorizeData = {}; // Store the form data of each instantiated payment method.
     },
 
@@ -122,7 +122,7 @@ patch(PaymentForm.prototype, {
 
         // Dispatch secure data to Authorize.Net to get a payment nonce in return
         Accept.dispatchData(
-            secureData, response => this._authorizeHandleResponse(response, processingValues)
+            secureData, response => await this._authorizeHandleResponse(response, processingValues)
         );
     },
 
@@ -134,7 +134,7 @@ patch(PaymentForm.prototype, {
      * @param {object} processingValues - The processing values of the transaction.
      * @return {void}
      */
-    _authorizeHandleResponse(response, processingValues) {
+    async _authorizeHandleResponse(response, processingValues) {
         if (response.messages.resultCode === 'Error') {
             let error = '';
             response.messages.message.forEach(msg => error += `${msg.code}: ${msg.text}\n`);
@@ -144,21 +144,22 @@ patch(PaymentForm.prototype, {
         }
 
         // Initiate the payment
-        rpc('/payment/authorize/payment', {
-            'reference': processingValues.reference,
-            'partner_id': processingValues.partner_id,
-            'opaque_data': response.opaqueData,
-            'access_token': processingValues.access_token,
-        }).then(() => {
+        try {
+            await this.waitFor(rpc('/payment/authorize/payment', {
+                'reference': processingValues.reference,
+                'partner_id': processingValues.partner_id,
+                'opaque_data': response.opaqueData,
+                'access_token': processingValues.access_token,
+            }));
             window.location = '/payment/status';
-        }).catch((error) => {
+        } catch (error) {
             if (error instanceof RPCError) {
                 this._displayErrorDialog(_t("Payment processing failed"), error.data.message);
                 this._enableButton();
             } else {
                 return Promise.reject(error);
             }
-        });
+        }
     },
 
     // #=== GETTERS ===#

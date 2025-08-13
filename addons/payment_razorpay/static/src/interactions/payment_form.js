@@ -44,7 +44,7 @@ patch(PaymentForm.prototype, {
             return;
         }
         const razorpayOptions = this._prepareRazorpayOptions(processingValues);
-        await loadJS('https://checkout.razorpay.com/v1/checkout.js');
+        await this.waitFor(loadJS('https://checkout.razorpay.com/v1/checkout.js'));
         const RazorpayJS = Razorpay(razorpayOptions);
         RazorpayJS.open();
         RazorpayJS.on('payment.failed', response => {

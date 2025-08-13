@@ -2,22 +2,30 @@ import { browser } from '@web/core/browser/browser';
 import { ConfirmationDialog } from '@web/core/confirmation_dialog/confirmation_dialog';
 import { _t } from '@web/core/l10n/translation';
 import { rpc, RPCError } from '@web/core/network/rpc';
-import {registry} from '@web/core/registry';
+import { registry } from '@web/core/registry';
 import { renderToMarkup } from '@web/core/utils/render';
 import { Interaction } from '@web/public/interaction';
 
 export class PaymentForm extends Interaction {
     static selector = '#o_payment_form';
     dynamicContent = {
-        '[name="o_payment_radio"]': {'t-on-change': this.selectPaymentOption},
-        '[name="o_payment_delete_token"]': {'t-on-click': this.fetchTokenData},
-        '[name="o_payment_expand_button"]': {'t-on-click': this.hideExpandButton},
-        '[name="o_payment_submit_button"]': {'t-on-click': this.submitForm},
-    }
+        '[name="o_payment_radio"]': { 't-on-change': this.selectPaymentOption },
+        '[name="o_payment_delete_token"]': { 't-on-click': this.fetchTokenData },
+        '[name="o_payment_expand_button"]': { 't-on-click': this.hideExpandButton },
+        '[name="o_payment_submit_button"]': { 't-on-click': this.submitForm },
+    };
+
+    // #=== INTERACTION LIFECYCLE ===#
 
     setup() {
+        // Load the payment context from the payment form dataset.
         this.paymentContext = {};
         Object.assign(this.paymentContext, this.el.dataset);
+
+        // Enable tooltips.
+        for (const el of this.el.querySelectorAll('[data-bs-toggle="tooltip"]')) {
+            new Tooltip(el);
+        }
     }
 
     async willStart() {
@@ -28,9 +36,6 @@ export class PaymentForm extends Interaction {
             this._enableButton(false);
         } else {
             this._setPaymentFlow(); // Initialize the payment flow to let providers overwrite it.
-        }
-        for (const el of this.el.querySelectorAll('[data-bs-toggle="tooltip"]')) {
-            new Tooltip(el);
         }
     }
 
@@ -70,9 +75,9 @@ export class PaymentForm extends Interaction {
         const linkedRadio = document.getElementById(ev.currentTarget.dataset['linkedRadio']);
         const tokenId = this._getPaymentOptionId(linkedRadio);
         try {
-            const linkedRecordsInfo = await this.services.orm.call(
+            const linkedRecordsInfo = await this.waitFor(this.services.orm.call(
                 'payment.token', 'get_linked_records_info', [tokenId]
-            )
+            ));
             this._challengeTokenDeletion(tokenId, linkedRecordsInfo);
         } catch (error) {
             if (error instanceof RPCError) {
@@ -318,10 +323,10 @@ export class PaymentForm extends Interaction {
      */
     async _assignToken(tokenId) {
         try {
-            await rpc(this.paymentContext['assignTokenRoute'], {
+            await this.waitFor(rpc(this.paymentContext['assignTokenRoute'], {
                 'token_id': tokenId,
                 'access_token': this.paymentContext['accessToken'],
-            });
+            }));
             window.location = this.paymentContext['landingRoute'];
         } catch (error) {
             if (error instanceof RPCError) {
@@ -353,9 +358,9 @@ export class PaymentForm extends Interaction {
     async _initiatePaymentFlow(providerCode, paymentOptionId, paymentMethodCode, flow) {
         try {
             // Create a transaction and retrieve its processing values.
-            const processingValues = await rpc(
+            const processingValues = await this.waitFor(rpc(
                 this.paymentContext['transactionRoute'], this._prepareTransactionRouteParams()
-            )
+            ));
             if (processingValues.state === 'error') {
                 this._displayErrorDialog(
                     _t("Payment processing failed"), processingValues.state_message
@@ -372,7 +377,7 @@ export class PaymentForm extends Interaction {
                     providerCode, paymentOptionId, paymentMethodCode, processingValues
                 );
             } else if (flow === 'token') {
-                this._processTokenFlow(
+                PaymentForm._processTokenFlow(
                     providerCode, paymentOptionId, paymentMethodCode, processingValues
                 );
             }
@@ -392,7 +397,7 @@ export class PaymentForm extends Interaction {
      * @return {object} The transaction route params.
      */
     _prepareTransactionRouteParams() {
-        let transactionRouteParams = {
+        const transactionRouteParams = {
             'provider_id': this.paymentContext.providerId,
             'payment_method_id': this.paymentContext.paymentMethodId ?? null,
             'token_id': this.paymentContext.tokenId ?? null,
@@ -476,9 +481,9 @@ export class PaymentForm extends Interaction {
      */
     async _archiveToken(tokenId) {
         try {
-            await rpc('/payment/archive_token', {
+            await this.waitFor(rpc('/payment/archive_token', {
                 'token_id': tokenId,
-            });
+            }));
             browser.location.reload();
         } catch (error) {
             if (error instanceof RPCError) {
@@ -596,6 +601,4 @@ export class PaymentForm extends Interaction {
 
 }
 
-registry
-    .category('public.interactions')
-    .add('website_sale.payment_form', PaymentForm);
+registry.category('public.interactions').add('website_sale.payment_form', PaymentForm);

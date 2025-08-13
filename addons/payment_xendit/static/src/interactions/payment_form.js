@@ -9,7 +9,7 @@ import { PaymentForm } from '@payment/interactions/payment_form';
 
 patch(PaymentForm.prototype, {
     setup() {
-        super.setup(...arguments);
+        super.setup();
         this.xenditData = {}; // Store the form and public key of each instantiated Card method.
     },
 
@@ -55,7 +55,7 @@ patch(PaymentForm.prototype, {
 
         // Load the SDK.
         await this.waitFor(loadJS('https://js.xendit.co/v1/xendit.min.js'));
-        Xendit.setPublishableKey(this.xenditData[paymentOptionId].publicKey)
+        Xendit.setPublishableKey(this.xenditData[paymentOptionId].publicKey);
     },
 
     // #=== PAYMENT FLOW ===#
@@ -78,20 +78,20 @@ patch(PaymentForm.prototype, {
             return;
         }
 
-        const formInputs = this._xenditGetInlineFormInputs(paymentOptionId)
-        const details = this._xenditGetPaymentDetails(paymentOptionId)
+        const formInputs = this._xenditGetInlineFormInputs(paymentOptionId);
+        const details = this._xenditGetPaymentDetails(paymentOptionId);
 
         // Set custom validity messages on inputs based on Xendit's feedback.
-        Object.keys(formInputs).forEach(el => formInputs[el].setCustomValidity(""))
+        Object.keys(formInputs).forEach(el => formInputs[el].setCustomValidity(""));
         if (!Xendit.card.validateCardNumber(details.card_number)){
-            formInputs['card'].setCustomValidity(_t("Invalid Card Number"))
+            formInputs['card'].setCustomValidity(_t("Invalid Card Number"));
         }
         if (!Xendit.card.validateExpiry(details.card_exp_month, details.card_exp_year)) {
-            formInputs['month'].setCustomValidity(_t("Invalid Date"))
-            formInputs['year'].setCustomValidity(_t("Invalid Date"))
+            formInputs['month'].setCustomValidity(_t("Invalid Date"));
+            formInputs['year'].setCustomValidity(_t("Invalid Date"));
         }
         if (!Xendit.card.validateCvn(details.card_cvn)){
-            formInputs['cvn'].setCustomValidity(_t("Invalid CVN"))
+            formInputs['cvn'].setCustomValidity(_t("Invalid CVN"));
         }
 
         // Ensure that all inputs are valid.
@@ -136,7 +136,7 @@ patch(PaymentForm.prototype, {
                             token_id: token.id
                         }, async (err, result) => {
                             await this._xenditHandleResponse(err, result, processingValues, 'auth');
-                        })
+                        });
                     }
                     else {
                         await this._xenditHandleResponse(err, token, processingValues, 'token');
@@ -160,7 +160,7 @@ patch(PaymentForm.prototype, {
             let errMessage = err.message;
 
             if (err.error_code === 'API_VALIDATION_ERROR') {  // Invalid user input
-                errMessage = err.errors[0].message // Wrong field format
+                errMessage = err.errors[0].message; // Wrong field format
             }
             this._displayErrorDialog(_t("Payment processing failed"), errMessage);
             this._enableButton();
@@ -170,7 +170,7 @@ patch(PaymentForm.prototype, {
             const payload = {
                 'reference': processingValues.reference,
                 'partner_id': processingValues.partner_id,
-            }
+            };
             // Verified state could come from either authorization or tokenization. If it comes from
             // authentication, we must pass auth_id.
             if (mode === 'auth') {
@@ -183,9 +183,9 @@ patch(PaymentForm.prototype, {
                 payload['token_ref'] = token.id;
             }
             try {
-                await rpc('/payment/xendit/payment', payload);
+                await this.waitFor(rpc('/payment/xendit/payment', payload));
                 window.location = '/payment/status';
-            } catch(error) {
+            } catch (error) {
                 if (error instanceof RPCError) {
                     this._displayErrorDialog(_t("Payment processing failed"), error.data.message);
                     this._enableButton();
@@ -247,4 +247,4 @@ patch(PaymentForm.prototype, {
         };
     },
 
-})
+});

@@ -1,7 +1,7 @@
 import { patch } from '@web/core/utils/patch';
 
 import { PaymentForm } from '@payment/interactions/payment_form';
-import paymentDemoMixin from '@payment_demo/js/payment_demo_mixin';
+import paymentDemoMixin from '@payment_demo/interactions/payment_demo_mixin';
 
 patch(PaymentForm.prototype, {
 

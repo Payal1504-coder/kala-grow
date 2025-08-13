@@ -9,9 +9,9 @@ patch(PaymentForm.prototype, {
      * @override
      */
     setup() {
-        this.submitButton = document.querySelector('[adapt-label-for-cod="True"]');
-        this.submitButtonDefaultLabel = this.submitButton.textContent;
-        super.setup(...arguments);
+        super.setup();
+        this.submitButtons = document.querySelectorAll('[adapt-label-for-cod="True"]');
+        this.submitButtonDefaultLabel = this.submitButtons[0]?.textContent;
     },
 
 
@@ -23,12 +23,13 @@ patch(PaymentForm.prototype, {
      * @return {void}
      */
      async _expandInlineForm(radio) {
-         if (radio.dataset.paymentMethodCode === 'cash_on_delivery') {
-             this.submitButton.textContent = _t("Place order");
-         }
-         else {
-             this.submitButton.textContent = this.submitButtonDefaultLabel;
-         }
+         this.submitButtons.forEach(button => {
+             if (radio.dataset.paymentMethodCode === 'cash_on_delivery') {
+                 button.textContent = _t("Place order");
+             } else if (button.textContent !== this.submitButtonDefaultLabel) {
+                 button.textContent = this.submitButtonDefaultLabel;
+             }
+         });
          await super._expandInlineForm(...arguments);
      }
 

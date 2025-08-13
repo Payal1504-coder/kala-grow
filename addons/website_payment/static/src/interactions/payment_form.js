@@ -8,9 +8,9 @@ patch(PaymentForm.prototype, {
     setup() {
         super.setup();
         patchDynamicContent(this.dynamicContent, {
-            'input[name="o_donation_amount"]': {'t-on-change': this.updateAmount.bind(this)},
-            'focus input[name="amount"]': {'t-on-focus': this.updateAmount.bind(this)},
-            'focus input[name="o_donation_amount"]': {'t-on-focus': this.updateAmount.bind(this)},
+            'input[name="o_donation_amount"]': { 't-on-change': this.updateAmount.bind(this) },
+            'input[name="amount"]': { 't-on-focus': this.updateAmount.bind(this) },
+            'input[name="o_donation_amount"]': { 't-on-focus': this.updateAmount.bind(this) },
         });
     },
 
@@ -31,7 +31,7 @@ patch(PaymentForm.prototype, {
             }
             if (ev.target.id === "other_amount" || ev.target.id === "other_amount_value") {
                 this.el.querySelectorAll('input[name="o_donation_amount"][type="radio"]').forEach(
-                    (radioEl) => {radioEl.checked = false;}
+                    radioEl => radioEl.checked = false
                 );
             } else if (ev.target.name === "o_donation_amount" && otherAmountEl) {
                 otherAmountEl.checked = false;
@@ -106,12 +106,15 @@ patch(PaymentForm.prototype, {
                 this._enableButton();
                 return;
             }
+
+            // This prevents unnecessary toaster notifications on payment failure by catching the
+            // Promise.reject as we are already displaying error popup.
+            await super._initiatePaymentFlow(...arguments).catch((error) => {
+                console.log(error.data.message);
+            });
+        } else {
+            await super._initiatePaymentFlow(...arguments);
         }
-        // This prevents unnecessary toaster notifications on payment failure
-        // by catching the Promise.reject as we are already displaying error popup.
-        await super._initiatePaymentFlow(...arguments).catch((error) => {
-            console.log(error.data.message);
-        });
     },
 
     /**

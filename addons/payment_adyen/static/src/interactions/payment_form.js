@@ -9,10 +9,9 @@ import { PaymentForm } from '@payment/interactions/payment_form';
 patch(PaymentForm.prototype, {
 
     setup() {
-        super.setup(...arguments);
+        super.setup();
         this.adyenCheckout = undefined;
-        this.adyenComponents = undefined;
-        this.adyenComponents ??= {}; // Store the component of each instantiated payment method.
+        this.adyenComponents = {}; // Store the component of each instantiated payment method.
     },
 
     // #=== DOM MANIPULATION ===#
@@ -72,26 +71,21 @@ patch(PaymentForm.prototype, {
         if (!this.adyenCheckout) {
             try {
                 // Await the RPC to let it create AdyenCheckout before using it.
-                const response = await rpc(
+                const response = await this.waitFor(rpc(
                     '/payment/adyen/payment_methods',
                     {
                         'provider_id': providerId,
                         'partner_id': parseInt(this.paymentContext['partnerId']),
                         'formatted_amount': formattedAmount,
                     },
-                );
+                ));
                 // Create the Adyen Checkout SDK.
                 const providerState = this._getProviderState(radio);
-                const lang =(
-                  this.services.website_page?.context?.lang
-                  || document.documentElement.getAttribute('lang')
-                  || 'en-US'
-                );
                 const configuration = {
                     paymentMethodsResponse: response,
                     clientKey: inlineFormValues['client_key'],
                     amount: formattedAmount,
-                    locale: pyToJsLocale(lang) || 'en-US',
+                    locale: pyToJsLocale(document.documentElement.getAttribute('lang')) || 'en-US',
                     countryCode: response['country_code'],
                     environment: providerState === 'enabled' ? 'live' : 'test',
                     onAdditionalDetails: this._adyenOnSubmitAdditionalDetails.bind(this),
@@ -202,13 +196,13 @@ patch(PaymentForm.prototype, {
     async _adyenOnSubmit(state, component, actions) {
         try {
             // Create the transaction and retrieve the processing values.
-            const processingValues = await rpc(
+            const processingValues = await this.waitFor(rpc(
                 this.paymentContext['transactionRoute'],
                 this._prepareTransactionRouteParams(),
-            )
+            ));
             component.reference = processingValues.reference; // Store final reference.
             // Initiate the payment.
-            const paymentResponse = await rpc('/payment/adyen/payments', {
+            const paymentResponse = await this.waitFor(rpc('/payment/adyen/payments', {
                 'provider_id': processingValues.provider_id,
                 'reference': processingValues.reference,
                 'converted_amount': processingValues.converted_amount,
@@ -217,7 +211,7 @@ patch(PaymentForm.prototype, {
                 'payment_method': state.data.paymentMethod,
                 'access_token': processingValues.access_token,
                 'browser_info': state.data.browserInfo,
-            });
+            }));
             if (!paymentResponse.resultCode) {
                 actions.reject();
                 return;
@@ -228,8 +222,7 @@ patch(PaymentForm.prototype, {
                 this.env.bus.trigger('ui', 'unblock');
             }
             actions.resolve(paymentResponse);
-        }
-        catch(error) {
+        } catch (error) {
             const error_message = error instanceof RPCError ? error.data.message : error.message;
             this._displayErrorDialog(_t("Payment processing failed"), error_message);
             this._enableButton();
@@ -247,18 +240,17 @@ patch(PaymentForm.prototype, {
      */
     async _adyenOnSubmitAdditionalDetails(state, component, actions) {
         try {
-            const paymentDetails = await rpc('/payment/adyen/payments/details', {
+            const paymentDetails = await this.waitFor(rpc('/payment/adyen/payments/details', {
                 'provider_id': this.paymentContext['providerId'],
                 'reference': component.reference,
                 'payment_details': state.data,
-            });
+            }));
             if (!paymentDetails.resultCode) {
                 actions.reject();
                 return;
             }
             actions.resolve(paymentDetails);
-        }
-        catch(error) {
+        } catch (error) {
             const error_message = error instanceof RPCError ? error.data.message : error.message;
             this._displayErrorDialog(_t("Payment processing failed"), error_message);
             this._enableButton();

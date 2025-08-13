@@ -8,11 +8,13 @@ import { patch } from '@web/core/utils/patch';
 import { PaymentForm } from '@payment/interactions/payment_form';
 
 patch(PaymentForm.prototype, {
+
     setup() {
-        super.setup(...arguments);
+        super.setup();
         this.paypalData = {}; // Store the component of each instantiated payment method.
         this.selectedOptionId = undefined;
     },
+
     // #=== DOM MANIPULATION ===#
 
     /**
@@ -62,36 +64,35 @@ patch(PaymentForm.prototype, {
         this._setPaymentFlow('direct');
         document.getElementById('o_paypal_loading').classList.remove('d-none');
         // Check if instantiation of the component is needed.
-        this.paypalData ??= {}; // Store the component of each instantiated payment method.
         if (this.selectedOptionId && this.selectedOptionId !== paymentOptionId) {
-            this.paypalData[this.selectedOptionId]['enabledButton'].hide()
-            this.paypalData[this.selectedOptionId]['disabledButton'].hide()
+            this.paypalData[this.selectedOptionId]['enabledButton'].hide();
+            this.paypalData[this.selectedOptionId]['disabledButton'].hide();
         }
-        const currentPayPalData = this.paypalData[paymentOptionId]
+        const currentPayPalData = this.paypalData[paymentOptionId];
         if (currentPayPalData && this.selectedOptionId !== paymentOptionId) {
-            const paypalSDKURL = this.paypalData[paymentOptionId]['sdkURL']
-            const enabledButton = this.paypalData[paymentOptionId]['enabledButton']
-            const disabledButton = this.paypalData[paymentOptionId]['disabledButton']
-            await loadJS(paypalSDKURL);
+            const paypalSDKURL = this.paypalData[paymentOptionId]['sdkURL'];
+            const enabledButton = this.paypalData[paymentOptionId]['enabledButton'];
+            const disabledButton = this.paypalData[paymentOptionId]['disabledButton'];
+            await this.waitFor(loadJS(paypalSDKURL));
             enabledButton.show();
             disabledButton.show();
         }
         else if (!currentPayPalData) {
-            this.paypalData[paymentOptionId] = {}
+            this.paypalData[paymentOptionId] = {};
             const radio = document.querySelector('input[name="o_payment_radio"]:checked');
-            let inlineFormValues
-            let paypalColor = 'blue'
+            let inlineFormValues;
+            let paypalColor = 'blue';
             if (radio) {
                 inlineFormValues = JSON.parse(radio.dataset['paypalInlineFormValues']);
-                paypalColor = radio.dataset['paypalColor']
+                paypalColor = radio.dataset['paypalColor'];
             }
 
             // https://developer.paypal.com/sdk/js/configuration/#link-queryparameters
-            const { client_id, currency_code } = inlineFormValues
+            const { client_id, currency_code } = inlineFormValues;
             const paypalSDKURL = `https://www.paypal.com/sdk/js?client-id=${
-                client_id}&components=buttons&currency=${currency_code}&intent=capture`
+                client_id}&components=buttons&currency=${currency_code}&intent=capture`;
             this.paypalData[paymentOptionId]['sdkURL'] = paypalSDKURL;
-            await loadJS(paypalSDKURL);
+            await this.waitFor(loadJS(paypalSDKURL));
 
             // Create the two PayPal buttons. See https://developer.paypal.com/sdk/js/reference.
             const enabledButton = paypal.Buttons({
@@ -159,16 +160,15 @@ patch(PaymentForm.prototype, {
      */
     async _paypalOnApprove(data) {
         const orderID = data.orderID;
-        try{
-            await rpc('/payment/paypal/complete_order', {
+        try {
+            await this.waitFor(rpc('/payment/paypal/complete_order', {
                 'order_id': orderID,
                 'reference': this.paypalData[this.selectedOptionId].paypalTxRef,
-            });
+            }));
             // Close the PayPal buttons that were rendered
             this.paypalData[this.selectedOptionId]['enabledButton'].close();
             window.location = '/payment/status';
-        }
-        catch(error) {
+        } catch (error) {
             if (error instanceof RPCError) {
                 this._displayErrorDialog(_t("Payment processing failed"), error.data.message);
                 this._enableButton(); // The button has been disabled before initiating the flow.
@@ -193,7 +193,7 @@ patch(PaymentForm.prototype, {
      * @return {void}
      */
     _paypalOnError(error) {
-        const message = error.message
+        const message = error.message;
         this._enableButton();
         // Paypal throws an error if the popup is closed before it can load;
         // this case should be treated as an onCancel event.

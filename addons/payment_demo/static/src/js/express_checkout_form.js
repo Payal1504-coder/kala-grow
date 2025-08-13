@@ -6,7 +6,7 @@ import { debounce } from '@web/core/utils/timing';
 import publicWidget from '@web/legacy/js/public/public_widget';
 
 import { paymentExpressCheckoutForm } from '@payment/js/express_checkout_form';
-import paymentDemoMixin from '@payment_demo/js/payment_demo_mixin';
+import paymentDemoMixin from '@payment_demo/interactions/payment_demo_mixin';
 
 paymentExpressCheckoutForm.include({
     events: Object.assign({}, publicWidget.Widget.prototype.events, {

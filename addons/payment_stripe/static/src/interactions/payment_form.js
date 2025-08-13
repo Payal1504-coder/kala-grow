@@ -8,6 +8,10 @@ import { PaymentForm } from '@payment/interactions/payment_form';
 
 patch(PaymentForm.prototype, {
 
+    setup() {
+        super.setup();
+        this.stripeElements = {}; // Store the element of each instantiated payment method.
+    },
 
     // #=== DOM MANIPULATION ===#
 
@@ -29,8 +33,6 @@ patch(PaymentForm.prototype, {
             return;
         }
 
-        // Check if instantiation of the element is needed.
-        this.stripeElements ??= {}; // Store the element of each instantiated payment method.
         // Check if instantiation of the element is needed.
         if (flow === 'token') {
             return; // No elements for tokens.
@@ -132,7 +134,7 @@ patch(PaymentForm.prototype, {
 
         // Trigger form validation and wallet collection.
         try {
-            await this.stripeElements[paymentOptionId].submit();
+            await this.waitFor(this.stripeElements[paymentOptionId].submit());
         } catch (error) {
             this._displayErrorDialog(_t("Incorrect payment details"), error.message);
             this._enableButton();
@@ -158,7 +160,9 @@ patch(PaymentForm.prototype, {
             return;
         }
 
-        const { error } = await this._stripeConfirmIntent(processingValues, paymentOptionId);
+        const { error } = await this.waitFor(
+            this._stripeConfirmIntent(processingValues, paymentOptionId)
+        );
         if (error) {
             this._displayErrorDialog(_t("Payment processing failed"), error.message);
             this._enableButton();
