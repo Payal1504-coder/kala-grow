@@ -369,10 +369,10 @@ class HrVersion(models.Model):
         for version in self:
             version_tz = (version.resource_calendar_id or version.company_id.resource_calendar_id).tz
             tz = pytz.timezone(version_tz) if version_tz else pytz.utc
-            version_start = tz.localize(fields.Datetime.to_datetime(version.date_start)).astimezone(utc).replace(tzinfo=None)
-            version_stop = datetime.combine(fields.Datetime.to_datetime(version.date_end or datetime.max.date()),
+            version_start = tz.localize(fields.Datetime.to_datetime(version._get_starting_date())).astimezone(utc).replace(tzinfo=None)
+            version_stop = datetime.combine(fields.Datetime.to_datetime(version._get_ending_date() or datetime.max.date()),
                                              datetime.max.time())
-            if version.date_end:
+            if version.contract_date_end:
                 version_stop = tz.localize(version_stop).astimezone(utc).replace(tzinfo=None)
             if date_start > version_stop or date_stop < version_start:
                 continue
@@ -408,15 +408,15 @@ class HrVersion(models.Model):
         ''' Remove all work_entries that are outside contract period (function used after writing new start or/and end date) '''
         all_we_to_unlink = self.env['hr.work.entry']
         for version in self:
-            date_start = fields.Datetime.to_datetime(version.date_start)
+            date_start = fields.Datetime.to_datetime(version._get_starting_date())
             if version.date_generated_from < date_start:
                 we_to_remove = self.env['hr.work.entry'].search([('date_stop', '<=', date_start), ('version_id', '=', version.id)])
                 if we_to_remove:
                     version.date_generated_from = date_start
                     all_we_to_unlink |= we_to_remove
-            if not version.date_end:
+            if not version.contract_date_end:
                 continue
-            date_end = datetime.combine(version.date_end, datetime.max.time())
+            date_end = datetime.combine(version._get_ending_date(), datetime.max.time())
             if version.date_generated_to > date_end:
                 we_to_remove = self.env['hr.work.entry'].search([('date_start', '>=', date_end), ('version_id', '=', version.id)])
                 if we_to_remove:
@@ -429,13 +429,13 @@ class HrVersion(models.Model):
             return
         domain = [('state', '!=', 'validated')]
         for version in self:
-            date_start = fields.Datetime.to_datetime(version.date_start)
+            date_start = fields.Datetime.to_datetime(version._get_starting_date())
             version_domain = [
                 ('version_id', '=', version.id),
                 ('date_start', '>=', date_start),
             ]
-            if version.date_end:
-                date_end = datetime.combine(version.date_end, datetime.max.time())
+            if version.contract_date_end:
+                date_end = datetime.combine(version._get_ending_date(), datetime.max.time())
                 version_domain += [('date_stop', '<=', date_end)]
             domain = expression.AND([domain, version_domain])
         work_entries = self.env['hr.work.entry'].sudo().search(domain)
@@ -450,8 +450,8 @@ class HrVersion(models.Model):
         salary_simulation = self.env.context.get('salary_simulation')
         if not salary_simulation and any(key in dependent_fields for key in vals):
             for version_sudo in self.sudo():
-                date_from = max(version_sudo.date_start, version_sudo.date_generated_from.date())
-                date_to = min(version_sudo.date_end or date.max, version_sudo.date_generated_to.date())
+                date_from = max(version_sudo._get_starting_date(), version_sudo.date_generated_from.date())
+                date_to = min(version_sudo._get_ending_date() or date.max, version_sudo.date_generated_to.date())
                 if date_from != date_to and self.employee_id:
                     version_sudo._recompute_work_entries(date_from, date_to)
         return result
