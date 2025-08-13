@@ -4,18 +4,18 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 17.5alpha1\n"
+"Project-Id-Version: Odoo Server 18.4a1+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-07-09 12:08+0000\n"
-"PO-Revision-Date: 2025-07-07 13:24+0400\n"
+"POT-Creation-Date: 2025-08-01 11:52+0000\n"
+"PO-Revision-Date: 2025-07-04 11:55+0400\n"
 "Last-Translator: \n"
-"Language-Team: \n"
+"Language-Team: Arabic\n"
 "Language: ar\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: \n"
-"X-Generator: Poedit 3.4.2\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+"X-Generator: Poedit 3.6\n"
 
 #. module: l10n_sa_edi
 #. odoo-python
@@ -48,42 +48,18 @@ msgstr "- لم يتم إنشاء مفتاح خاص للشركة %s. يعد ال�
 #. odoo-python
 #: code:addons/l10n_sa_edi/models/account_edi_format.py:0
 msgid "- Please make sure the 'Customer Reference' contains the sequential number of the original invoice(s) that the Credit/Debit Note is related to."
-msgstr ""
+msgstr "- يرجى التأكد من أن 'رقم العميل المرجعي' يحتوي على الرقم التسلسلي للفاتورة (الفواتير) الأصلية التي يرتبط بها إشعار الدائنة/الخصم."
 
 #. module: l10n_sa_edi
 #. odoo-python
 #: code:addons/l10n_sa_edi/models/account_edi_format.py:0
-msgid ""
-"- No Serial Number was assigned for journal %s. A Serial Number is mandatory"
-" in order to generate Certificate Signing Requests (CSR)."
-msgstr ""
-"- لم يتم تعيين رقم تسلسلي للمجلة %s. الرقم التسلسلي إلزامي لإنشاء طلبات "
-"توقيع الشهادة (CSR)."
-
-#. module: l10n_sa_edi
-#. odoo-python
-#: code:addons/l10n_sa_edi/models/account_edi_format.py:0
-msgid ""
-"- Please make sure the 'Customer Reference' contains the sequential number "
-"of the original invoice(s) that the Credit/Debit Note is related to."
-msgstr ""
-"- يرجى التأكد من أن 'رقم العميل المرجعي' يحتوي على الرقم التسلسلي للفاتورة "
-"(الفواتير) الأصلية التي يرتبط بها إشعار الدائنة/الخصم."
-
-#. module: l10n_sa_edi
-#. odoo-python
-#: code:addons/l10n_sa_edi/models/account_edi_format.py:0
-msgid ""
-"- Please make sure the 'ZATCA Reason' for the issuance of the Credit/Debit "
-"Note is specified."
+msgid "- Please make sure the 'ZATCA Reason' for the issuance of the Credit/Debit Note is specified."
 msgstr "- يرجى التأكد من تحديد 'سبب ZATCA' لإصدار إشعار الدائنة/الخصم."
 
 #. module: l10n_sa_edi
 #. odoo-python
 #: code:addons/l10n_sa_edi/models/account_edi_format.py:0
-msgid ""
-"- Please, make sure the invoice date is set to either the same as or before "
-"Today."
+msgid "- Please, make sure the invoice date is set to either the same as or before Today."
 msgstr "- يُرجى التأكد من ضبط تاريخ الفاتورة على نفس تاريخ اليوم أو قبله."
 
 #. module: l10n_sa_edi
@@ -122,54 +98,11 @@ msgid ""
 "                                In order to be able to submit Invoices to ZATCA, the following steps need to be completed:\n"
 "                            </b>"
 msgstr ""
-"<b>\n"
-"                                حتى تتمكن من إرسال الفواتير إلى هيئة الزكاة والضريبة والجمارك (زاتكا)، يجب إتمام الخطوات التالية:\n"
-"                            </b>"
 
 #. module: l10n_sa_edi
 #: model_terms:ir.ui.view,arch_db:l10n_sa_edi.res_config_settings_view_form
 msgid "<i class=\"fa fa-warning me-2\"/> Warning"
 msgstr "تحذير <i class=\"fa fa-warning me-2\"/> "
-
-#. module: l10n_sa_edi
-#: model_terms:ir.ui.view,arch_db:l10n_sa_edi.arabic_english_invoice
-msgid "<span class=\"fw-bold\">Exchange Rate</span>"
-msgstr ""
-
-#. module: l10n_sa_edi
-#: model_terms:ir.ui.view,arch_db:l10n_sa_edi.arabic_english_invoice
-msgid "<span class=\"fw-bold\">Subtotal</span>"
-msgstr ""
-
-#. module: l10n_sa_edi
-#: model_terms:ir.ui.view,arch_db:l10n_sa_edi.arabic_english_invoice
-msgid "<span class=\"fw-bold\">Total</span>"
-msgstr ""
-
-#. module: l10n_sa_edi
-#: model_terms:ir.ui.view,arch_db:l10n_sa_edi.arabic_english_invoice
-msgid "<span class=\"fw-bold\">VAT Amount</span>"
-msgstr ""
-
-#. module: l10n_sa_edi
-#: model_terms:ir.ui.view,arch_db:l10n_sa_edi.arabic_english_invoice
-msgid "<strong>الإجمالي الفرعي بالريال السعودي</strong>"
-msgstr ""
-
-#. module: l10n_sa_edi
-#: model_terms:ir.ui.view,arch_db:l10n_sa_edi.arabic_english_invoice
-msgid "<strong>الإجمالي بالريال السعودي</strong>"
-msgstr ""
-
-#. module: l10n_sa_edi
-#: model_terms:ir.ui.view,arch_db:l10n_sa_edi.arabic_english_invoice
-msgid "<strong>سعر الصرف</strong>"
-msgstr ""
-
-#. module: l10n_sa_edi
-#: model_terms:ir.ui.view,arch_db:l10n_sa_edi.arabic_english_invoice
-msgid "<strong>مبلغ ضريبة القيمة المضافة بالريال السعودي</strong>"
-msgstr ""
 
 #. module: l10n_sa_edi
 #: model_terms:ir.ui.view,arch_db:l10n_sa_edi.res_config_settings_view_form
@@ -179,7 +112,7 @@ msgstr "وضع الواجهة البرمجية للتطلبيق"
 #. module: l10n_sa_edi
 #: model:ir.model,name:l10n_sa_edi.model_account_move_send
 msgid "Account Move Send"
-msgstr ""
+msgstr "إرسال قيد اليومية"
 
 #. module: l10n_sa_edi
 #: model:ir.model.fields,help:l10n_sa_edi.field_res_company__l10n_sa_edi_additional_identification_number
@@ -221,12 +154,12 @@ msgstr "هل أنت متأكد من أنك ترغب في إعادة تجهيز �
 #. module: l10n_sa_edi
 #: model:ir.model,name:l10n_sa_edi.model_ir_attachment
 msgid "Attachment"
-msgstr ""
+msgstr "المرفق"
 
 #. module: l10n_sa_edi
 #: model_terms:ir.ui.view,arch_db:l10n_sa_edi.view_account_form_inherit
 msgid "Blocking Invoice"
-msgstr ""
+msgstr "فاتورة محظورة"
 
 #. module: l10n_sa_edi
 #: model:ir.model.fields,field_description:l10n_sa_edi.field_res_partner__l10n_sa_edi_building_number
@@ -250,7 +183,7 @@ msgstr "CCSID JSON"
 #. module: l10n_sa_edi
 #: model:ir.model.fields,field_description:l10n_sa_edi.field_account_journal__l10n_sa_compliance_csid_certificate_id
 msgid "CCSID certificate"
-msgstr ""
+msgstr "شهادة CCSID"
 
 #. module: l10n_sa_edi
 #: model_terms:ir.ui.view,arch_db:l10n_sa_edi.l10n_sa_edi_otp_wizard_view_form
@@ -278,13 +211,13 @@ msgstr "لا يمكن تعيين الضريبة للاحتفاظ إذا كان �
 #. module: l10n_sa_edi
 #: model:ir.model,name:l10n_sa_edi.model_certificate_certificate
 msgid "Certificate"
-msgstr ""
+msgstr "شهادة"
 
 #. module: l10n_sa_edi
 #. odoo-python
 #: code:addons/l10n_sa_edi/models/account_move.py:0
 msgid "Chain Head"
-msgstr ""
+msgstr "رأس السلسلة"
 
 #. module: l10n_sa_edi
 #: model_terms:ir.ui.view,arch_db:l10n_sa_edi.sa_partner_address_form
@@ -295,7 +228,7 @@ msgstr "المدينة"
 #. odoo-python
 #: code:addons/l10n_sa_edi/models/account_journal.py:0
 msgid "Clearance and reporting seem to have been mixed up. "
-msgstr ""
+msgstr "يبدو أنه تم الخلط بين التخليص والإبلاغ. "
 
 #. module: l10n_sa_edi
 #: model:ir.model.fields.selection,name:l10n_sa_edi.selection__res_partner__l10n_sa_edi_additional_identification_scheme__crn
@@ -308,13 +241,16 @@ msgid "Companies"
 msgstr "الشركات "
 
 #. module: l10n_sa_edi
+#: model:ir.model,name:l10n_sa_edi.model_base_document_layout
+msgid "Company Document Layout"
+msgstr "تخطيط مستند الشركة"
+
+#. module: l10n_sa_edi
 #: model_terms:ir.ui.view,arch_db:l10n_sa_edi.view_account_journal_form
 msgid ""
 "Complete the Compliance Checks\n"
 "                                    <i class=\"fa fa-check text-success ms-1\" invisible=\"not l10n_sa_compliance_checks_passed\"/>"
 msgstr ""
-"إكمال عملية التحقق من الامتثال\n"
-"                                    <i class=\"fa fa-check text-success ms-1\" invisible=\"not l10n_sa_compliance_checks_passed\"/>"
 
 #. module: l10n_sa_edi
 #: model:ir.model.fields,help:l10n_sa_edi.field_account_journal__l10n_sa_compliance_csid_json
@@ -414,6 +350,7 @@ msgstr "يحدد ما إذا كانت الضريبة تُحسب كضريبة ا�
 #: model:ir.model.fields,field_description:l10n_sa_edi.field_account_move_line__display_name
 #: model:ir.model.fields,field_description:l10n_sa_edi.field_account_move_send__display_name
 #: model:ir.model.fields,field_description:l10n_sa_edi.field_account_tax__display_name
+#: model:ir.model.fields,field_description:l10n_sa_edi.field_base_document_layout__display_name
 #: model:ir.model.fields,field_description:l10n_sa_edi.field_certificate_certificate__display_name
 #: model:ir.model.fields,field_description:l10n_sa_edi.field_ir_attachment__display_name
 #: model:ir.model.fields,field_description:l10n_sa_edi.field_l10n_sa_edi_otp_wizard__display_name
@@ -438,7 +375,7 @@ msgstr "صيغة EDI "
 #. odoo-python
 #: code:addons/l10n_sa_edi/models/account_edi_format.py:0
 msgid "Error: This invoice is blocked due to %s. Please check it."
-msgstr ""
+msgstr "خطأ: هذه الفاتورة محظورة بسبب %s. يرجى التحقق من ذلك."
 
 #. module: l10n_sa_edi
 #. odoo-python
@@ -454,7 +391,7 @@ msgstr "كود سبب الإعفاء"
 #. module: l10n_sa_edi
 #: model:ir.model.fields,field_description:l10n_sa_edi.field_account_journal__l10n_sa_production_csid_validity
 msgid "Expiration date"
-msgstr ""
+msgstr "تاريخ انتهاء الصلاحية"
 
 #. module: l10n_sa_edi
 #: model:ir.model.fields.selection,name:l10n_sa_edi.selection__res_partner__l10n_sa_edi_additional_identification_scheme__gcc
@@ -474,6 +411,7 @@ msgstr "تشفير آخر فاتورة مرسلة ليتم إرساله كتشف
 #: model:ir.model.fields,field_description:l10n_sa_edi.field_account_move_line__id
 #: model:ir.model.fields,field_description:l10n_sa_edi.field_account_move_send__id
 #: model:ir.model.fields,field_description:l10n_sa_edi.field_account_tax__id
+#: model:ir.model.fields,field_description:l10n_sa_edi.field_base_document_layout__id
 #: model:ir.model.fields,field_description:l10n_sa_edi.field_certificate_certificate__id
 #: model:ir.model.fields,field_description:l10n_sa_edi.field_ir_attachment__id
 #: model:ir.model.fields,field_description:l10n_sa_edi.field_l10n_sa_edi_otp_wizard__id
@@ -592,13 +530,13 @@ msgstr "تعذر تجهيز دفتر اليومية. يرجى التأكد من 
 #. odoo-python
 #: code:addons/l10n_sa_edi/models/account_journal.py:0
 msgid "Journal onboarded with ZATCA successfully"
-msgstr ""
+msgstr "تم تجهيز دفتر اليومية بنجاح مع هيئة الزكاة والضريبة والجمارك (زاتكا)"
 
 #. module: l10n_sa_edi
 #. odoo-python
 #: code:addons/l10n_sa_edi/models/account_journal.py:0
 msgid "Journal re-onboarded with ZATCA successfully"
-msgstr ""
+msgstr "تمت إعادة تجهيز دفتر اليومية بنجاح مع هيئة الزكاة والضريبة والجمارك (زاتكا)"
 
 #. module: l10n_sa_edi
 #: model:ir.model.fields,field_description:l10n_sa_edi.field_res_company__l10n_sa_api_mode
@@ -666,7 +604,7 @@ msgstr "الحي الخاص بالبائع مطلوب في الفواتير ال
 #. module: l10n_sa_edi
 #: model_terms:ir.ui.view,arch_db:l10n_sa_edi.sa_partner_address_form
 msgid "Neighborhood..."
-msgstr ""
+msgstr "الحي..."
 
 #. module: l10n_sa_edi
 #: model:ir.model.fields,field_description:l10n_sa_edi.field_l10n_sa_edi_otp_wizard__l10n_sa_otp
@@ -700,9 +638,6 @@ msgid ""
 "                            Be very careful, as any invoice submitted to ZATCA in Production mode will be accounted for\n"
 "                            and might lead to <strong>Fines &amp; Penalties</strong>."
 msgstr ""
-"بمجرد أن قيامك بتغيير وضع التسليم إلى <strong>الإنتاج</strong>، لن تتمكن من تغييره بعد ذلك.\n"
-"                            انتبه، فإن كل فاتورة تقوم بتسليمها إلى هيئة الضريبة والزكاة والجمارك (زاتكا) في وضع الإنتاج سيتم وضعها \n"
-"                            بعين الاعتبار وقد تتسبب في <strong>غرامات وعقوبات</strong>. "
 
 #. module: l10n_sa_edi
 #. odoo-python
@@ -714,7 +649,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_sa_edi/models/account_journal.py:0
 msgid "Oops! The journal is stuck. Please submit the pending invoices to ZATCA and try again."
-msgstr ""
+msgstr "عفوًا! دفتر اليومية عالق. يرجى تقديم الفواتير المعلقة إلى هيئة الزكاة والضريبة والجمارك (زاتكا) والمحاولة مرة أخرى."
 
 #. module: l10n_sa_edi
 #: model:ir.model.fields.selection,name:l10n_sa_edi.selection__res_partner__l10n_sa_edi_additional_identification_scheme__oth
@@ -724,7 +659,7 @@ msgstr "معرف آخر"
 #. module: l10n_sa_edi
 #: model:ir.model.fields,field_description:l10n_sa_edi.field_account_journal__l10n_sa_production_csid_certificate_id
 msgid "PCSID Certificate"
-msgstr ""
+msgstr "شهادة PCSID"
 
 #. module: l10n_sa_edi
 #: model:ir.model.fields,field_description:l10n_sa_edi.field_account_journal__l10n_sa_production_csid_json
@@ -838,8 +773,6 @@ msgid ""
 "Request a Compliance Certificate (CCSID)\n"
 "                                    <i class=\"fa fa-check text-success ms-1\" invisible=\"not l10n_sa_compliance_csid_json\" groups=\"base.group_system\"/>"
 msgstr ""
-"طلب شهادة امتثال (CCSID)\n"
-"                                    <i class=\"fa fa-check text-success ms-1\" invisible=\"not l10n_sa_compliance_csid_json\" groups=\"base.group_system\"/> "
 
 #. module: l10n_sa_edi
 #: model_terms:ir.ui.view,arch_db:l10n_sa_edi.view_account_journal_form
@@ -847,8 +780,6 @@ msgid ""
 "Request a Production Certificate (PCSID)\n"
 "                                    <i class=\"fa fa-check text-success ms-1\" invisible=\"not l10n_sa_production_csid_json\" groups=\"base.group_system\"/>"
 msgstr ""
-"طلب شهادة إنتاج (PCSID)\n"
-"                                    <i class=\"fa fa-check text-success ms-1\" invisible=\"not l10n_sa_production_csid_json\" groups=\"base.group_system\"/>"
 
 #. module: l10n_sa_edi
 #: model:ir.model.fields.selection,name:l10n_sa_edi.selection__res_partner__l10n_sa_edi_additional_identification_scheme__sag
@@ -878,11 +809,6 @@ msgid "Set whether the system should use the Production API"
 msgstr "قم بإعداد ما إذا كان على النظام استخدام الواجهة البرمجية للإنتاج أم لا"
 
 #. module: l10n_sa_edi
-#: model_terms:ir.ui.view,arch_db:l10n_sa_edi.arabic_english_invoice
-msgid "Simplified Tax Invoice"
-msgstr "الفاتورة الضريبية المبسطة"
-
-#. module: l10n_sa_edi
 #: model:ir.model.fields.selection,name:l10n_sa_edi.selection__res_company__l10n_sa_api_mode__preprod
 msgid "Simulation (Pre-Production)"
 msgstr "المحاكاة (قبل الإنتاج)"
@@ -901,7 +827,7 @@ msgstr "يحدد نظام الواجهة البرمجية الذي يجب است
 #. module: l10n_sa_edi
 #: model_terms:ir.ui.view,arch_db:l10n_sa_edi.sa_partner_address_form
 msgid "State"
-msgstr ""
+msgstr "المحافظة"
 
 #. module: l10n_sa_edi
 #. odoo-python
@@ -912,12 +838,12 @@ msgstr "المحافظة / التقسيمات الدولية"
 #. module: l10n_sa_edi
 #: model_terms:ir.ui.view,arch_db:l10n_sa_edi.sa_partner_address_form
 msgid "Street 2..."
-msgstr ""
+msgstr "الشارع 2..."
 
 #. module: l10n_sa_edi
 #: model_terms:ir.ui.view,arch_db:l10n_sa_edi.sa_partner_address_form
 msgid "Street..."
-msgstr ""
+msgstr "الشارع..."
 
 #. module: l10n_sa_edi
 #: model:ir.model,name:l10n_sa_edi.model_account_tax
@@ -935,15 +861,10 @@ msgid "Tax Identification Number"
 msgstr "رقم التعريف الضريبي"
 
 #. module: l10n_sa_edi
-#: model_terms:ir.ui.view,arch_db:l10n_sa_edi.arabic_english_invoice
-msgid "Tax Invoice"
-msgstr "فاتورة الضريبة"
-
-#. module: l10n_sa_edi
 #: model:ir.model.fields,help:l10n_sa_edi.field_account_bank_statement_line__l10n_sa_edi_chain_head_id
 #: model:ir.model.fields,help:l10n_sa_edi.field_account_move__l10n_sa_edi_chain_head_id
 msgid "Technical field to know if the chain has been stopped by a previous invoice"
-msgstr ""
+msgstr "حقل فني لمعرفة ما إذا كانت السلسلة قد توقفت بسبب فاتورة سابقة"
 
 #. module: l10n_sa_edi
 #: model:ir.model.fields,help:l10n_sa_edi.field_account_journal__l10n_sa_csr
@@ -964,7 +885,7 @@ msgstr "شهادة الإنتاج سارية حتى"
 #. module: l10n_sa_edi
 #: model:ir.model.fields,help:l10n_sa_edi.field_account_journal__l10n_sa_production_csid_validity
 msgid "The date on which the certificate expires"
-msgstr ""
+msgstr "التاريخ الذي تنتهي فيه صلاحية الشهادة"
 
 #. module: l10n_sa_edi
 #. odoo-python
@@ -1048,9 +969,8 @@ msgstr "VATEX-SA-34-1 الشحن الدولي للبضائع."
 
 #. module: l10n_sa_edi
 #: model:ir.model.fields.selection,name:l10n_sa_edi.selection__account_tax__l10n_sa_exemption_reason_code__vatex-sa-34-2
-#: model:ir.model.fields.selection,name:l10n_sa_edi.selection__account_tax_template__l10n_sa_exemption_reason_code__vatex-sa-34-2
 msgid "VATEX-SA-34-2 The international transport of Passengers."
-msgstr "VATEX-SA-34-2 المواصلات الدولية للركاب."
+msgstr ""
 
 #. module: l10n_sa_edi
 #: model:ir.model.fields.selection,name:l10n_sa_edi.selection__account_tax__l10n_sa_exemption_reason_code__vatex-sa-34-3
@@ -1104,14 +1024,12 @@ msgid ""
 "You can select the API used for submissions down below. There are three modes available: Sandbox, Pre-Production and Production.\n"
 "                            Once you have selected the correct API, you can start the Onboarding process by going to the Journals and checking the options under the ZATCA tab."
 msgstr ""
-"يمكنك تحديد الواجهة البرمجية المُستَخدَمة للتسليمات أدناه. توجد ثلاثة أوضاع متاحة: Sandbox و ما قبل الإنتاج والإنتاج.\n"
-"                            بمجرد قيامك بتحديد الواجهة البرمجية المناسبة، يمكنك بدء عملية التهيئة للعمل عن طريق الذهاب إلى دفاتر اليومية وتحديد الخيارات أسفل علامة تبويب زاتكا. "
 
 #. module: l10n_sa_edi
 #. odoo-python
 #: code:addons/l10n_sa_edi/models/ir_attachment.py:0
 msgid "You can't unlink an attachment being an EDI document refused by the government."
-msgstr ""
+msgstr "لا يمكنك حذف مرفق يمثل مستند تبادل إلكتروني للبيانات (EDI) مرفوض من قبل الحكومة."
 
 #. module: l10n_sa_edi
 #. odoo-python
@@ -1162,7 +1080,7 @@ msgstr "مؤشر سلسلة زاتكا"
 #: model:ir.model.fields,field_description:l10n_sa_edi.field_account_bank_statement_line__l10n_sa_edi_chain_head_id
 #: model:ir.model.fields,field_description:l10n_sa_edi.field_account_move__l10n_sa_edi_chain_head_id
 msgid "ZATCA chain stopping move"
-msgstr ""
+msgstr "حركة إيقاف سلسلة زاتكا"
 
 #. module: l10n_sa_edi
 #: model_terms:ir.ui.view,arch_db:l10n_sa_edi.res_config_settings_view_form
@@ -1172,13 +1090,13 @@ msgstr "إعدادات خاصة بهيئة الضريبة والزكاة وال�
 #. module: l10n_sa_edi
 #: model_terms:ir.ui.view,arch_db:l10n_sa_edi.sa_partner_address_form
 msgid "ZIP"
-msgstr "ZIP"
+msgstr "الرمز البريدي"
 
 #. module: l10n_sa_edi
 #. odoo-python
 #: code:addons/l10n_sa_edi/models/account_edi_format.py:0
 msgid "l10n_sa_edi_additional_identification_scheme"
-msgstr ""
+msgstr "مخطط التعريف الإضافي"
 
 #. module: l10n_sa_edi
 #: model_terms:ir.ui.view,arch_db:l10n_sa_edi.export_sa_zatca_ubl_extensions
@@ -1199,7 +1117,7 @@ msgstr "not(//ancestor-or-self::ext:UBLExtensions)"
 #. odoo-python
 #: code:addons/l10n_sa_edi/models/account_edi_format.py:0
 msgid "street2"
-msgstr ""
+msgstr "الشارع 2"
 
 #. module: l10n_sa_edi
 #: model_terms:ir.ui.view,arch_db:l10n_sa_edi.export_sa_zatca_ubl_extensions
@@ -1215,13 +1133,3 @@ msgstr "urn:oasis:names:specification:ubl:signature:1"
 #: model_terms:ir.ui.view,arch_db:l10n_sa_edi.export_sa_zatca_ubl_extensions
 msgid "urn:oasis:names:specification:ubl:signature:Invoice"
 msgstr "urn:oasis:names:specification:ubl:signature:Invoice"
-
-#. module: l10n_sa_edi
-#: model_terms:ir.ui.view,arch_db:l10n_sa_edi.arabic_english_invoice
-msgid "فاتورة ضريبية"
-msgstr "فاتورة ضريبية"
-
-#. module: l10n_sa_edi
-#: model_terms:ir.ui.view,arch_db:l10n_sa_edi.arabic_english_invoice
-msgid "فاتورة ضريبية مبسطة"
-msgstr "فاتورة ضريبية مبسطة"
