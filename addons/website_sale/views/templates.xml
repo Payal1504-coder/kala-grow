@@ -2497,7 +2497,7 @@
         <xpath expr="//div[@id='product_option_block']" position="before">
             <a
                 role="button"
-                t-attf-class="btn btn-outline-primary o_we_buy_now {{'w-100' if is_view_active('website_sale.cta_wrapper_boxed') or is_view_active('website_sale.cta_wrapper_large') else ''}} {{'flex-grow-1' if not is_50_pc else ''}}"
+                t-attf-class="btn btn-outline-primary o_we_buy_now {{'d-none' if combination_info['prevent_zero_price_sale'] else ''}} {{'w-100' if is_view_active('website_sale.cta_wrapper_boxed') or is_view_active('website_sale.cta_wrapper_large') else ''}} {{'flex-grow-1' if not is_50_pc else ''}}"
                 href="#"
             >
                 <i class="fa fa-bolt me-2"/>
