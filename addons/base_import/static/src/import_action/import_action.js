@@ -12,6 +12,7 @@ import { ImportDataContent } from "../import_data_content/import_data_content";
 import { ImportDataProgress } from "../import_data_progress/import_data_progress";
 import { ImportDataSidepanel } from "../import_data_sidepanel/import_data_sidepanel";
 import { useImportModel } from "../import_model";
+import { browser } from "@web/core/browser/browser";
 
 export class ImportAction extends Component {
     static template = "ImportAction";
@@ -24,20 +25,23 @@ export class ImportAction extends Component {
         DocumentationLink,
     };
     static props = { ...standardActionServiceProps };
+    static path = "import";
 
     setup() {
         this.actionService = useService("action");
+        this.currentAction = JSON.parse(
+            this.props.action.params.currentAction ||
+                browser.sessionStorage.getItem("currentImportAction")
+        );
+        browser.sessionStorage.setItem("currentImportAction", JSON.stringify(this.currentAction));
+
         this.notification = useService("notification");
         this.orm = useService("orm");
         this.env.config.setDisplayName(this.props.action.name || _t("Import a File"));
-        // this.props.action.params.model is there for retro-compatiblity issues
-        this.resModel = this.props.action.params.model || this.props.action.params.active_model;
-        if (this.resModel) {
-            this.props.updateActionState({ active_model: this.resModel });
-        }
+
         this.model = useImportModel({
             env: this.env,
-            resModel: this.resModel,
+            resModel: this.currentAction.res_model,
             context: this.props.action.params.context || {},
             orm: this.orm,
         });
@@ -86,7 +90,7 @@ export class ImportAction extends Component {
                     await this.uploadFiles(this.uploadFilesRoute, {
                         csrf_token: odoo.csrf_token,
                         ufile: [file],
-                        model: this.resModel,
+                        model: this.model.resModel,
                         id: this.model.id,
                     });
                     this.handleFilesUpload([file]);
@@ -97,19 +101,29 @@ export class ImportAction extends Component {
         onWillStart(() => this.model.init());
     }
 
-    exit(resIds) {
-        this.actionService.doAction({
-            type: "ir.actions.act_window",
-            name: _t("Imported records"),
-            res_model: this.model.resModel,
-            view_mode: "tree,form",
-            views: [
-                [false, "list"],
-                [false, "form"],
-            ],
-            domain: [["id", "in", resIds]],
-            target: "current",
-        });
+    cancel() {
+        this.env.config.historyBack();
+    }
+
+    openRecords(resIds) {
+        this.actionService.doAction(
+            {
+                type: "ir.actions.act_window",
+                name: _t("Imported records"),
+                res_model: this.model.resModel,
+                view_mode: "tree,form",
+                views: this.currentAction.views || [
+                    [false, "list"],
+                    [false, "form"],
+                ],
+                domain: [["id", "in", resIds]],
+                target: "current",
+                path: "import",
+            },
+            {
+                stackPosition: "replaceCurrentAction",
+            }
+        );
     }
 
     get display() {
@@ -241,7 +255,7 @@ export class ImportAction extends Component {
                     type: "success",
                 });
                 if (!this.state.isPaused) {
-                    this.exit(res.ids);
+                    this.openRecords(res.ids);
                 }
             } else {
                 this.state.isTested = true;
