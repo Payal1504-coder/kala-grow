@@ -15,6 +15,10 @@ export class BorderOptionPlugin extends Plugin {
             }),
             withSequence(before(WIDTH), {
                 template: "mass_mailing.BorderOption",
+                selector: ".s_text_block",
+            }),
+            withSequence(before(WIDTH), {
+                template: "mass_mailing.BorderOption",
                 selector: ".o_mail_block_discount2",
                 applyTo: "table",
             }),

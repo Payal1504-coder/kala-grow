@@ -8,7 +8,7 @@
             </BuilderSelect>
         </BuilderRow>
         <BuilderRow label.translate="Background Color">
-            <BuilderColorPicker colorPrefix="'alert-'" styleAction="'background-color'"/>
+            <BuilderColorPicker styleAction="'background-color'" enabledTabs="['solid', 'custom']"/>
         </BuilderRow>
     </t>
 </templates>

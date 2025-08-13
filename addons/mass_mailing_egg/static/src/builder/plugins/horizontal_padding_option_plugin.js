@@ -6,7 +6,7 @@ import { withSequence } from "@html_editor/utils/resource";
 class HorizontalPaddingOptionPlugin extends Plugin {
     static id = "horizontalPaddingOption";
     selector =
-        "[class*='col-lg-'], .s_discount2, .s_text_block, .s_media_list, .s_picture, .s_rating";
+        "[class*='col-lg-'], .s_discount2, .s_text_block, .s_media_list, .s_picture, .s_rating, .s_title";
     resources = {
         mark_color_level_selector_params: [{ selector: this.selector }],
         builder_options: [

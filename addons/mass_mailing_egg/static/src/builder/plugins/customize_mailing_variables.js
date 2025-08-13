@@ -44,12 +44,10 @@ const textProperties = [
 ];
 
 const buttonProperties = [
-    "font-size",
-    "color",
+    ...textProperties,
     "background-color",
     "padding-x",
     "padding-y",
-    "font-family",
     "border-style",
     "border-width",
     "border-color",
@@ -78,7 +76,11 @@ export const CUSTOMIZE_MAILING_VARIABLES = Object.assign(
         [`.${BASE_CONTAINER_CLASS}`, `.${BASE_CONTAINER_CLASS} > *`, "p", "p > *", "li", "li > *"],
         textProperties
     ),
-    generateSimpleMailingVariables("link", ["a:not(.btn)", "a.btn.btn-link"], textProperties),
+    generateSimpleMailingVariables(
+        "link",
+        ["a:not(.btn):not(.fa)", "a.btn.btn-link"],
+        textProperties
+    ),
     generateSimpleMailingVariables(
         "btn-primary",
         ["a.btn.btn-fill-primary", "a.btn.btn-outline-primary", "a.btn.btn-primary"],

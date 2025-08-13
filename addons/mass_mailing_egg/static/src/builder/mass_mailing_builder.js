@@ -4,6 +4,7 @@ import { removePlugins } from "@html_builder/utils/utils";
 import { Component } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { DYNAMIC_PLACEHOLDER_PLUGINS } from "@html_editor/backend/plugin_sets";
+import { MassMailingColorPlugin } from "./plugins/color_plugin";
 
 export class MassMailingBuilder extends Component {
     static template = "mass_mailing_egg.MassMailingBuilder";
@@ -18,6 +19,7 @@ export class MassMailingBuilder extends Component {
             ...registry.category("builder-plugins").getAll(),
             // TODO EGGMAIL: use this registry for mass_mailing exclusive plugins
             ...registry.category("mass_mailing-plugins").getAll(),
+            MassMailingColorPlugin,
         ]);
         // TODO EGGMAIL: copied from website, check if something needs to be changed here
         const pluginsToRemove = [
@@ -25,6 +27,10 @@ export class MassMailingBuilder extends Component {
             "SavePlugin",
             "SaveSnippetPlugin",
             "AnchorPlugin",
+            "ColorPlugin",
+            "EmbeddedFilePlugin",
+            "FilePlugin",
+            "AddDocumentsAttachmentPlugin",
         ];
         const builderEditorPlugins = new Set(removePlugins([...CORE_PLUGINS], pluginsToRemove));
         const optionalPlugins = new Set([
