@@ -144,6 +144,10 @@ class AccountBankStatementLine(models.Model):
         string="Statement Name",
         related='statement_id.name',
     )
+    end_to_end_id = fields.Char(
+        string='End to End ID',
+        help='Unique end-to-end assigned by the initiating party',
+    )
 
     # Technical field to store details about the bank statement line
     transaction_details = fields.Json(readonly=True)

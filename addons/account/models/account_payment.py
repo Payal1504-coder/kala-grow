@@ -1,3 +1,5 @@
+import uuid
+
 from odoo import models, fields, api, _, Command
 from odoo.exceptions import UserError, ValidationError
 from odoo.tools import SQL
@@ -132,6 +134,11 @@ class AccountPayment(models.Model):
         compute='_compute_destination_account_id',
         domain="[('account_type', 'in', ('asset_receivable', 'liability_payable'))]",
         check_company=True)
+    end_to_end_id = fields.Char(
+        string='End to End ID',
+        default=lambda s: uuid.uuid4().hex,
+        help='Unique end-to-end assigned by the initiating party',
+    )
 
     # == Stat buttons ==
     invoice_ids = fields.Many2many(  # contains the invoice even if they don't have a journal entry and are not reconciled
