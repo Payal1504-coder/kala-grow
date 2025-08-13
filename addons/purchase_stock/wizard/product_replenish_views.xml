@@ -6,10 +6,21 @@
         <field name="inherit_id" ref="stock.view_product_replenish"/>
         <field name="arch" type="xml">
             <xpath expr="//field[@name='route_id']" position="after">
-                <label for="supplier_id" invisible="not show_vendor"/>
+                <field name="date_planned" position="move"/>
+            </xpath>
+            <xpath expr="//field[@name='route_id']" position="after">
+                <field name="default_partner_name" invisible="1"/> <!-- Needed for dynamic placeholder -->
+                <field name="show_vendor" invisible="1"/>
+                <label for="partner_id" invisible="not show_vendor"/>
                 <div class="o_row">
-                    <field name="show_vendor" invisible="1"/>
-                    <field name="supplier_id" invisible="not show_vendor" required="show_vendor" domain="[('product_tmpl_id', '=', product_tmpl_id)]" options="{'no_open': 1, 'no_create': 1}"/>
+                    <field name="partner_id" 
+                        widget="mrp.WorkcenterCapacityProductField"  
+                        invisible="not show_vendor"
+                        placeholder="Use default"
+                        context="{'product_id': product_id, 'highlight_supplier': 1}" 
+                        options="{'no_open': 1,'no_create': 0,'no_quick_create': 1, 'placeholder_field': 'default_partner_name'}"
+                        decoration-muted="not partner_id"
+                    />
                 </div>
             </xpath>
         </field>
