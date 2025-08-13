@@ -9,7 +9,7 @@ import werkzeug.exceptions
 import werkzeug.urls
 from PIL import Image, ImageFont, ImageDraw
 from lxml import etree
-from base64 import b64decode, b64encode
+from base64 import b64decode
 from math import floor
 from os.path import join as opj
 from hashlib import sha256
@@ -17,7 +17,6 @@ from hashlib import sha256
 from odoo.http import request, Response
 from odoo import http, tools, _
 from odoo.tools.misc import file_open
-from odoo.tools.image import image_data_uri, binary_to_image, get_webp_size
 
 
 logger = logging.getLogger(__name__)
@@ -471,43 +470,6 @@ class Web_Editor(http.Controller):
             key = match.group().upper()
             return color_mapping[key] if key in color_mapping else key
         return re.sub(regex, subber, svg), svg_options
-
-    @http.route(['/web_editor/image_shape/<string:img_key>/<module>/<path:filename>'], type='http', auth="public", website=True)
-    def image_shape(self, module, filename, img_key, **kwargs):
-        svg = self._get_shape_svg(module, 'image_shapes', filename)
-
-        record = request.env['ir.binary']._find_record(img_key)
-        stream = request.env['ir.binary']._get_image_stream_from(record)
-        if stream.type == 'url':
-            return stream.get_response()
-
-        image = stream.read()
-        if record.mimetype == "image/webp":
-            width, height = tuple(str(size) for size in get_webp_size(image))
-        else:
-            img = binary_to_image(image)
-            width, height = tuple(str(size) for size in img.size)
-        root = etree.fromstring(svg)
-
-        if root.attrib.get("data-forced-size"):
-            # Adjusts the SVG height to ensure the image fits properly within
-            # the SVG (e.g. for "devices" shapes).
-            svgHeight = float(root.attrib.get("height"))
-            svgWidth = float(root.attrib.get("width"))
-            svgAspectRatio = svgWidth / svgHeight
-            height = str(float(width) / svgAspectRatio)
-
-        root.attrib.update({'width': width, 'height': height})
-        # Update default color palette on shape SVG.
-        svg, _ = self._update_svg_colors(kwargs, etree.tostring(root, pretty_print=True).decode('utf-8'))
-        # Add image in base64 inside the shape.
-        uri = image_data_uri(b64encode(image))
-        svg = svg.replace('<image xlink:href="', '<image xlink:href="%s' % uri)
-
-        return request.make_response(svg, [
-            ('Content-type', 'image/svg+xml'),
-            ('Cache-control', 'max-age=%s' % http.STATIC_CACHE_LONG),
-        ])
 
     @http.route(['/web_editor/media_library_search'], type='jsonrpc', auth="user", website=True)
     def media_library_search(self, **params):
