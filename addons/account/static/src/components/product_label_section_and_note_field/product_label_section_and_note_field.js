@@ -8,7 +8,145 @@ import { registry } from "@web/core/registry";
 import { useProductAndLabelAutoresize } from "@account/core/utils/product_and_label_autoresize";
 import { computeM2OProps, Many2One } from "@web/views/fields/many2one/many2one";
 
+<<<<<<< 5034cbe3ace58c8dee2b164f492c2667243558a5
 class ProductLabelSectionAndNoteFieldAutocomplete extends AutoComplete {
+||||||| ba7217c24226191330687bfbddc18e4d1f45370c
+export class ProductLabelSectionAndNoteListRender extends SectionAndNoteListRenderer {
+
+    setup() {
+        super.setup();
+        this.productColumns = ["product_id", "product_template_id"];
+    }
+
+    getCellTitle(column, record) {
+        // When using this list renderer, we don't want the product_id cell to have a tooltip with its label.
+        if (this.productColumns.includes(column.name)) {
+            return;
+        }
+        super.getCellTitle(column, record);
+    }
+
+    getActiveColumns(list) {
+        let activeColumns = super.getActiveColumns(list);
+        const productCol = activeColumns.find((col) => this.productColumns.includes(col.name));
+        const labelCol = activeColumns.find((col) => col.name === "name");
+
+        if (productCol) {
+            if (labelCol) {
+                list.records.forEach((record) => (record.columnIsProductAndLabel = true));
+            } else {
+                list.records.forEach((record) => (record.columnIsProductAndLabel = false));
+            }
+            activeColumns = activeColumns.filter((col) => col.name !== "name");
+            this.titleField = productCol.name;
+        } else {
+            this.titleField = "name";
+        }
+
+        return activeColumns;
+    }
+
+    isCellReadonly(column, record) {
+        // The isCellReadonly method from the ListRenderer is used to determine the classes to apply to the cell.
+        // We need this override to make sure some readonly classes are not applied to the cell if it is still editable.
+        let isReadonly = super.isCellReadonly(column, record);
+        return ["cancel", "done", "posted"].includes(record.evalContext.parent.state) && isReadonly;
+    }
+}
+
+export class ProductLabelSectionAndNoteOne2Many extends X2ManyField {
+    static components = {
+        ...X2ManyField.components,
+        ListRenderer: ProductLabelSectionAndNoteListRender,
+    };
+}
+
+export const productLabelSectionAndNoteOne2Many = {
+    ...x2ManyField,
+    component: ProductLabelSectionAndNoteOne2Many,
+    additionalClasses: sectionAndNoteFieldOne2Many.additionalClasses,
+};
+
+registry
+    .category("fields")
+    .add("product_label_section_and_note_field_o2m", productLabelSectionAndNoteOne2Many);
+
+export class ProductLabelSectionAndNoteAutocomplete extends AutoComplete {
+    setup() {
+        super.setup();
+        this.labelTextarea = useRef("labelNodeRef");
+    }
+=======
+export class ProductLabelSectionAndNoteListRender extends SectionAndNoteListRenderer {
+
+    setup() {
+        super.setup();
+        this.productColumns = ["product_id", "product_template_id"];
+    }
+
+    getCellTitle(column, record) {
+        // When using this list renderer, we don't want the product_id cell to have a tooltip with its label.
+        if (this.productColumns.includes(column.name)) {
+            return;
+        }
+        super.getCellTitle(column, record);
+    }
+
+    getActiveColumns(list) {
+        let activeColumns = super.getActiveColumns(list);
+        const productCol = activeColumns.find((col) => this.productColumns.includes(col.name));
+        const labelCol = activeColumns.find((col) => col.name === "name");
+
+        if (productCol) {
+            if (labelCol) {
+                list.records.forEach((record) => (record.columnIsProductAndLabel = true));
+            } else {
+                list.records.forEach((record) => (record.columnIsProductAndLabel = false));
+            }
+            activeColumns = activeColumns.filter((col) => col.name !== "name");
+            this.titleField = productCol.name;
+        } else {
+            this.titleField = "name";
+        }
+
+        return activeColumns;
+    }
+
+    isCellReadonly(column, record) {
+        if (!["name", "product_id"].includes(column.name)) {
+            return super.isCellReadonly(column, record);
+        }
+
+        // The isCellReadonly method from the ListRenderer is used to determine the classes to apply to the cell.
+        // We need this override to make sure some readonly classes are not applied to the cell if it is still editable.
+        let isReadonly = super.isCellReadonly(column, record);
+        return ["cancel", "done", "posted"].includes(record.evalContext.parent.state) && isReadonly;
+    }
+}
+
+export class ProductLabelSectionAndNoteOne2Many extends X2ManyField {
+    static components = {
+        ...X2ManyField.components,
+        ListRenderer: ProductLabelSectionAndNoteListRender,
+    };
+}
+
+export const productLabelSectionAndNoteOne2Many = {
+    ...x2ManyField,
+    component: ProductLabelSectionAndNoteOne2Many,
+    additionalClasses: sectionAndNoteFieldOne2Many.additionalClasses,
+};
+
+registry
+    .category("fields")
+    .add("product_label_section_and_note_field_o2m", productLabelSectionAndNoteOne2Many);
+
+export class ProductLabelSectionAndNoteAutocomplete extends AutoComplete {
+    setup() {
+        super.setup();
+        this.labelTextarea = useRef("labelNodeRef");
+    }
+>>>>>>> c59612d7eec9dd5602fb8ff2af96be42b917fe6a
     onInputKeydown(event) {
         super.onInputKeydown(event);
         const hotkey = getActiveHotkey(event);
