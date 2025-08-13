@@ -13,6 +13,7 @@ class TestUBLTR(AccountTestInvoicingCommon):
     @freeze_time('2025-03-05')
     def setUpClass(cls):
         super().setUpClass()
+        cls._skip_test_l10n_tr_nilvera_einvoice_extended()
 
         cls.company_data['company'].partner_id.write({
             'vat': '3297552117',
@@ -80,6 +81,10 @@ class TestUBLTR(AccountTestInvoicingCommon):
         invoice.action_post()
         generated_xml = self.env['account.edi.xml.ubl.tr']._export_invoice(invoice)[0]
         return generated_xml
+
+    def _skip_test_l10n_tr_nilvera_einvoice_extended(self):
+        if self.env['ir.module.module'].search([('name', '=', 'l10n_tr_nilvera_einvoice_extended')]).state == 'installed':
+            self.skipTest("This test won't work if l10n_tr_nilvera_einvoice_extended is installed since it adds new nodes to the XML reports.")
 
     def test_xml_invoice_einvoice(self):
         with freeze_time('2025-03-05'):

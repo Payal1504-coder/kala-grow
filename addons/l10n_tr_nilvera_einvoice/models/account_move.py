@@ -269,6 +269,11 @@ class AccountMove(models.Model):
             lambda aml: (aml.deferred_start_date, aml.deferred_end_date))
         )) > 1
 
+    def _get_partner_l10n_tr_nilvera_customer_alias_name(self):
+        # Allows overriding the default customer alias with a custom one.
+        self.ensure_one()
+        return self.partner_id.l10n_tr_nilvera_customer_alias_id.name
+
     # -------------------------------------------------------------------------
     # CRONS
     # -------------------------------------------------------------------------
