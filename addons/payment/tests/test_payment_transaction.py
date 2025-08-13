@@ -297,3 +297,15 @@ class TestPaymentTransaction(PaymentCommon):
 
         tx._set_done()
         self.assertFalse(tx.is_post_processed)
+
+    def test_is_live_when_created_by_enabled_provider(self):
+        self.provider.state = 'enabled'
+        tx = self._create_transaction('redirect')
+
+        self.assertTrue(tx.is_live)
+
+    def test_is_not_live_when_created_by_test_provider(self):
+        self.provider.state = 'test' # Will work with anything other than 'enabled'
+        tx = self._create_transaction('redirect')
+
+        self.assertFalse(tx.is_live)
