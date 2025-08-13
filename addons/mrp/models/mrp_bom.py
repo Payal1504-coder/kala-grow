@@ -645,6 +645,11 @@ class MrpBomLine(models.Model):
     product_uom_id = fields.Many2one(
         'uom.uom', 'Unit',
         default=_get_default_product_uom_id, required=True)
+    bom_product_id = fields.Many2one(related='bom_id.product_id', readonly=True)
+    bom_product_tmpl_id = fields.Many2one(related='bom_id.product_tmpl_id', readonly=True)
+    bom_product_uom_id = fields.Many2one(related='bom_id.product_uom_id', readonly=True)
+    bom_product_qty = fields.Float(related='bom_id.product_qty', readonly=True)
+    bom_code = fields.Char(related='bom_id.code', readonly=True)
     sequence = fields.Integer(
         'Sequence', default=1,
         help="Gives the sequence order when displaying.")
