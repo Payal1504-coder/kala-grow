@@ -448,18 +448,20 @@ class MailThread(models.AbstractModel):
             A common behavior would be to allow creating messages when having read
             access rule on the document, for portal document such as issues. """
 
-        DocModel = self.env[model_name] if model_name else self
-        create_allow = getattr(DocModel, '_mail_post_access', 'write')
+        valid_operations = {'read', 'write', 'unlink', 'create'}
+        if operation not in valid_operations:
+            raise ValueError(_('Invalid message operation, should be a valid ORM operation type'))
+        mail_post_access = getattr(self, '_mail_post_access', 'write')
+        if mail_post_access not in valid_operations:
+            raise ValueError(_('Invalid _mail_post_access, should be a valid ORM operation type'))
 
-        if operation in ['write', 'unlink']:
-            check_operation = 'write'
-        elif operation == 'create' and create_allow in ['create', 'read', 'write', 'unlink']:
-            check_operation = create_allow
+        if operation == 'read':
+            check_access = 'read'
         elif operation == 'create':
-            check_operation = 'write'
+            check_access = mail_post_access
         else:
-            check_operation = operation
-        return check_operation
+            check_access = 'write'
+        return check_access
 
     def _valid_field_parameter(self, field, name):
         # allow tracking on models inheriting from 'mail.thread'
