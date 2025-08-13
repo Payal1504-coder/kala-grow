@@ -9,6 +9,7 @@ import { MAIN_PLUGINS } from "@html_editor/plugin_sets";
 import { contains } from "@web/../tests/web_test_helpers";
 import { closestElement } from "@html_editor/utils/dom_traversal";
 import { Plugin } from "@html_editor/plugin";
+import { unformat } from "@html_editor/../tests/_helpers/format";
 
 defineMailModels();
 
@@ -173,4 +174,35 @@ test("Can modify multiple highlights", async () => {
     await contains(".o_popover .o_text_highlight_underline").click();
     expect("p>.o_text_highlight_underline").toHaveCount(1);
     expect(".o_text_highlight").toHaveCount(1);
+});
+
+test.only("Should override existing highlight", async () => {
+    const { el } = await setupEditor(
+        unformat(
+            `<p>
+                [a
+                <span class="o_text_highlight o_text_highlight_freehand_1" style="--text-highlight-width: 4px;">
+                    <span class="o_animated_text o_animate o_anim_fade_in o_visible o_animated" style="visibility: visible; animation-play-state: running;">b</span>
+                </span>
+                c]
+            </p>`
+        ),
+        { config: { Plugins: [...MAIN_PLUGINS, HighlightPlugin, FakeEditInteractionPlugin] } }
+    );
+    await expandToolbar();
+    await contains(".o-we-toolbar .o-select-highlight").click();
+    await contains("#highlightPicker").click();
+    await contains(".o_popover .o_text_highlight_underline").click();
+    await contains("p>.o_text_highlight_underline").click(1);
+    expect(el.innerHTML).toBe(
+        unformat(
+            `<p>
+                <span class="o_text_highlight o_text_highlight_underline" style="--text-highlight-width: 4px;">a</span>
+                <span class="o_animated_text o_animate o_anim_fade_in o_visible o_animated" style="visibility: visible; animation-play-state: running;">
+                    <span class="o_text_highlight o_text_highlight_underline" style="--text-highlight-width: 4px;">b</span>
+                </span>
+                <span class="o_text_highlight o_text_highlight_underline" style="--text-highlight-width: 4px;">c</span>
+            </p>`
+        )
+    );
 });
