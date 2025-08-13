@@ -44,7 +44,7 @@ class HrAttendance(models.Model):
     is_manager = fields.Boolean(compute="_compute_is_manager")
     check_in = fields.Datetime(string="Check In", default=fields.Datetime.now, required=True, tracking=True, index=True)
     check_out = fields.Datetime(string="Check Out", tracking=True)
-    date = fields.Datetime(string="Date", compute='_compute_date', store=True, index=True)
+    date = fields.Date(string="Date", compute='_compute_date', store=True, index=True)
     worked_hours = fields.Float(string='Worked Hours', compute='_compute_worked_hours', store=True, readonly=True)
     color = fields.Integer(compute='_compute_color')
     overtime_hours = fields.Float(string="Over Time", compute='_compute_overtime_hours', store=True)
@@ -93,6 +93,26 @@ class HrAttendance(models.Model):
         date_start = date_start - relativedelta(days=date_start.weekday())
         date_end = date_end + relativedelta(days=6-date_end.weekday())
         return date_start, date_end
+
+    def _get_versions_by_employee_and_date(self):
+        date_to = max(self.mapped('date'))
+        employees = self.employee_id
+        all_versions = self.env['hr.version'].search([
+            ('employee_id', 'in', self.employee_id.ids),
+            ('date_version', '<=', date_to),
+            # note: no check on date_from because we don't store the version date end
+        ])
+        versions_by_employee = all_versions.grouped('employee_id')
+        version_by_employee_and_date = {employee: {} for employee in employees}
+        for employee, attendances in self.grouped('employee_id').items():
+            if not (versions := versions_by_employee[employee]):
+                continue
+            version_index = 0
+            for attendance in attendances:
+                if version_index + 1 < len(versions) and attendance.date >= versions[version_index+1].date_version:
+                    version_index += 1
+                version_by_employee_and_date[employee][attendance.date] = versions[version_index]
+        return version_by_employee_and_date
 
     @api.depends("worked_hours", "overtime_hours")
     def _compute_expected_hours(self):
@@ -307,10 +327,12 @@ class HrAttendance(models.Model):
         date_start, date_end = self._get_week_date_range()
 
         self.env['hr.attendance.overtime.line'].search([
-            ('date', '<=', date_start),
-            ('date', '>=', date_end),
+            ('date', '>=', date_start),
+            ('date', '<=', date_end),
             ('employee_id', 'in', self.employee_id.ids)
         ]).unlink()
+        #self.env['hr.attendance.overtime.line'].flush_model()
+        #breakpoint()
 
         Rule.search([]).process_rules(self) # we get all rules for now (TODO)
 

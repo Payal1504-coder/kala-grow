@@ -60,7 +60,7 @@ class HrAttendanceOvertimeLine(models.Model):
     # for employee_id we compare [employee_id -> employee_id] ranges bc raw integer is not supported (?)
     _overtime_no_overlap_same_employee = models.Constraint("""
         EXCLUDE USING GIST (
-            tsrange(time_start, time_stop) WITH &&,
+            tsrange(time_start, time_stop, '()') WITH &&,
             int4range(employee_id, employee_id, '[]') WITH = 
         )
         """,

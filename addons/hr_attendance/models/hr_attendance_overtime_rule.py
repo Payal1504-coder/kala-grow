@@ -11,6 +11,11 @@ from odoo.exceptions import ValidationError
 from odoo.tools.intervals import Intervals
 from odoo.tools.intervals import _boundaries
 
+def _naive_utc(dt):
+    return dt.astimezone(utc).replace(tzinfo=None)
+
+def _midnight(date):
+    return datetime.combine(date, datetime.min.time())
 
 def _replace_interval_records(intervals, records):
     return Intervals((start, end, records) for (start, end, _) in intervals)
@@ -70,15 +75,15 @@ class HrAttendanceOvertimeRule(models.Model):
     timing_type = fields.Selection([
         ('work_days', "On any working day"),
         ('non_work_days', "On any non-working day"),
-        ('employee', "Outside the employee's working schedule"),
+        #('employee', "Outside the employee's working schedule"),
         ('schedule', "Outside of a custom schedule"),
     ])
-    timing_start = fields.Float()
-    timing_stop = fields.Float()
+    timing_start = fields.Float(required=True, default=0) # TODO hour logic, add constraints...
+    timing_stop = fields.Float(required=True, default=24)
     working_hours_from_contract = fields.Boolean(default=True) # TODO string=
 
     working_hours = fields.Float(string="Usual work hours")
-    work_schedule = fields.Many2one('resource.calendar')
+    resource_calendar_id = fields.Many2one('resource.calendar')
 
     quantity_period = fields.Selection([('day', 'Daily'), ('week', 'Weekly')], default='day')
     company_id = fields.Many2one("res.company", "Company", default=lambda self: self.env.company)
@@ -101,78 +106,119 @@ class HrAttendanceOvertimeRule(models.Model):
         for rule in self:
             if (
                 rule.base_off == 'timing' 
-                and not rule.working_hours_from_contract
-                and not rule.work_schedule
+                and rule.timing_type == 'schedule'
+                and not rule.resource_calendar_id
             ):
                 raise ValidationError(self.env._("Rule %(name)s is based off timing, but the usual work times are not specified"))
 
-# return {fields.Date.to_string(day.date()): (day.date() not in works) for day in rrule(DAILY, start_dt, until=end_dt)}
-
-    def _get1_timing_overtime_intervals(self, employee, attendances):
+    def _get_local_time_start(self, date, tz):
         self.ensure_one()
+        ret = _midnight(date) + relativedelta(hours=self.timing_start)
+        return _naive_utc(tz.localize(ret))
+
+    def _get_local_time_stop(self, date, tz):
+        self.ensure_one()
+        if self.timing_stop == 24:
+            ret = datetime.combine(date, datetime.max.time())
+            return _naive_utc(tz.localize(ret))
+        ret = _midnight(date) + relativedelta(hours=self.timing_stop)
+        return _naive_utc(tz.localize(ret))
+
+    def _get1_timing_overtime_intervals(self, attendances, version_map):
+        self.ensure_one()
+        attendances.employee_id.ensure_one()
         assert self.base_off == 'timing'
+
+        employee = attendances.employee_id
+        start_dt = min(attendances.mapped('check_in'))
+        end_dt = max(attendances.mapped('check_out'))
 
         if self.timing_type in ['work_days', 'non_work_days']:
             assert self.timing_start and self.timing_stop
 
-            select_work = (self.timing_type == 'work_days')  # TODO convoluted?
-            unusual_days = self.company_id.resource_calendar_id._get_unusual_days()
+            unusual_days = self.company_id.resource_calendar_id._get_unusual_days(start_dt, end_dt)
+            print(unusual_days)
             
             attendance_intervals = []
-            for attendance in attendances.filter(lambda att: unusual_days[att.date] != select_work):
-                timing_start = tz.localize(Datetime.combine(attendance.date, datetime.min.time())).astimezone(utc).replace(tzinfo=None)
-                timing_stop = tz.localize(Datetime.combine(attendance.date, datetime.min.time())).astimezone(utc).replace(tzinfo=None)
-                timing_stop = tz.localize(Datetime.
-                                                t
-                if attendance.check_in 
-            attendance_intervals = [
-                (att.check_in, att.check_out, att) for att in
-                attendances.filter(lambda att: unusual_days[att.date] != select_work)
-                if 
-        
+            for date, day_attendances in attendances.filtered(
+                lambda att: unusual_days[att.date.strftime('%Y-%m-%d')] == (self.timing_type == 'non_work_days')
+            ).grouped('date').items():
+                tz = timezone(version_map[employee][date]._get_tz())
+                time_start = self._get_local_time_start(date, tz)
+                time_stop = self._get_local_time_stop(date, tz)
 
+                attendance_intervals.extend([(
+                        max(time_start, attendance.check_in),
+                        min(time_stop, attendance.check_out),
+                        attendance,
+                    ) for attendance in day_attendances
+                    if time_start <= attendance.check_out and attendance.check_in <= time_stop
+                ])
 
-    def _get_overtime_intervals(self, employee, attendances):
+            return Intervals(attendance_intervals, keep_distinct=True)
+
+        attendance_intervals = [
+            (att.check_in, att.check_out, att)
+            for att in attendances
+        ]
+
+        resource = attendances.employee_id.resource_id
+        # NOT really in spec actually but feels needed: TODO remove?
+        # if self.timing_type == 'employee':
+        #     work_intervals = Intervals()
+        #     for version in set(version_map[employee]):
+        #         tz = version._get_tz()
+        #         version_start = tz.localize(_midnight(version.date_start))
+        #         version_end = tz.localize(
+        #              datetime.combine(version.date_end, datetime.max.time())
+        #         )
+        #         work_schedule = version.resource_calendar_id
+        #              
+        #         for lunch in [False, True]:
+        #             work_intervals |= Intervals(
+        #                 (_naive_utc(start), _naive_utc(end), records) 
+        #                 for (start, end, records) 
+        #                 in work_schedule._attendance_intervals_batch(
+        #                     max(utc.localize(start_dt), version_start),
+        #                     min(utc.localize(end_dt), version_end),
+        #                     resource,
+        #                     lunch=lunch,
+        #                 )[resource.id]
+        work_intervals = Intervals()
+        if self.timing_type == 'schedule':
+            work_schedule = self.resource_calendar_id
+            for lunch in [False, True]:
+                work_intervals |= Intervals(
+                    (_naive_utc(start), _naive_utc(end), records) 
+                    for (start, end, records) 
+                    in work_schedule._attendance_intervals_batch(
+                        utc.localize(start_dt),
+                        utc.localize(end_dt),
+                        resource,
+                        lunch=lunch,
+                    )[resource.id]
+                )
+        return Intervals(attendance_intervals, keep_distinct=True) - work_intervals
+
+    def _get_overtime_intervals(self, attendances, version_map):
         """ return all overtime over the attendances (all of the SAME employee)
             as a list of `Intervals` sets with the rule as the recordset
-            generated by `timing` rules in self 
+            generated by `timing` rules in self
         """
-        tz = timezone(employee.tz)
-        # Timing based
+        attendances.employee_id.ensure_one()
+        employee = attendances.employee_id
         if not attendances:
             return [Intervals(keep_distinct=True)]
 
-        attendances.employee_id.ensure_one()
-
-        # TODO problems with lunch
-        attendance_intervals = Intervals((att.check_in, att.check_out, set()) for att in attendances)
-        
+        # Timing based
         timing_intervals_list = []
-        start_dt = min((start for start, _, _ in attendance_intervals))
-        end_dt = max((end for _, end, _ in attendance_intervals))
-
-
+        all_timing_overtime_intervals = Intervals(keep_distinct=True)
         for rule in self.filtered(lambda r: r.base_off == 'timing'):
-            if rule.working_hours_from_contract: # TODO extract in method to get intervals
-                pass
-            else:
-                work_schedule = rule.work_schedule
-            
-            #breakpoint()
-            def naive_utc(dt):
-                return dt.astimezone(utc).replace(tzinfo=None)
-
-            work_intervals = Intervals(
-                (naive_utc(start), naive_utc(end), records) 
-                for (start, end, records) 
-                in work_schedule._attendance_intervals_batch(utc.localize(start_dt), utc.localize(end_dt))[False]
-                | work_schedule._attendance_intervals_batch(utc.localize(start_dt), utc.localize(end_dt), lunch=True)[False])
-
+            new_intervals = rule._get1_timing_overtime_intervals(attendances, version_map)
+            all_timing_overtime_intervals |= new_intervals
             timing_intervals_list.append(
-                _replace_interval_records(attendance_intervals, rule)
-                - work_intervals)
-
-        timing_overtime_intervals = _record_overlap_intervals(timing_intervals_list)
+                _replace_interval_records(new_intervals, rule)
+            )
 
         # Quantity Based
         periods = ['day', 'week']
@@ -188,12 +234,15 @@ class HrAttendanceOvertimeRule(models.Model):
         overtime_hours_by = {period: defaultdict(lambda: 0) for period in periods}
         timing_overtimes_by = {period: defaultdict(list) for period in periods}
         for attendance in attendances:
+            print(employee)
+            tz = timezone(version_map[employee][attendance.date]._get_tz())
             for period, key in get_period_keys(attendance.check_in, tz).items():
                 work_hours_by[period][key] += attendance.worked_hours
                 intervals_by[period][key].append(
                     (attendance.check_in, attendance.check_out, set())
                 )
-        for start, end, _ in timing_overtime_intervals:
+        for start, end, attendance in all_timing_overtime_intervals:
+            tz = timezone(version_map[employee][attendance.date]._get_tz())
             for period, key in get_period_keys(start, tz).items():
                 overtime_hours_by[period][key] = (end - start).seconds / 3600
                 timing_overtimes_by[period][key].append((start, end, set()))
@@ -201,8 +250,17 @@ class HrAttendanceOvertimeRule(models.Model):
         quantity_intervals_list = []
         for rule in self.filtered(lambda r: r.base_off == 'quantity'):
             period = rule.quantity_period
-            expected_hours = rule.working_hours # TODO extract method to get hours
             for date in intervals_by[period]:
+                # TODO extract in method _get_employee_expected_hours?
+                if rule.working_hours_from_contract:
+                    schedule = version_map[employee][date].resource_calendar_id
+                    expected_hours = {
+                        'day': schedule.hours_per_day,
+                        'week': schedule.hours_per_week,
+                    }[period]
+                else:
+                    expected_hours = rule.working_hours
+
                 overtime_quantity = work_hours_by[period][date] - expected_hours
                 if overtime_quantity <= 0:
                     continue  # TODO handle negative
@@ -218,20 +276,21 @@ class HrAttendanceOvertimeRule(models.Model):
                         hours=overtime_quantity-overtime_hours_by[period][date],
                         records=rule,
                     ) | _replace_interval_records(timing_overtimes_by[period][date], rule))
-        #for intervals in [timing_overtime_intervals, *quantity_intervals_list]:
-        #   print(*intervals, sep='\n')
-        return _record_overlap_intervals([timing_overtime_intervals, *quantity_intervals_list])
+        return _record_overlap_intervals([*timing_intervals_list, *quantity_intervals_list])
 
     def process_rules(self, attendances):
         date_start, date_end = attendances._get_week_date_range()
-
-        vals_list = []
-        for employee, attendances in self.env['hr.attendance'].search([
+        # all attendances where overtimes are mutually affected by an attendance in `attendances`
+        all_attendances = self.env['hr.attendance'].search([
             ('date', '>=', date_start),
             ('date', '<=', date_end),
             ('employee_id', 'in', attendances.employee_id.ids),
-        ]).grouped('employee_id').items():
-            intervals = self._get_overtime_intervals(employee, attendances)
+        ])
+        version_map = all_attendances._get_versions_by_employee_and_date()
+
+        vals_list = []
+        for employee, attendances in all_attendances.grouped('employee_id').items():
+            intervals = self._get_overtime_intervals(attendances, version_map)
             print(*intervals, sep='\n')
             vals_list.extend({
                 'time_start': start,
@@ -239,7 +298,7 @@ class HrAttendanceOvertimeRule(models.Model):
                 'duration': (stop - start).seconds / 3600,
                 'employee_id': employee.id,
                 'date': start.astimezone(timezone(employee.tz)).date(),
-                **rules._extra_overtime_vals(), # pay_rate, give_as_time_off
+                **rules._extra_overtime_vals(),  # pay_rate, give_as_time_off
                 } for start, stop, rules in intervals
             )
 
