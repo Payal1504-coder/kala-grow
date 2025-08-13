@@ -30,6 +30,7 @@ E-invoice implementation
         'views/portal_address_templates.xml',
         'views/report_invoice.xml',
         'views/res_config_settings_views.xml',
+        'views/account_payment_method_views.xml',
     ],
     'assets': {
         'web.assets_frontend': [
