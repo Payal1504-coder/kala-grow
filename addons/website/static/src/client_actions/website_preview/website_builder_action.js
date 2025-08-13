@@ -73,6 +73,8 @@ export class WebsiteBuilderClientAction extends Component {
         this.cleanups = [];
 
         this.snippetsTemplate = "website.snippets";
+        // Track iframe navigation state
+        this.navigationPromise = null;
 
         useSubEnv({
             builderRef: useRef("container"),
@@ -257,6 +259,12 @@ export class WebsiteBuilderClientAction extends Component {
     async onEditPage() {
         this.websiteContext.showResourceEditor = false;
         this.blockIframe();
+
+        // Wait for navigation to complete if currently navigating
+        if (this.navigationPromise) {
+            await this.navigationPromise;
+        }
+
         await this.loadIframeAndBundles(true);
         window.document.dispatchEvent(
             new CustomEvent("edit_page", {
@@ -381,6 +389,11 @@ export class WebsiteBuilderClientAction extends Component {
         this.addWelcomeMessage();
         this.websiteService.hideLoader();
         this.lastPageURL = iframe.contentWindow.location.href;
+
+        if (this.resolveNavigation) {
+            this.resolveNavigation();
+            this.resolveNavigation = null;
+        }
     }
 
     blockIframe() {
@@ -428,6 +441,10 @@ export class WebsiteBuilderClientAction extends Component {
                 ) {
                     // This scenario triggers a navigation inside the iframe.
                     this.websiteService.websiteRootInstance = undefined;
+
+                    this.navigationPromise = new Promise((resolve) => {
+                        this.resolveNavigation = resolve;
+                    });
                 }
             }
         });
