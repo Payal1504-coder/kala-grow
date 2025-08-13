@@ -1,35 +1,11 @@
 {
-  "version": "18.4.14",
+  "version": "18.5.10",
   "sheets": [
     {
       "id": "sheet1",
       "name": "Dashboard",
       "colNumber": 7,
       "rowNumber": 41,
-      "rows": {
-        "5": { "size": 48 },
-        "21": { "size": 44 },
-        "22": { "size": 35 },
-        "23": { "size": 34 },
-        "24": { "size": 34 },
-        "25": { "size": 34 },
-        "26": { "size": 34 },
-        "27": { "size": 34 },
-        "28": { "size": 34 },
-        "29": { "size": 34 },
-        "30": { "size": 34 },
-        "31": { "size": 34 }
-      },
-      "cols": {
-        "0": { "size": 259 },
-        "1": { "size": 112 },
-        "2": { "size": 112 },
-        "3": { "size": 46 },
-        "4": { "size": 257 },
-        "5": { "size": 112 },
-        "6": { "size": 112 }
-      },
-      "merges": [],
       "cells": {
         "A6": "[Monthly Sales](odoo://view/{\"viewType\":\"graph\",\"action\":{\"domain\":[[\"state\",\"not in\",[\"draft\",\"cancel\",\"sent\"]]],\"context\":{\"group_by\":[],\"graph_measure\":\"price_subtotal\",\"graph_mode\":\"line\",\"graph_groupbys\":[\"date:day\"],\"graph_order\":null,\"graph_stacked\":true,\"graph_cumulated\":false},\"modelName\":\"sale.report\",\"views\":[[false,\"graph\"],[false,\"pivot\"],[false,\"search\"]]},\"threshold\":0,\"name\":\"Sales Analysis\"})",
         "A22": "[Top Products](odoo://view/{\"viewType\":\"pivot\",\"action\":{\"domain\":[\"&\",[\"website_id\",\"!=\",false],[\"state\",\"in\",[\"sale\",\"done\"]]],\"context\":{\"group_by\":[],\"pivot_measures\":[\"order_reference\",\"price_total\"],\"pivot_column_groupby\":[],\"pivot_row_groupby\":[\"product_id\"]},\"modelName\":\"sale.report\",\"views\":[[false,\"pivot\"],[false,\"graph\"],[false,\"search\"]]},\"threshold\":0,\"name\":\"Online Sales Analysis\"})",
@@ -65,6 +41,30 @@
         "A33:C33": 5,
         "E33:G33": 5
       },
+      "cols": {
+        "0": { "size": 259 },
+        "1": { "size": 112 },
+        "2": { "size": 112 },
+        "3": { "size": 46 },
+        "4": { "size": 257 },
+        "5": { "size": 112 },
+        "6": { "size": 112 }
+      },
+      "rows": {
+        "5": { "size": 48 },
+        "21": { "size": 44 },
+        "22": { "size": 35 },
+        "23": { "size": 34 },
+        "24": { "size": 34 },
+        "25": { "size": 34 },
+        "26": { "size": 34 },
+        "27": { "size": 34 },
+        "28": { "size": 34 },
+        "29": { "size": 34 },
+        "30": { "size": 34 },
+        "31": { "size": 34 }
+      },
+      "merges": [],
       "conditionalFormats": [],
       "dataValidationRules": [],
       "figures": [
@@ -73,7 +73,51 @@
           "width": 209,
           "height": 106,
           "tag": "chart",
-          "data": {
+          "offset": { "x": 0, "y": 9 },
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "7db1cb48-a155-4984-b8dd-de155db2b65f",
+          "width": 209,
+          "height": 106,
+          "tag": "chart",
+          "offset": { "x": 220, "y": 9 },
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "1bfef494-7090-4263-8e07-83f14f43c0e7",
+          "width": 209,
+          "height": 106,
+          "tag": "chart",
+          "offset": { "x": 441, "y": 9 },
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "79d91c01-7aeb-4845-aa82-5a41895b74af",
+          "width": 209,
+          "height": 106,
+          "tag": "chart",
+          "offset": { "x": 661, "y": 9 },
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "7792afad-3707-4c60-ae72-10f9c9bf1363",
+          "width": 1010,
+          "height": 346,
+          "tag": "chart",
+          "offset": { "x": 0, "y": 162.61328125 },
+          "col": 0,
+          "row": 0
+        }
+      ],
+      "charts": {
+        "a761d77e-17d1-4d7a-ac85-5494c07dd360": {
+          "figureId": "a761d77e-17d1-4d7a-ac85-5494c07dd360",
+          "chart": {
             "baselineColorDown": "#DC6965",
             "baselineColorUp": "#00A04A",
             "baselineMode": "percentage",
@@ -84,17 +128,11 @@
             "baselineDescr": { "text": "since last period" },
             "keyValue": "Data!D2",
             "humanize": false
-          },
-          "offset": { "x": 0, "y": 9 },
-          "col": 0,
-          "row": 0
+          }
         },
-        {
-          "id": "7db1cb48-a155-4984-b8dd-de155db2b65f",
-          "width": 209,
-          "height": 106,
-          "tag": "chart",
-          "data": {
+        "7db1cb48-a155-4984-b8dd-de155db2b65f": {
+          "figureId": "7db1cb48-a155-4984-b8dd-de155db2b65f",
+          "chart": {
             "baselineColorDown": "#DC6965",
             "baselineColorUp": "#00A04A",
             "baselineMode": "percentage",
@@ -105,17 +143,11 @@
             "baselineDescr": { "text": "since last period" },
             "keyValue": "Data!D3",
             "humanize": false
-          },
-          "offset": { "x": 220, "y": 9 },
-          "col": 0,
-          "row": 0
+          }
         },
-        {
-          "id": "1bfef494-7090-4263-8e07-83f14f43c0e7",
-          "width": 209,
-          "height": 106,
-          "tag": "chart",
-          "data": {
+        "1bfef494-7090-4263-8e07-83f14f43c0e7": {
+          "figureId": "1bfef494-7090-4263-8e07-83f14f43c0e7",
+          "chart": {
             "baselineColorDown": "#DC6965",
             "baselineColorUp": "#00A04A",
             "baselineMode": "percentage",
@@ -126,17 +158,11 @@
             "baselineDescr": { "text": "since last period" },
             "keyValue": "Data!D4",
             "humanize": false
-          },
-          "offset": { "x": 441, "y": 9 },
-          "col": 0,
-          "row": 0
+          }
         },
-        {
-          "id": "79d91c01-7aeb-4845-aa82-5a41895b74af",
-          "width": 209,
-          "height": 106,
-          "tag": "chart",
-          "data": {
+        "79d91c01-7aeb-4845-aa82-5a41895b74af": {
+          "figureId": "79d91c01-7aeb-4845-aa82-5a41895b74af",
+          "chart": {
             "baselineColorDown": "#DC6965",
             "baselineColorUp": "#00A04A",
             "baselineMode": "percentage",
@@ -147,17 +173,11 @@
             "baselineDescr": { "text": "since last period" },
             "keyValue": "Data!D5",
             "humanize": false
-          },
-          "offset": { "x": 661, "y": 9 },
-          "col": 0,
-          "row": 0
+          }
         },
-        {
-          "id": "7792afad-3707-4c60-ae72-10f9c9bf1363",
-          "width": 1010,
-          "height": 346,
-          "tag": "chart",
-          "data": {
+        "7792afad-3707-4c60-ae72-10f9c9bf1363": {
+          "figureId": "7792afad-3707-4c60-ae72-10f9c9bf1363",
+          "chart": {
             "type": "line",
             "dataSetsHaveTitle": false,
             "dataSets": [
@@ -171,15 +191,14 @@
             "aggregated": false,
             "cumulative": true,
             "fillArea": true
-          },
-          "offset": { "x": 0, "y": 162.61328125 },
-          "col": 0,
-          "row": 0
+          }
         }
-      ],
+      },
+      "carousels": {},
+      "images": {},
       "tables": [],
-      "areGridLinesVisible": true,
       "isVisible": true,
+      "areGridLinesVisible": true,
       "headerGroups": {
         "ROW": [],
         "COL": []
@@ -191,9 +210,6 @@
       "name": "Data",
       "colNumber": 26,
       "rowNumber": 100,
-      "rows": {},
-      "cols": {},
-      "merges": [],
       "cells": {
         "A1": "=_t(\"KPI\")",
         "A2": "=_t(\"Carts\")",
@@ -248,12 +264,18 @@
       "styles": { "A1:E1": 4, "D2:E5": 5 },
       "formats": { "A8:A15": 1, "C8:C15": 2, "B3:E3": 2, "B5:E5": 2 },
       "borders": {},
+      "cols": {},
+      "rows": {},
+      "merges": [],
       "conditionalFormats": [],
       "dataValidationRules": [],
       "figures": [],
+      "charts": {},
+      "carousels": {},
+      "images": {},
       "tables": [],
-      "areGridLinesVisible": true,
       "isVisible": true,
+      "areGridLinesVisible": true,
       "headerGroups": {
         "ROW": [],
         "COL": []

@@ -1,46 +1,11 @@
 {
-  "version": "18.4.14",
+  "version": "18.5.10",
   "sheets": [
     {
       "id": "sheet1",
       "name": "Dashboard",
       "colNumber": 5,
       "rowNumber": 56,
-      "rows": {
-        "6": { "size": 40 },
-        "22": { "size": 40 },
-        "23": { "size": 40 },
-        "24": { "size": 29 },
-        "25": { "size": 29 },
-        "26": { "size": 29 },
-        "27": { "size": 29 },
-        "28": { "size": 29 },
-        "29": { "size": 29 },
-        "30": { "size": 29 },
-        "31": { "size": 29 },
-        "32": { "size": 29 },
-        "33": { "size": 29 },
-        "35": { "size": 40 },
-        "36": { "size": 40 },
-        "37": { "size": 29 },
-        "38": { "size": 29 },
-        "39": { "size": 29 },
-        "40": { "size": 29 },
-        "41": { "size": 29 },
-        "42": { "size": 29 },
-        "43": { "size": 29 },
-        "44": { "size": 29 },
-        "45": { "size": 29 },
-        "46": { "size": 29 }
-      },
-      "cols": {
-        "0": { "size": 374 },
-        "1": { "size": 100 },
-        "2": { "size": 50 },
-        "3": { "size": 375 },
-        "4": { "size": 100 }
-      },
-      "merges": [],
       "cells": {
         "A7": "[Events Status](odoo://view/{\"viewType\":\"graph\",\"action\":{\"domain\":[],\"context\":{\"group_by\":[\"stage_id\"],\"graph_measure\":\"__count\",\"graph_mode\":\"bar\",\"graph_groupbys\":[\"stage_id\"]},\"modelName\":\"event.event\",\"views\":[[false,\"kanban\"],[false,\"calendar\"],[false,\"list\"],[false,\"form\"],[false,\"pivot\"],[false,\"graph\"],[false,\"search\"]]},\"threshold\":0,\"name\":\"Events\"})",
         "A23": "[Top Venues](odoo://view/{\"viewType\":\"pivot\",\"action\":{\"domain\":[[\"address_id\",\"!=\",false]],\"context\":{\"group_by\":[\"address_id\"],\"pivot_measures\":[\"__count\"],\"pivot_column_groupby\":[],\"pivot_row_groupby\":[\"address_id\"]},\"modelName\":\"event.event\",\"views\":[[false,\"kanban\"],[false,\"calendar\"],[false,\"list\"],[false,\"form\"],[false,\"pivot\"],[false,\"graph\"],[false,\"search\"]]},\"threshold\":0,\"name\":\"Events\"})",
@@ -184,6 +149,41 @@
         "D35:E35": 5,
         "D48:E48": 5
       },
+      "cols": {
+        "0": { "size": 374 },
+        "1": { "size": 100 },
+        "2": { "size": 50 },
+        "3": { "size": 375 },
+        "4": { "size": 100 }
+      },
+      "rows": {
+        "6": { "size": 40 },
+        "22": { "size": 40 },
+        "23": { "size": 40 },
+        "24": { "size": 29 },
+        "25": { "size": 29 },
+        "26": { "size": 29 },
+        "27": { "size": 29 },
+        "28": { "size": 29 },
+        "29": { "size": 29 },
+        "30": { "size": 29 },
+        "31": { "size": 29 },
+        "32": { "size": 29 },
+        "33": { "size": 29 },
+        "35": { "size": 40 },
+        "36": { "size": 40 },
+        "37": { "size": 29 },
+        "38": { "size": 29 },
+        "39": { "size": 29 },
+        "40": { "size": 29 },
+        "41": { "size": 29 },
+        "42": { "size": 29 },
+        "43": { "size": 29 },
+        "44": { "size": 29 },
+        "45": { "size": 29 },
+        "46": { "size": 29 }
+      },
+      "merges": [],
       "conditionalFormats": [
         {
           "rule": { "type": "DataBarRule", "color": 15726335, "rangeValues": "B25:B34" },
@@ -213,7 +213,51 @@
           "width": 475,
           "height": 345,
           "tag": "chart",
-          "data": {
+          "offset": { "x": 525, "y": 178 },
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "092dd971-dc10-41c5-96c4-d760820e9cf2",
+          "width": 475,
+          "height": 345,
+          "tag": "chart",
+          "offset": { "x": 0, "y": 178 },
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "18361546-49c2-4212-88eb-b2ee50127d41",
+          "width": 200,
+          "height": 105,
+          "tag": "chart",
+          "offset": { "x": 0, "y": 9 },
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "98d2b15d-9117-4ecf-9732-dc62df949dc1",
+          "width": 200,
+          "height": 105,
+          "tag": "chart",
+          "offset": { "x": 210, "y": 9 },
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "6510bff8-7b28-42c6-af4b-c750bed2205c",
+          "width": 200,
+          "height": 105,
+          "tag": "chart",
+          "offset": { "x": 420, "y": 9 },
+          "col": 0,
+          "row": 0
+        }
+      ],
+      "charts": {
+        "d9898682-9b91-4fe2-9900-a4b2583eb459": {
+          "figureId": "d9898682-9b91-4fe2-9900-a4b2583eb459",
+          "chart": {
             "title": { "text": "" },
             "background": "#FFFFFF",
             "legendPosition": "none",
@@ -222,8 +266,7 @@
               "measure": "__count",
               "order": null,
               "resModel": "event.registration",
-              "mode": "bar",
-              "cumulatedStart": false
+              "mode": "bar"
             },
             "searchParams": {
               "comparison": null,
@@ -243,17 +286,11 @@
               "43c04fb0-d3b7-47c8-852b-b823c36df0ee": { "chain": "event_id.tag_ids", "type": "many2many" },
               "4a35bef8-8a57-48ae-8dc6-5883d97cc9da": { "chain": "event_organizer_id", "type": "many2one" }
             }
-          },
-          "offset": { "x": 525, "y": 178 },
-          "col": 0,
-          "row": 0
+          }
         },
-        {
-          "id": "092dd971-dc10-41c5-96c4-d760820e9cf2",
-          "width": 475,
-          "height": 345,
-          "tag": "chart",
-          "data": {
+        "092dd971-dc10-41c5-96c4-d760820e9cf2": {
+          "figureId": "092dd971-dc10-41c5-96c4-d760820e9cf2",
+          "chart": {
             "title": { "text": "" },
             "background": "#FFFFFF",
             "legendPosition": "none",
@@ -262,8 +299,7 @@
               "measure": "__count",
               "order": null,
               "resModel": "event.event",
-              "mode": "bar",
-              "cumulatedStart": false
+              "mode": "bar"
             },
             "searchParams": {
               "comparison": null,
@@ -283,17 +319,11 @@
               "43c04fb0-d3b7-47c8-852b-b823c36df0ee": { "chain": "tag_ids", "type": "many2many" },
               "4a35bef8-8a57-48ae-8dc6-5883d97cc9da": { "chain": "organizer_id", "type": "many2one" }
             }
-          },
-          "offset": { "x": 0, "y": 178 },
-          "col": 0,
-          "row": 0
+          }
         },
-        {
-          "id": "18361546-49c2-4212-88eb-b2ee50127d41",
-          "width": 200,
-          "height": 105,
-          "tag": "chart",
-          "data": {
+        "18361546-49c2-4212-88eb-b2ee50127d41": {
+          "figureId": "18361546-49c2-4212-88eb-b2ee50127d41",
+          "chart": {
             "baselineColorDown": "#DC6965",
             "baselineColorUp": "#00A04A",
             "baselineMode": "percentage",
@@ -304,17 +334,11 @@
             "baselineDescr": { "text": "since last period" },
             "keyValue": "Data!D3",
             "humanize": false
-          },
-          "offset": { "x": 0, "y": 9 },
-          "col": 0,
-          "row": 0
+          }
         },
-        {
-          "id": "98d2b15d-9117-4ecf-9732-dc62df949dc1",
-          "width": 200,
-          "height": 105,
-          "tag": "chart",
-          "data": {
+        "98d2b15d-9117-4ecf-9732-dc62df949dc1": {
+          "figureId": "98d2b15d-9117-4ecf-9732-dc62df949dc1",
+          "chart": {
             "baselineColorDown": "#DC6965",
             "baselineColorUp": "#00A04A",
             "baselineMode": "percentage",
@@ -325,17 +349,11 @@
             "baselineDescr": { "text": "since last period" },
             "keyValue": "Data!D4",
             "humanize": false
-          },
-          "offset": { "x": 210, "y": 9 },
-          "col": 0,
-          "row": 0
+          }
         },
-        {
-          "id": "6510bff8-7b28-42c6-af4b-c750bed2205c",
-          "width": 200,
-          "height": 105,
-          "tag": "chart",
-          "data": {
+        "6510bff8-7b28-42c6-af4b-c750bed2205c": {
+          "figureId": "6510bff8-7b28-42c6-af4b-c750bed2205c",
+          "chart": {
             "baselineColorDown": "#DC6965",
             "baselineColorUp": "#00A04A",
             "baselineMode": "percentage",
@@ -346,12 +364,11 @@
             "baselineDescr": { "text": "since last period" },
             "keyValue": "Data!D2",
             "humanize": false
-          },
-          "offset": { "x": 420, "y": 9 },
-          "col": 0,
-          "row": 0
+          }
         }
-      ],
+      },
+      "carousels": {},
+      "images": {},
       "tables": [
         {
           "range": "A24:B34",
@@ -414,8 +431,8 @@
           }
         }
       ],
-      "areGridLinesVisible": true,
       "isVisible": true,
+      "areGridLinesVisible": true,
       "headerGroups": {
         "ROW": [],
         "COL": []
@@ -427,14 +444,6 @@
       "name": "Data",
       "colNumber": 26,
       "rowNumber": 101,
-      "rows": {},
-      "cols": {
-        "1": { "size": 93 },
-        "2": { "size": 93 },
-        "3": { "size": 93 },
-        "4": { "size": 93 }
-      },
-      "merges": [],
       "cells": {
         "A1": "=_t(\"KPI\")",
         "A2": "=_t(\"Attendees\")",
@@ -460,12 +469,23 @@
       "styles": { "A1:C1": 5, "D1:E1": 6, "D2:E4": 7 },
       "formats": {},
       "borders": {},
+      "cols": {
+        "1": { "size": 93 },
+        "2": { "size": 93 },
+        "3": { "size": 93 },
+        "4": { "size": 93 }
+      },
+      "rows": {},
+      "merges": [],
       "conditionalFormats": [],
       "dataValidationRules": [],
       "figures": [],
+      "charts": {},
+      "carousels": {},
+      "images": {},
       "tables": [],
-      "areGridLinesVisible": true,
       "isVisible": true,
+      "areGridLinesVisible": true,
       "headerGroups": {
         "ROW": [],
         "COL": []

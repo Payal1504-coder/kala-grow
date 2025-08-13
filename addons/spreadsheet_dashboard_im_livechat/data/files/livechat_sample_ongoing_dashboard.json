@@ -1,21 +1,60 @@
 {
-  "version": "18.4.14",
+  "version": "18.5.10",
   "sheets": [
     {
       "id": "cf4e83c3-9ba8",
       "name": "Dashboard",
       "colNumber": 28,
       "rowNumber": 204,
-      "rows": {
-        "0": { "size": 32 },
-        "1": { "size": 103 },
-        "2": { "size": 22 },
-        "3": { "size": 32 },
-        "4": { "size": 29 },
-        "25": { "size": 49 },
-        "26": { "size": 29 },
-        "27": { "size": 28 },
-        "50": { "size": 23 }
+      "cells": {
+        "A5": "=_t(\"Sessions by Minute\")",
+        "A26": "=_t(\"Top Agents\")",
+        "A27": "=_t(\"Agent\")",
+        "A40": "=_t(\"Top Countries\")",
+        "A42": "=_t(\"Country\")",
+        "A50": "=_t(\"Top Expertise\")",
+        "A52": "=_t(\"Expertise\")",
+        "I27": "=_t(\"Sessions\")",
+        "K42": "=_t(\"Sessions\")",
+        "K52": "=_t(\"Sessions\")",
+        "M27": "=_t(\"Response Time (sec)\")",
+        "O5": "=_t(\"Sessions by Agent\")",
+        "P40": "Top Languages",
+        "P42": "=_t(\"Language\")",
+        "P50": "Top Chatbot Answers",
+        "P52": "=_t(\"Chatbot Answer\")",
+        "Q27": "=_t(\"Call\")",
+        "Z42": "=_t(\"Sessions\")",
+        "Z52": "=_t(\"Sessions\")"
+      },
+      "styles": {
+        "A1": 1,
+        "T30": 1,
+        "A40:C40": 2,
+        "A26:D26": 2,
+        "A50:D50": 2,
+        "A5:M5": 2,
+        "P50": 2,
+        "P40:S40": 2,
+        "O5:AA5": 2,
+        "A27:H27": 3,
+        "A42:M42": 3,
+        "A52:M52": 3,
+        "P42:AB42": 3,
+        "P52:AB52": 3,
+        "I27:R27": 4,
+        "M28:P38": 5,
+        "Q28:R37": 6
+      },
+      "formats": {},
+      "borders": {
+        "A5:M5": 1,
+        "A40:M40": 1,
+        "A50:M50": 1,
+        "O5:AA5": 1,
+        "A26:AB26": 1,
+        "P40:AB40": 1,
+        "P50:AB50": 1
       },
       "cols": {
         "0": { "size": 50 },
@@ -46,6 +85,17 @@
         "25": { "size": 50 },
         "26": { "size": 50 },
         "27": { "size": 50 }
+      },
+      "rows": {
+        "0": { "size": 32 },
+        "1": { "size": 103 },
+        "2": { "size": 22 },
+        "3": { "size": 32 },
+        "4": { "size": 29 },
+        "25": { "size": 49 },
+        "26": { "size": 29 },
+        "27": { "size": 28 },
+        "50": { "size": 23 }
       },
       "merges": [
         "A4:D4",
@@ -215,48 +265,6 @@
         "K56:M56",
         "K57:M57"
       ],
-      "cells": {
-        "A5": "=_t(\"Sessions by Minute\")",
-        "A26": "=_t(\"Top Agents\")",
-        "A27": "=_t(\"Agent\")",
-        "A40": "=_t(\"Top Countries\")",
-        "A42": "=_t(\"Country\")",
-        "A50": "=_t(\"Top Expertise\")",
-        "A52": "=_t(\"Expertise\")",
-        "I27": "=_t(\"Sessions\")",
-        "K42": "=_t(\"Sessions\")",
-        "K52": "=_t(\"Sessions\")",
-        "M27": "=_t(\"Response Time (sec)\")",
-        "O5": "=_t(\"Sessions by Agent\")",
-        "P40": "Top Languages",
-        "P42": "=_t(\"Language\")",
-        "P50": "Top Chatbot Answers",
-        "P52": "=_t(\"Chatbot Answer\")",
-        "Q27": "=_t(\"Call\")",
-        "Z42": "=_t(\"Sessions\")",
-        "Z52": "=_t(\"Sessions\")"
-      },
-      "styles": {
-        "A1": 1,
-        "T30": 1,
-        "A40:C40": 2,
-        "A26:D26": 2,
-        "A50:D50": 2,
-        "A5:M5": 2,
-        "P50": 2,
-        "P40:S40": 2,
-        "O5:AA5": 2,
-        "A27:H27": 3,
-        "A42:M42": 3,
-        "A52:M52": 3,
-        "P42:AB42": 3,
-        "P52:AB52": 3,
-        "I27:R27": 4,
-        "M28:P38": 5,
-        "Q28:R37": 6
-      },
-      "formats": {},
-      "borders": { "A5:M5": 1, "A40:M40": 1, "A50:M50": 1, "O5:AA5": 1, "A26:AB26": 1, "P40:AB40": 1, "P50:AB50": 1 },
       "conditionalFormats": [
         {
           "rule": { "type": "DataBarRule", "color": 14281427, "rangeValues": "I28:L37" },
@@ -293,8 +301,67 @@
           "offset": { "x": 0, "y": 4 },
           "width": 250,
           "height": 102,
-          "tag": "chart",
-          "data": {
+          "tag": "chart"
+        },
+        {
+          "id": "b30a61f6-1527",
+          "col": 0,
+          "row": 1,
+          "offset": { "x": 287.5, "y": 4 },
+          "width": 250,
+          "height": 102,
+          "tag": "chart"
+        },
+        {
+          "id": "d71b3e9d-f118",
+          "col": 0,
+          "row": 1,
+          "offset": { "x": 575, "y": 4 },
+          "width": 250,
+          "height": 102,
+          "tag": "chart"
+        },
+        {
+          "id": "676d96dc-0c8a",
+          "col": 0,
+          "row": 1,
+          "offset": { "x": 862.5, "y": 4 },
+          "width": 250,
+          "height": 102,
+          "tag": "chart"
+        },
+        {
+          "id": "526af11c-166e",
+          "col": 0,
+          "row": 1,
+          "offset": { "x": 1150, "y": 4 },
+          "width": 250,
+          "height": 102,
+          "tag": "chart"
+        },
+        {
+          "id": "c7d2c60c-1cc7",
+          "col": 0,
+          "row": 5,
+          "offset": { "x": 0, "y": 19 },
+          "width": 652,
+          "height": 399,
+          "tag": "chart"
+        },
+        {
+          "id": "94109006-fa56",
+          "col": 13,
+          "row": 5,
+          "offset": { "x": 49, "y": 19 },
+          "width": 652,
+          "height": 399,
+          "tag": "chart"
+        }
+      ],
+      "charts": {
+        "2ab57211-11d7": {
+          "figureId": "2ab57211-11d7",
+          "chart": {
             "baselineColorDown": "#EA6175",
             "baselineColorUp": "#43C5B1",
             "baselineMode": "difference",
@@ -305,15 +372,9 @@
             "humanize": false
           }
         },
-        {
-          "id": "b30a61f6-1527",
-          "col": 0,
-          "row": 1,
-          "offset": { "x": 287.5, "y": 4 },
-          "width": 250,
-          "height": 102,
-          "tag": "chart",
-          "data": {
+        "b30a61f6-1527": {
+          "figureId": "b30a61f6-1527",
+          "chart": {
             "baselineColorDown": "#EA6175",
             "baselineColorUp": "#43C5B1",
             "baselineMode": "difference",
@@ -324,15 +385,9 @@
             "humanize": false
           }
         },
-        {
-          "id": "d71b3e9d-f118",
-          "col": 0,
-          "row": 1,
-          "offset": { "x": 575, "y": 4 },
-          "width": 250,
-          "height": 102,
-          "tag": "chart",
-          "data": {
+        "d71b3e9d-f118": {
+          "figureId": "d71b3e9d-f118",
+          "chart": {
             "baselineColorDown": "#EA6175",
             "baselineColorUp": "#43C5B1",
             "baselineMode": "difference",
@@ -343,15 +398,9 @@
             "humanize": false
           }
         },
-        {
-          "id": "676d96dc-0c8a",
-          "col": 0,
-          "row": 1,
-          "offset": { "x": 862.5, "y": 4 },
-          "width": 250,
-          "height": 102,
-          "tag": "chart",
-          "data": {
+        "676d96dc-0c8a": {
+          "figureId": "676d96dc-0c8a",
+          "chart": {
             "baselineColorDown": "#EA6175",
             "baselineColorUp": "#43C5B1",
             "baselineMode": "difference",
@@ -362,15 +411,9 @@
             "humanize": false
           }
         },
-        {
-          "id": "526af11c-166e",
-          "col": 0,
-          "row": 1,
-          "offset": { "x": 1150, "y": 4 },
-          "width": 250,
-          "height": 102,
-          "tag": "chart",
-          "data": {
+        "526af11c-166e": {
+          "figureId": "526af11c-166e",
+          "chart": {
             "baselineColorDown": "#EA6175",
             "baselineColorUp": "#43C5B1",
             "baselineMode": "difference",
@@ -381,15 +424,9 @@
             "humanize": false
           }
         },
-        {
-          "id": "c7d2c60c-1cc7",
-          "col": 0,
-          "row": 5,
-          "offset": { "x": 0, "y": 19 },
-          "width": 652,
-          "height": 399,
-          "tag": "chart",
-          "data": {
+        "c7d2c60c-1cc7": {
+          "figureId": "c7d2c60c-1cc7",
+          "chart": {
             "title": { "text": "" },
             "background": "#FFFFFF",
             "legendPosition": "top",
@@ -402,7 +439,12 @@
             },
             "searchParams": {
               "context": {
-                "params": { "action": 188, "actionStack": [{ "action": 188 }] },
+                "params": {
+                  "action": 188,
+                  "actionStack": [
+                    { "action": 188 }
+                  ]
+                },
                 "pivot_measures": ["__count", "time_to_answer", "duration", "rating", "number_of_calls"],
                 "im_livechat.hide_partner_company": true
               },
@@ -412,21 +454,15 @@
             },
             "type": "odoo_bar",
             "actionXmlId": "im_livechat.im_livechat_report_channel_action",
-            "dataSets": [{}],
+            "dataSets": [],
             "verticalAxisPosition": "left",
             "stacked": false,
             "fieldMatching": {}
           }
         },
-        {
-          "id": "94109006-fa56",
-          "col": 13,
-          "row": 5,
-          "offset": { "x": 49, "y": 19 },
-          "width": 652,
-          "height": 399,
-          "tag": "chart",
-          "data": {
+        "94109006-fa56": {
+          "figureId": "94109006-fa56",
+          "chart": {
             "title": { "text": "" },
             "background": "#FFFFFF",
             "legendPosition": "top",
@@ -442,23 +478,30 @@
                 "pivot_measures": ["__count", "time_to_answer", "duration", "rating", "number_of_calls"],
                 "im_livechat.hide_partner_company": true
               },
-              "domain": [["channel_id.livechat_end_dt", "=", false]],
+              "domain": [
+                ["channel_id.livechat_end_dt", "=", false]
+              ],
               "groupBy": ["partner_id"],
               "orderBy": []
             },
             "type": "odoo_bar",
             "actionXmlId": "im_livechat.im_livechat_report_channel_action",
-            "dataSets": [{}],
+            "dataSets": [],
             "verticalAxisPosition": "left",
             "stacked": false,
             "fieldMatching": {}
           }
         }
-      ],
+      },
+      "carousels": {},
+      "images": {},
       "tables": [],
-      "areGridLinesVisible": true,
       "isVisible": true,
-      "headerGroups": { "ROW": [], "COL": [] },
+      "areGridLinesVisible": true,
+      "headerGroups": {
+        "ROW": [],
+        "COL": []
+      },
       "comments": {}
     },
     {
@@ -466,15 +509,6 @@
       "name": "Data",
       "colNumber": 65,
       "rowNumber": 95,
-      "rows": {},
-      "cols": {
-        "0": { "size": 164 },
-        "1": { "size": 110 },
-        "2": { "size": 110 },
-        "3": { "size": 110 },
-        "4": { "size": 110 }
-      },
-      "merges": [],
       "cells": {
         "A1": "=_t(\"KPI\")",
         "A2": "Sum. Ongoing Sessions",
@@ -493,13 +527,28 @@
       "styles": { "F8": 1, "F12": 1 },
       "formats": { "B6": 1, "B8:C8": 2, "B9:C9": 3, "I15": 3, "C3": 4, "C4": 5 },
       "borders": {},
+      "cols": {
+        "0": { "size": 164 },
+        "1": { "size": 110 },
+        "2": { "size": 110 },
+        "3": { "size": 110 },
+        "4": { "size": 110 }
+      },
+      "rows": {},
+      "merges": [],
       "conditionalFormats": [],
       "dataValidationRules": [],
       "figures": [],
+      "charts": {},
+      "carousels": {},
+      "images": {},
       "tables": [],
-      "areGridLinesVisible": true,
       "isVisible": true,
-      "headerGroups": { "ROW": [], "COL": [] },
+      "areGridLinesVisible": true,
+      "headerGroups": {
+        "ROW": [],
+        "COL": []
+      },
       "comments": {}
     }
   ],
@@ -507,12 +556,27 @@
     "1": { "align": "right" },
     "2": { "bold": true, "fontSize": 16, "textColor": "#01666B" },
     "3": { "textColor": "#434343", "bold": true, "fontSize": 11 },
-    "4": { "fontSize": 11, "bold": true, "textColor": "#434343", "align": "center" },
+    "4": {
+      "fontSize": 11,
+      "bold": true,
+      "textColor": "#434343",
+      "align": "center"
+    },
     "5": { "align": "center", "textColor": "#434343" },
     "6": { "align": "center", "verticalAlign": "middle" }
   },
-  "formats": { "1": "#,##0", "2": "0%", "3": "hhhh:mm:ss", "4": "0 \"sec\"", "5": "0 \"min\"" },
-  "borders": { "1": { "bottom": { "style": "thin", "color": "#CCCCCC" } } },
+  "formats": {
+    "1": "#,##0",
+    "2": "0%",
+    "3": "hhhh:mm:ss",
+    "4": "0 \"sec\"",
+    "5": "0 \"min\""
+  },
+  "borders": {
+    "1": {
+      "bottom": { "style": "thin", "color": "#CCCCCC" }
+    }
+  },
   "revisionId": "e4cf7dff-65b4-45bc-a018-e0b4037e17af",
   "uniqueFigureIds": true,
   "settings": {
