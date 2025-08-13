@@ -38,6 +38,7 @@ import { ProductInfoPopup } from "@point_of_sale/app/components/popups/product_i
 import { RetryPrintPopup } from "@point_of_sale/app/components/popups/retry_print_popup/retry_print_popup";
 import { PresetSlotsPopup } from "@point_of_sale/app/components/popups/preset_slots_popup/preset_slots_popup";
 import { DebugWidget } from "../utils/debug/debug_widget";
+import OrderPaymentValidation from "../utils/order_payment_validation";
 
 const { DateTime } = luxon;
 
@@ -2626,6 +2627,24 @@ export class PosStore extends WithLazyGetterTrap {
 
     weighProduct() {
         return makeAwaitable(this.env.services.dialog, ScaleScreen);
+    }
+
+    /**
+     * Performs a faster order validation flow by mounting a lightweight payment screen,
+     * adding a new payment line using the specified payment method, and triggering order validation.
+     *
+     * @param {Object} paymentMethod - The payment method to be used for adding the new payment line.
+     *
+     * This method is typically used to speed up the payment process in scenarios where
+     * full payment screen functionality is not needed.
+     */
+    async validateOrderFast(paymentMethod) {
+        const validation = new OrderPaymentValidation({
+            pos: this,
+            orderUuid: this.getOrder().uuid,
+            fastPaymentMethod: paymentMethod,
+        });
+        await validation.validateOrder(false);
     }
 }
 
