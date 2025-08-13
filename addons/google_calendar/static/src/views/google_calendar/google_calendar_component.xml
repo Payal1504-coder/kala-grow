@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates>
+    <t t-name="google_calendar.GoogleCalendarComponent">
+        <button type="button" id="google_sync_pending" class="btn btn-primary text-nowrap" t-on-click="onGoogleSyncCalendar">
+            <b>Google</b>
+        </button>
+    </t>
+</templates>

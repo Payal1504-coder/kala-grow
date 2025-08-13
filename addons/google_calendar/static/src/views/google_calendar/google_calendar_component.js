@@ -5,13 +5,20 @@ import { user } from "@web/core/user";
 import { patch } from "@web/core/utils/patch";
 import { useService } from "@web/core/utils/hooks";
 import { ConfirmationDialog, AlertDialog } from "@web/core/confirmation_dialog/confirmation_dialog";
+import { Component } from "@odoo/owl";
+import { GoogleCalendarModel } from "@google_calendar/views/google_calendar/google_calendar_model";
 
-patch(AttendeeCalendarController.prototype, {
+export class GoogleCalendarComponent extends Component {
+    static template = "google_calendar.GoogleCalendarComponent";
+    static props = {
+        Model: GoogleCalendarModel,
+    };
+
     setup() {
         super.setup(...arguments);
         this.dialog = useService("dialog");
         this.notification = useService("notification");
-    },
+    }
 
     async onGoogleSyncCalendar() {
         await this.orm.call(
@@ -42,7 +49,7 @@ patch(AttendeeCalendarController.prototype, {
             await this.model.load();
             this.render(true);
         }
-    },
+    }
 
     async onStopGoogleSynchronization() {
         await this.orm.call(
@@ -52,7 +59,7 @@ patch(AttendeeCalendarController.prototype, {
         );
         await this.model.load();
         this.render(true);
-    },
+    }
 
     async onUnpauseGoogleSynchronization() {
         await this.orm.call(
@@ -63,4 +70,4 @@ patch(AttendeeCalendarController.prototype, {
         await this.onStopGoogleSynchronization();
         this.render(true);
     }
-});
+}
